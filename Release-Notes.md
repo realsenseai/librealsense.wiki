@@ -1,3 +1,151 @@
+## Release 2.54.1
+Release Date: 6th Jun, 2023
+
+### API Changes
+https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
+
+### What's new
+- New FW version 5.15.0.2 for the D400 product line
+- Support for new cameras with filters
+- Support for Python 3.11
+- C++14 default in library
+- JetPack 5 collaterals
+
+### What's old
+* Python 3.6 is no longer supported
+- Some content has been removed as part of an overall cleanup initiative to minimize the size and complexity of the SDK:
+	* Removed deprecated camera PIDs, such as TM2 (T265), L535
+	* The network-device functionality has been removed in preparation for a replacement
+	* Boost has been removed as a dependency of `realsense-file`
+	* Sqlite, originally meant for use in internal unit-tests, has not been in quite a while and has been removed, and with it `rs2::recording_context` and `rs2::mock_context`
+
+### Bug Fixes and Enhancements
+* [#11703](https://github.com/IntelRealSense/librealsense/pull/11703) - **AE type option hot fix**
+* [#11646](https://github.com/IntelRealSense/librealsense/pull/11646) - **Deprecate apt-key in distribution_linux.md to align with Debian policy [#11644](https://github.com/IntelRealSense/librealsense/issues/11644)** 
+* [#11643](https://github.com/IntelRealSense/librealsense/pull/11643) - **Remove nodejs support from docs**
+* [#11409](https://github.com/IntelRealSense/librealsense/pull/11409) by [@michael-mih](https://github.com/michael-mih) - **Fixed throw misspell**
+* [#11636](https://github.com/IntelRealSense/librealsense/pull/11636) - **Fix bug in [#11625](https://github.com/IntelRealSense/librealsense/issues/11625)**
+* [#11627](https://github.com/IntelRealSense/librealsense/pull/11627) - **Update GHA linux runners to Ubuntu 20**
+* [#11625](https://github.com/IntelRealSense/librealsense/pull/11625) - **Handle exceptions during device creation**
+* [#11626](https://github.com/IntelRealSense/librealsense/pull/11626) by [@jirislaby](https://github.com/jirislaby) - **(gcc-13) include cstdint for *int*_t**
+* [#11610](https://github.com/IntelRealSense/librealsense/pull/11610) by [@kirkoman](https://github.com/kirkoman) - **fix: close ObjectPool race condition ([#8334](https://github.com/IntelRealSense/librealsense/issues/8334))**
+* [#11611](https://github.com/IntelRealSense/librealsense/pull/11611) & [#11604](https://github.com/IntelRealSense/librealsense/pull/11604) - **Fix unsigned fw update for L515**
+* [#11602](https://github.com/IntelRealSense/librealsense/pull/11602) - **changes in hw monitor added**
+* [#11591](https://github.com/IntelRealSense/librealsense/pull/11591) - **HW reset - response required handling**
+* [#11585](https://github.com/IntelRealSense/librealsense/pull/11585) - **Remove unused Hoffman filter**
+* [#11567](https://github.com/IntelRealSense/librealsense/pull/11567) - **Fix metadata**
+* [#11574](https://github.com/IntelRealSense/librealsense/pull/11574) - **move d400 intrinsics and extrinsics to d400 folder**
+* [#11569](https://github.com/IntelRealSense/librealsense/pull/11569) - **Update manual patch to use https**  (Verified on Ubuntu 22 kernel 5.15)
+* [#11559](https://github.com/IntelRealSense/librealsense/pull/11559) - **Remove unused code**
+* [#11556](https://github.com/IntelRealSense/librealsense/pull/11556) - **remove useless code in context.cpp**
+* [#11551](https://github.com/IntelRealSense/librealsense/pull/11551) - **change metadata_blob to fit ALL metadata; software_sensor now uses array indexing**
+* [#11541](https://github.com/IntelRealSense/librealsense/pull/11541) - **Type of variable initialization was changed**
+* [#11558](https://github.com/IntelRealSense/librealsense/pull/11558) - **dev -> dds; remove sw_device_extra_data**  (Now that the metadata can encompass all fields #11551)
+* [#11542](https://github.com/IntelRealSense/librealsense/pull/11542) - **multiple resolutions implementation added, never enabled**
+* [#11519](https://github.com/IntelRealSense/librealsense/pull/11519) - **Viewer small refact**
+* [#11520](https://github.com/IntelRealSense/librealsense/pull/11520) - **limit test-set-gain-stress-test to nightly only**  (LRS-634)
+* [#11497](https://github.com/IntelRealSense/librealsense/pull/11497) - **Relocation git install command**
+* [#11495](https://github.com/IntelRealSense/librealsense/pull/11495) - **The python support versions were updated**
+* [#11488](https://github.com/IntelRealSense/librealsense/pull/11488) - **fix crash from leftover T265**
+* [#11484](https://github.com/IntelRealSense/librealsense/pull/11484) - **Pr check add**
+* [#11479](https://github.com/IntelRealSense/librealsense/pull/11479) - **Move stuff to and from common DS**
+* [#11477](https://github.com/IntelRealSense/librealsense/pull/11477) - **Compilation -pedantic flag disabled for glfw on Unix**
+* [#11478](https://github.com/IntelRealSense/librealsense/pull/11478) - **KW - null pointers checks added - other concept**
+* [#11475](https://github.com/IntelRealSense/librealsense/pull/11475) - **printings added in hdr tests**
+* [#11469](https://github.com/IntelRealSense/librealsense/pull/11469) - **KW - null pointer checks added**  (Tracking on [LRS-696])
+* [#11474](https://github.com/IntelRealSense/librealsense/pull/11474) - **Move FW version & serial numbers parsing to ds-common**
+* [#11473](https://github.com/IntelRealSense/librealsense/pull/11473) - **Rollback error polling option name**
+* [#11417](https://github.com/IntelRealSense/librealsense/pull/11417) - **support for Python 3.11 with pybind11 v2.10.3**
+* [#11442](https://github.com/IntelRealSense/librealsense/pull/11442) - **Clean cmake opengl warning ubuntu22**  (Tracking on [LRS-673])
+* [#11464](https://github.com/IntelRealSense/librealsense/pull/11464) - **removing register to motion module temperature option**
+* [#11448](https://github.com/IntelRealSense/librealsense/pull/11448) - **Update stb image to version 2.28**
+* [#11450](https://github.com/IntelRealSense/librealsense/pull/11450) - **Add retry to set/get pu commands**
+* [#11461](https://github.com/IntelRealSense/librealsense/pull/11461) by [@alexmehta](https://github.com/alexmehta) - **Update installation_raspbian.md**  (Update the raspbian install slightly)
+* [#11397](https://github.com/IntelRealSense/librealsense/pull/11397) - **Cppcheck cleanup**
+* [#11447](https://github.com/IntelRealSense/librealsense/pull/11447) - **Fix FW version check on RS-Viewer**
+* [#11440](https://github.com/IntelRealSense/librealsense/pull/11440) - **Fix uninitialized variable issue**
+* [#11432](https://github.com/IntelRealSense/librealsense/pull/11432) - **Add depth auto exposure mode**
+* [#11399](https://github.com/IntelRealSense/librealsense/pull/11399) - **Detect the new products in the SDK and Viewer: D435f, D435if, D455f, D456**
+* [#11436](https://github.com/IntelRealSense/librealsense/pull/11436) - **Set different ABI to each python module to fix crash on multiple shared python modules**
+    Force pybind11 not to share resources between objects
+    More info here: https://github.com/pybind/pybind11/issues/2898
+* [#11482](https://github.com/IntelRealSense/librealsense/pull/11482) - **Merge dev to dds**
+* [#11422](https://github.com/IntelRealSense/librealsense/pull/11422) - **refact ds5 to d400**
+* [#11416](https://github.com/IntelRealSense/librealsense/pull/11416) by [@rupprecht](https://github.com/rupprecht) - **Fully qualify `std::move` invocations to fix -Wunqualified-std-cast-call**
+* [#11408](https://github.com/IntelRealSense/librealsense/pull/11408) - **Metadata permission**
+* [#11394](https://github.com/IntelRealSense/librealsense/pull/11394) - **Enumerate video nodes by name**
+* [#11404](https://github.com/IntelRealSense/librealsense/pull/11404) by [@cobar001](https://github.com/cobar001) - **Make minor adjustments to depth-metrics.h and a few dependencies to i…*
+*  (…mprove modularity.)
+* [#11396](https://github.com/IntelRealSense/librealsense/pull/11396) - **update third-party:tinyfiledialogs version to 3.9.0:  cleanup format-overflow warning**
+* [#11385](https://github.com/IntelRealSense/librealsense/pull/11385) - **D457 MIPI enable multiple cameras for single DES.**
+* [#11402](https://github.com/IntelRealSense/librealsense/pull/11402) - **remove debug message in global_timestamp_reader**
+* [#11398](https://github.com/IntelRealSense/librealsense/pull/11398) - **fix the streams order in viewer**
+* [#11395](https://github.com/IntelRealSense/librealsense/pull/11395) - **third-party:glad: ignore pedantic directive for sensitive code**
+* [#11428](https://github.com/IntelRealSense/librealsense/pull/11428) - **Feb 12 23 merge dev into hkr**
+* [#11377](https://github.com/IntelRealSense/librealsense/pull/11377) - **calling buffer releasing method earlier**
+* [#11378](https://github.com/IntelRealSense/librealsense/pull/11378) - **Retry on "set_xu" when device is busy**
+* [#11375](https://github.com/IntelRealSense/librealsense/pull/11375) - **C++latest, step 1**
+* [#11373](https://github.com/IntelRealSense/librealsense/pull/11373) - **Initialization of variables added**
+* [#11372](https://github.com/IntelRealSense/librealsense/pull/11372) - **validating range before set option**
+* [#11369](https://github.com/IntelRealSense/librealsense/pull/11369) - **force update of cppcheck_run.parsed.log in static analysis**  (And fixed one error to test...)
+* [#11359](https://github.com/IntelRealSense/librealsense/pull/11359) - **T265 leftovers in docs and src**
+* [#11356](https://github.com/IntelRealSense/librealsense/pull/11356) - **removing static analysis errors**
+* [#11341](https://github.com/IntelRealSense/librealsense/pull/11341) - **scripts: Add D585 & D585S to metadata patch list in manual scripts**
+* [#11345](https://github.com/IntelRealSense/librealsense/pull/11345) - **remove sqlite, rs2::recording_context & ::mock_context**
+* [#11343](https://github.com/IntelRealSense/librealsense/pull/11343) - **Variables initialization added**
+* [#11344](https://github.com/IntelRealSense/librealsense/pull/11344) - **fix the left pixels column**
+* [#11349](https://github.com/IntelRealSense/librealsense/pull/11349) - **turning flag to true when needed**
+* [#11342](https://github.com/IntelRealSense/librealsense/pull/11342) - **Update static analysis**
+* [#11331](https://github.com/IntelRealSense/librealsense/pull/11331) - **Update missing packages to installation guide**
+* [#11334](https://github.com/IntelRealSense/librealsense/pull/11334) - **Division by zero might occur in ds5-auto-calibration.cpp**
+* [#11242](https://github.com/IntelRealSense/librealsense/pull/11242) - **scripts: L4T 5.0.2 RLS UVC support**
+* [#11318](https://github.com/IntelRealSense/librealsense/pull/11318) - **Remove network device**
+* [#11312](https://github.com/IntelRealSense/librealsense/pull/11312) - **adding string comparison in case duration comparison fails**
+* [#11305](https://github.com/IntelRealSense/librealsense/pull/11305) - **Remove boost from realsense-file**
+* [#11307](https://github.com/IntelRealSense/librealsense/pull/11307) - **Fix crash when advanced mode = OFF**
+* [#11221](https://github.com/IntelRealSense/librealsense/pull/11221) by [@martinseilerameria](https://github.com/martinseilerameria) - **Add device iterator to ImGui ID stack for device selection pop up in RealSense Viewer**
+* [#11300](https://github.com/IntelRealSense/librealsense/pull/11300) - **add UT verifying no emitter freq option on legacy devices**
+* [#11105](https://github.com/IntelRealSense/librealsense/pull/11105) - **C++14**
+* [#11071](https://github.com/IntelRealSense/librealsense/pull/11071) - **restoring test for d400 pl**
+* [#11287](https://github.com/IntelRealSense/librealsense/pull/11287) - **Remove TM2 (T265) from LibRS**
+* [#11285](https://github.com/IntelRealSense/librealsense/pull/11285) - **Fix viewer histogram equalization at startup**
+* [#11275](https://github.com/IntelRealSense/librealsense/pull/11275) - **add sample.preset to avoid install problems**
+* [#11265](https://github.com/IntelRealSense/librealsense/pull/11265) - **remove L535**
+* [#11237](https://github.com/IntelRealSense/librealsense/pull/11237) - **Python log unit-tests, with hang fix and more**
+* [#11254](https://github.com/IntelRealSense/librealsense/pull/11254) - **Variable Initialization type was changed**
+* [#11235](https://github.com/IntelRealSense/librealsense/pull/11235) - **Stabilize timestamp domain test: sleeping time.**
+* [#11222](https://github.com/IntelRealSense/librealsense/pull/11222) - **Hkr other ds rebased dev**
+* [#11233](https://github.com/IntelRealSense/librealsense/pull/11233) - **Division by zero might occur in viewer.cpp**
+* [#11223](https://github.com/IntelRealSense/librealsense/pull/11223) - **Update emitter frequency minimal fw version to 5.14.0.0**
+* [#11216](https://github.com/IntelRealSense/librealsense/pull/11216) - **Remove nodejs wrapper**
+* [#11217](https://github.com/IntelRealSense/librealsense/pull/11217) by [@hsuys](https://github.com/hsuys) - **GitHub[#11171](https://github.com/IntelRealSense/librealsense/issues/11171)**
+* [#11202](https://github.com/IntelRealSense/librealsense/pull/11202) - **add rsutils::number::running_average<>**
+* [#11214](https://github.com/IntelRealSense/librealsense/pull/11214) - **stabilized-value in pyrsutils; replace 9 cpp tests with 1 py**
+* [#11209](https://github.com/IntelRealSense/librealsense/pull/11209) - **Relax HDR UT KPI**
+* [#11191](https://github.com/IntelRealSense/librealsense/pull/11191) - **rsutils::version, replacing librealsense::firmware_version & sw_update::version**
+* [#11193](https://github.com/IntelRealSense/librealsense/pull/11193) - **Add divide by zero protection**
+* [#11186](https://github.com/IntelRealSense/librealsense/pull/11186) - **Utilities rename to rsutils**
+* [#11179](https://github.com/IntelRealSense/librealsense/pull/11179) - **Reduce cppcheck errors**
+* [#11167](https://github.com/IntelRealSense/librealsense/pull/11167) - **Stabilize timestamp domain test**
+* [#11160](https://github.com/IntelRealSense/librealsense/pull/11160) - **ELPP and utilities changes**
+* [#11136](https://github.com/IntelRealSense/librealsense/pull/11136) - **Hot fix for OCC HA type to use legacy UCAL demo scripts**
+* [#11147](https://github.com/IntelRealSense/librealsense/pull/11147) - **pybind as a dependency in own project; utilities-py; test-split**
+* [#11137](https://github.com/IntelRealSense/librealsense/pull/11137) - **utilities as a library**
+* [#11100](https://github.com/IntelRealSense/librealsense/pull/11100) - **Add ROS2 build step for LibRealSense**
+* [#11078](https://github.com/IntelRealSense/librealsense/pull/11078) - **Add GMSL to RS Viewer for D457**
+* [#11095](https://github.com/IntelRealSense/librealsense/pull/11095) by [@Endruu](https://github.com/Endruu) - **Fix memory leaks in post processing filters**
+
+### Build Environment
+* Solution name in Visual Studio has changed: `librealsense2` -> `realsense2` ... make sure you reopen the new solution after running CMake
+* Librealsense headers previously in `include/librealsense2/utilities` have been moved internally into `third-party/rsutils` and are now a statically-linked library
+	* This means that `realsense2` dependencies now have an additional `rsutils` dependency
+	* If including librealsense via its CMake project, this dependency should be injected automatically and nothing needs to be done
+		* An include directory is automatically added, too: just use
+		      `#include <rsutils/...>`
+	* If `BUILD_PYTHON_BINDINGS` is `ON`, an additional Python library `pyrsutils.pyd` will be built, and includes access to the utilities functions from it... this is mostly for use in CI, but is available for anyone if needed
+* Visual Studio solution projects have been moved around a bit, with most of the main ones (rsutils, python wrappers) now under `Library` alongside `realsense2`
+
+
 ## Release 2.53.1
 Release Date: 6th Dec, 2022
 
