@@ -21,7 +21,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11646](https://github.com/IntelRealSense/librealsense/pull/11646) - **Deprecate apt-key in distribution_linux.md to align with Debian policy [#11644](https://github.com/IntelRealSense/librealsense/issues/11644)** 
 * [#11643](https://github.com/IntelRealSense/librealsense/pull/11643) - **Remove nodejs support from docs**
 * [#11409](https://github.com/IntelRealSense/librealsense/pull/11409) by [@michael-mih](https://github.com/michael-mih) - **Fixed throw misspell**
-* [#11636](https://github.com/IntelRealSense/librealsense/pull/11636) - **Fix bug in [#11625](https://github.com/IntelRealSense/librealsense/issues/11625)**
+* [#11636](https://github.com/IntelRealSense/librealsense/pull/11636) - **Fix bug in #11625**
 * [#11627](https://github.com/IntelRealSense/librealsense/pull/11627) - **Update GHA linux runners to Ubuntu 20**
 * [#11625](https://github.com/IntelRealSense/librealsense/pull/11625) - **Handle exceptions during device creation**
 * [#11626](https://github.com/IntelRealSense/librealsense/pull/11626) by [@jirislaby](https://github.com/jirislaby) - **(gcc-13) include cstdint for *int*_t**
@@ -64,14 +64,11 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11432](https://github.com/IntelRealSense/librealsense/pull/11432) - **Add depth auto exposure mode**
 * [#11399](https://github.com/IntelRealSense/librealsense/pull/11399) - **Detect the new products in the SDK and Viewer: D435f, D435if, D455f, D456**
 * [#11436](https://github.com/IntelRealSense/librealsense/pull/11436) - **Set different ABI to each python module to fix crash on multiple shared python modules**
-    Force pybind11 not to share resources between objects
-    More info here: https://github.com/pybind/pybind11/issues/2898
 * [#11422](https://github.com/IntelRealSense/librealsense/pull/11422) - **refact ds5 to d400**
 * [#11416](https://github.com/IntelRealSense/librealsense/pull/11416) by [@rupprecht](https://github.com/rupprecht) - **Fully qualify `std::move` invocations to fix -Wunqualified-std-cast-call**
 * [#11408](https://github.com/IntelRealSense/librealsense/pull/11408) - **Metadata permission**
 * [#11394](https://github.com/IntelRealSense/librealsense/pull/11394) - **Enumerate video nodes by name**
-* [#11404](https://github.com/IntelRealSense/librealsense/pull/11404) by [@cobar001](https://github.com/cobar001) - **Make minor adjustments to depth-metrics.h and a few dependencies to i…*
-*  (…mprove modularity.)
+* [#11404](https://github.com/IntelRealSense/librealsense/pull/11404) by [@cobar001](https://github.com/cobar001) - **Make minor adjustments to depth-metrics.h and a few dependencies to improve modularity)
 * [#11396](https://github.com/IntelRealSense/librealsense/pull/11396) - **update third-party:tinyfiledialogs version to 3.9.0:  cleanup format-overflow warning**
 * [#11385](https://github.com/IntelRealSense/librealsense/pull/11385) - **D457 MIPI enable multiple cameras for single DES.**
 * [#11402](https://github.com/IntelRealSense/librealsense/pull/11402) - **remove debug message in global_timestamp_reader**
@@ -82,7 +79,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11375](https://github.com/IntelRealSense/librealsense/pull/11375) - **C++latest, step 1**
 * [#11373](https://github.com/IntelRealSense/librealsense/pull/11373) - **Initialization of variables added**
 * [#11372](https://github.com/IntelRealSense/librealsense/pull/11372) - **validating range before set option**
-* [#11369](https://github.com/IntelRealSense/librealsense/pull/11369) - **force update of cppcheck_run.parsed.log in static analysis**  (And fixed one error to test...)
+* [#11369](https://github.com/IntelRealSense/librealsense/pull/11369) - **force update of cppcheck_run.parsed.log in static analysis**
 * [#11359](https://github.com/IntelRealSense/librealsense/pull/11359) - **T265 leftovers in docs and src**
 * [#11356](https://github.com/IntelRealSense/librealsense/pull/11356) - **removing static analysis errors**
 * [#11341](https://github.com/IntelRealSense/librealsense/pull/11341) - **scripts: Add D585 & D585S to metadata patch list in manual scripts**
