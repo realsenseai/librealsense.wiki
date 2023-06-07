@@ -6,16 +6,13 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 
 ### What's new
 - New FW version 5.15.0.2 for the D400 product line
-- Support for new cameras with filters
-- Support for Python 3.11
+- Support for the [D400f family](https://www.intelrealsense.com/stereo-depth-with-ir/) of cameras with filters
+- Support for Python 3.11; Python 3.6 is no longer supported
 - C++14 default in library
 - JetPack 5 collaterals
-
-### What's old
-* Python 3.6 is no longer supported
 - Some content has been removed as part of an overall cleanup initiative to minimize the size and complexity of the SDK:
-	* Removed deprecated camera PIDs, such as TM2 (T265), L535
-	* The network-device functionality has been removed in preparation for a replacement
+	* Removed deprecated camera PIDs, such as T265, L535
+	* The network-device functionality has been removed in preparation for a replacement in the next release
 	* Boost has been removed as a dependency of `realsense-file`
 	* Sqlite, originally meant for use in internal unit-tests, has not been in quite a while and has been removed, and with it `rs2::recording_context` and `rs2::mock_context`
 
