@@ -37,7 +37,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11556](https://github.com/IntelRealSense/librealsense/pull/11556) - **remove useless code in context.cpp**
 * [#11551](https://github.com/IntelRealSense/librealsense/pull/11551) - **change metadata_blob to fit ALL metadata; software_sensor now uses array indexing**
 * [#11541](https://github.com/IntelRealSense/librealsense/pull/11541) - **Type of variable initialization was changed**
-* [#11558](https://github.com/IntelRealSense/librealsense/pull/11558) - **dev -> dds; remove sw_device_extra_data**  (Now that the metadata can encompass all fields #11551)
+* [#11558](https://github.com/IntelRealSense/librealsense/pull/11558) - **remove sw_device_extra_data**  (Now that the metadata can encompass all fields #11551)
 * [#11542](https://github.com/IntelRealSense/librealsense/pull/11542) - **multiple resolutions implementation added, never enabled**
 * [#11519](https://github.com/IntelRealSense/librealsense/pull/11519) - **Viewer small refact**
 * [#11520](https://github.com/IntelRealSense/librealsense/pull/11520) - **limit test-set-gain-stress-test to nightly only**  (LRS-634)
@@ -66,7 +66,6 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11436](https://github.com/IntelRealSense/librealsense/pull/11436) - **Set different ABI to each python module to fix crash on multiple shared python modules**
     Force pybind11 not to share resources between objects
     More info here: https://github.com/pybind/pybind11/issues/2898
-* [#11482](https://github.com/IntelRealSense/librealsense/pull/11482) - **Merge dev to dds**
 * [#11422](https://github.com/IntelRealSense/librealsense/pull/11422) - **refact ds5 to d400**
 * [#11416](https://github.com/IntelRealSense/librealsense/pull/11416) by [@rupprecht](https://github.com/rupprecht) - **Fully qualify `std::move` invocations to fix -Wunqualified-std-cast-call**
 * [#11408](https://github.com/IntelRealSense/librealsense/pull/11408) - **Metadata permission**
@@ -78,7 +77,6 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2541
 * [#11402](https://github.com/IntelRealSense/librealsense/pull/11402) - **remove debug message in global_timestamp_reader**
 * [#11398](https://github.com/IntelRealSense/librealsense/pull/11398) - **fix the streams order in viewer**
 * [#11395](https://github.com/IntelRealSense/librealsense/pull/11395) - **third-party:glad: ignore pedantic directive for sensitive code**
-* [#11428](https://github.com/IntelRealSense/librealsense/pull/11428) - **Feb 12 23 merge dev into hkr**
 * [#11377](https://github.com/IntelRealSense/librealsense/pull/11377) - **calling buffer releasing method earlier**
 * [#11378](https://github.com/IntelRealSense/librealsense/pull/11378) - **Retry on "set_xu" when device is busy**
 * [#11375](https://github.com/IntelRealSense/librealsense/pull/11375) - **C++latest, step 1**
