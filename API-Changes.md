@@ -1,5 +1,6 @@
 ## Version [2.54.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.54.1)
 * Firmware versions reported by librealsense will no longer have leading zeros; i.e., `05.14.0.0` will now be `5.14.0.0`
+* Sqlite, originally meant for use in internal unit-tests, has not been in used for a while and has been removed, and with it `rs2::recording_context` and `rs2::mock_context`
 
 
 ## Version [2.53.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.53.1)
