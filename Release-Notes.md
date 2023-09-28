@@ -1,3 +1,22 @@
+## Release 2.54.2
+Release Date: 28th Sep, 2023
+
+### What's new
+- This is an incremental bug-fix-only release
+- New FW version **5.15.1.0** for the D400 product line
+### Bug Fixes and Enhancements
+* [#12169](https://github.com/IntelRealSense/librealsense/pull/12169) - Cherry pick [#12105](https://github.com/IntelRealSense/librealsense/issues/12105) - **Draw cross in calibration ROI**
+* [#12165](https://github.com/IntelRealSense/librealsense/pull/12165) - Cherry pick [#11892](https://github.com/IntelRealSense/librealsense/issues/11892) -  **Ignore ae mode in drops on set test**
+* [#12164](https://github.com/IntelRealSense/librealsense/pull/12164) - Cherry pick [#12162](https://github.com/IntelRealSense/librealsense/issues/12162) - **rs-hdr fix for d457**
+* [#12161](https://github.com/IntelRealSense/librealsense/pull/12161) - Cherry pick [#12128](https://github.com/IntelRealSense/librealsense/issues/12128) - **UCAL - Restore calibration changed options only after apply or dismiss
+* [#12104](https://github.com/IntelRealSense/librealsense/pull/12104) - Cherry pick [#12054](https://github.com/IntelRealSense/librealsense/pull/12054) - **rs-fw-update tool - handle D457 MIPI device**
+* [#12085](https://github.com/IntelRealSense/librealsense/pull/12085) - Cherry pick [#12042](https://github.com/IntelRealSense/librealsense/issues/12042) & [#12084](https://github.com/IntelRealSense/librealsense/issues/12084) - **D457 Segfault when calling get_motion_intrinsics**
+* [#12079](https://github.com/IntelRealSense/librealsense/pull/12079) - Cherry pick [#12052](https://github.com/IntelRealSense/librealsense/issues/12052) - **hdr options and metadata enabled for mipi**
+* [#12073](https://github.com/IntelRealSense/librealsense/pull/12073) - Cherry pick [#12034](https://github.com/IntelRealSense/librealsense/issues/12034) & [#12038](https://github.com/IntelRealSense/librealsense/issues/12038) - **Update minimal FW version for d455**
+* [#12074](https://github.com/IntelRealSense/librealsense/pull/12074) - Cherry pick [#11995](https://github.com/IntelRealSense/librealsense/issues/11995) - **Close laser emitter on Focal Length calibration**
+* [#12075](https://github.com/IntelRealSense/librealsense/pull/12075) - **Release flow & collateral changes** (no debug info; no C#/Matlab collaterals; etc.)
+
+
 ## Release 2.54.1
 Release Date: 6th Jun, 2023
 
