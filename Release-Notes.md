@@ -4,6 +4,10 @@ Release Date: 28th Sep, 2023
 ### What's new
 - This is an incremental bug-fix-only release
 - New FW version **5.15.1.0** for the D400 product line
+- Robust OCC / Tare. Note: the calibration convergence time has increased
+- Introducing: NEW [D456 camera](https://www.intelrealsense.com/depth-camera-d456/) support
+- Enabled manual HDR for D457
+- FW update tool support for D457
 ### Bug Fixes and Enhancements
 * [#12169](https://github.com/IntelRealSense/librealsense/pull/12169) - Cherry pick [#12105](https://github.com/IntelRealSense/librealsense/issues/12105) - **Draw cross in calibration ROI**
 * [#12165](https://github.com/IntelRealSense/librealsense/pull/12165) - Cherry pick [#11892](https://github.com/IntelRealSense/librealsense/issues/11892) -  **Ignore ae mode in drops on set test**
