@@ -8,7 +8,7 @@ Release Date: 28th Sep, 2023
 * [#12169](https://github.com/IntelRealSense/librealsense/pull/12169) - Cherry pick [#12105](https://github.com/IntelRealSense/librealsense/issues/12105) - **Draw cross in calibration ROI**
 * [#12165](https://github.com/IntelRealSense/librealsense/pull/12165) - Cherry pick [#11892](https://github.com/IntelRealSense/librealsense/issues/11892) -  **Ignore ae mode in drops on set test**
 * [#12164](https://github.com/IntelRealSense/librealsense/pull/12164) - Cherry pick [#12162](https://github.com/IntelRealSense/librealsense/issues/12162) - **rs-hdr fix for d457**
-* [#12161](https://github.com/IntelRealSense/librealsense/pull/12161) - Cherry pick [#12128](https://github.com/IntelRealSense/librealsense/issues/12128) - **UCAL - Restore calibration changed options only after apply or dismiss
+* [#12161](https://github.com/IntelRealSense/librealsense/pull/12161) - Cherry pick [#12128](https://github.com/IntelRealSense/librealsense/issues/12128) - **UCAL - Restore calibration changed options only after apply or dismiss**
 * [#12104](https://github.com/IntelRealSense/librealsense/pull/12104) - Cherry pick [#12054](https://github.com/IntelRealSense/librealsense/pull/12054) - **rs-fw-update tool - handle D457 MIPI device**
 * [#12085](https://github.com/IntelRealSense/librealsense/pull/12085) - Cherry pick [#12042](https://github.com/IntelRealSense/librealsense/issues/12042) & [#12084](https://github.com/IntelRealSense/librealsense/issues/12084) - **D457 Segfault when calling get_motion_intrinsics**
 * [#12079](https://github.com/IntelRealSense/librealsense/pull/12079) - Cherry pick [#12052](https://github.com/IntelRealSense/librealsense/issues/12052) - **hdr options and metadata enabled for mipi**
