@@ -4,6 +4,7 @@ Release Date: 28th Sep, 2023
 ### What's new
 - This is an incremental bug-fix-only release
 - New FW version **5.15.1.0** for the D400 product line
+    - Fixed D457 FW CRC signature in metadata
 - Robust OCC / Tare. Note: the calibration convergence time has increased
 - Introducing: NEW [D456 camera](https://www.intelrealsense.com/depth-camera-d456/) support
 - Enabled manual HDR for D457
