@@ -1,3 +1,19 @@
+## Version [2.55.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.55.1)
+* `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shows in the Viewer as "Hardware FPS") but with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
+* When a context is deleted any callback set with `rs2_set_devices_changed_callback` will no longer get called (see [#12275](https://github.com/IntelRealSense/librealsense/pull/12275))
+* In the Python wrapper, `config.enable_stream()` no longer has default arguments (see [#11861](https://github.com/IntelRealSense/librealsense/pull/11861))
+* New APIs
+    * `rs2_create_context_ex` accepts a JSON configuration to use (see [#10386](https://github.com/IntelRealSense/librealsense/pull/10386)), which can override the default one now loaded from `RS2_CONFIG_FILENAME` (realsense-config.json already used by the Viewer; see [#12432](https://github.com/IntelRealSense/librealsense/pull/12432))
+    * `rs2_device_is_connected` is the same as `rs2_device_hub_is_device_connected`, but does not need a `rs2_device_hub` (see [#12240](https://github.com/IntelRealSense/librealsense/pull/12240))
+    * Added options-changed callbacks via `rs2_set_options_changed_callback`, periodically (by default, every second) querying all options in the sensor and triggering a callback (see [12483](https://github.com/IntelRealSense/librealsense/pull/12483))
+        * The resulting `rs2_options_list` can then be used with `rs2_get_option_value_from_list`, returning `rs2_option_value` comprising an (id, type, and value) (see [#12616](https://github.com/IntelRealSense/librealsense/pull/12616))
+        * Options IDs can now be queried by name via `rs2_option_from_string`, the reverse of `rs2_option_to_string` (see [#12163](https://github.com/IntelRealSense/librealsense/pull/12163))
+        * Related APIs include `rs2_get_option_value`, `rs2_delete_option_value`, `rs2_set_option_value`, `rs2_option_type_to_string`
+    * Added `rs2_gyro_sensitivity_to_string`
+* Removed APIs
+    * `rs2_get_dsm_params` & `rs2_override_dsm_params`, both of which were never really in use
+
+
 ## Version [2.54.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.54.1)
 * Firmware versions reported by librealsense will no longer have leading zeros; i.e., `05.14.0.0` will now be `5.14.0.0`
 * Sqlite, originally meant for use in internal unit-tests, has not been in used for a while and has been removed, and with it `rs2::recording_context` and `rs2::mock_context`
