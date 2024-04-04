@@ -1,5 +1,5 @@
 ## Version [2.55.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.55.1)
-* `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shown in the Viewer as "Hardware FPS") but with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
+* `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shown in the Viewer as "Hardware FPS") and with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
 * When a context is deleted any callback set with `rs2_set_devices_changed_callback` will no longer get called (see [#12275](https://github.com/IntelRealSense/librealsense/pull/12275))
 * In the Python wrapper, `config.enable_stream()` no longer has default arguments (see [#11861](https://github.com/IntelRealSense/librealsense/pull/11861))
 * New APIs
