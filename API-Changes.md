@@ -1,5 +1,5 @@
 ## Version [2.55.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.55.1)
-* `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shown in the Viewer as "Hardware FPS") and with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
+* `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shown in the Viewer as "Hardware FPS") but with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
 * When a context is deleted any callback set with `rs2_set_devices_changed_callback` will no longer get called (see [#12275](https://github.com/IntelRealSense/librealsense/pull/12275))
 * In the Python wrapper, `config.enable_stream()` no longer has default arguments (see [#11861](https://github.com/IntelRealSense/librealsense/pull/11861))
 * New APIs
@@ -9,9 +9,27 @@
         * The resulting `rs2_options_list` can then be used with `rs2_get_option_value_from_list`, returning `rs2_option_value` comprising an (id, type, and value) (see [#12616](https://github.com/IntelRealSense/librealsense/pull/12616))
         * Options IDs can now be queried by name via `rs2_option_from_string`, the reverse of `rs2_option_to_string` (see [#12163](https://github.com/IntelRealSense/librealsense/pull/12163))
         * Related APIs include `rs2_get_option_value`, `rs2_delete_option_value`, `rs2_set_option_value`, `rs2_option_type_to_string`
-    * Added `rs2_gyro_sensitivity_to_string`
+        * Related types include `rs2_option_type` enum, `rs2_option_value`
+    * Added `rs2_gyro_sensitivity_to_string`, `RS2_OPTION_GYRO_SENSITIVITY`, `rs2_gyro_sensitivity` enum
+    * C++ (`rs2::`)
+        * Added `context( uninitialized )` constructor syntax to verbosely construct an uninitialized context
+        * Added `context( char const * json_settings )` constructor to go with `rs2_create_context_ex`
+        * Added `context::operator bool()`
+        * Added `device::get_type()`, `::get_description()` to somewhat "standardize" how devices are reported in a common place
+        * Added `device::operator<()` to properly order devices
+        * Added `device::is_connected()`, calling `rs2_device_is_connected`
+        * Added try-catch block inside `calibration_change_callback::on_calibration_change`
+        * Added `option_value` class managing `rs2_option_value` lifetime
+        * Added `options_list` class managing `rs2_options_list` lifetime, iteration over which results in `option_value`
+        * Added `options::get_option_value()` and `::set_option_value()`, calling `rs2_get_option_value` and `rs2_set_option_value`
+        * Added `options::get_supported_option_values()`, similar to `get_supported_options()` but returning an `options_list` rather than a vector of option-IDs
+        * Added `options::on_options_changed`, making use of new `options_changed_callback`
+        * Added `rs2_frame_callback_sptr`, `rs2_frame_processor_callback_sptr`, `rs2_notifications_callback_sptr`, `rs2_software_device_destruction_callback_sptr`, `rs2_log_callback_sptr`, `rs2_calibration_change_callback_sptr`, `rs2_devices_changed_callback_sptr`, `rs2_playback_status_changed_callback_sptr`, `rs2_update_progress_callback_sptr`, `rs2_options_changed_callback` struct and `rs2_options_changed_callback_sptr` shared_ptr typedefs
 * Removed APIs
-    * `rs2_get_dsm_params` & `rs2_override_dsm_params`, both of which were never really in use
+    * `rs2_get_dsm_params` & `rs2_override_dsm_params`, both of which were never really in use, alogside `rs2_dsm_params`, `rs2_dsm_correction_model`
+    * Removed `rs2::zero_order_invalidation` filter
+    * Removed `rs2::calibrated_sensor` class
+- Added `RS2_CONFIG_FILENAME` define containing the filename of the RealSense configuration file (under `AppData` for Windows, and hidden under the user's home directory with Linux)
 
 
 ## Version [2.54.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.54.1)
