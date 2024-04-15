@@ -1,3 +1,358 @@
+## Release 2.55.1
+Release Date: TBD
+
+### API Changes
+https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2551
+
+### What's new
+TBD
+
+### Bug Fixes and Enhancements
+* [#12849](https://github.com/IntelRealSense/librealsense/pull/12849) - **Fix settings in rs2_create_context**
+* [#12801](https://github.com/IntelRealSense/librealsense/pull/12801) - **Cherry Pick PR [#12799](https://github.com/IntelRealSense/librealsense/issues/12799) l4t: uvc patch fix localversion**
+* [#12800](https://github.com/IntelRealSense/librealsense/pull/12800) - **Cherry Pick PR[#12797](https://github.com/IntelRealSense/librealsense/issues/12797) & PR[#12798](https://github.com/IntelRealSense/librealsense/issues/12798)**: IMU fixes
+* [#12773](https://github.com/IntelRealSense/librealsense/pull/12773) - **Cherry Pick PR [#12772](https://github.com/IntelRealSense/librealsense/issues/12772): fix configuration bug in DQT**
+* [#12769](https://github.com/IntelRealSense/librealsense/pull/12769) - **Cherry Pick PR [#12764](https://github.com/IntelRealSense/librealsense/issues/12764): Jetson Orin JP6 install**
+* [#12768](https://github.com/IntelRealSense/librealsense/pull/12768) - **fix skipped options showing in viewer**
+* [#12715](https://github.com/IntelRealSense/librealsense/pull/12715) - **Gyro sensitivity feature**
+* [#12759](https://github.com/IntelRealSense/librealsense/pull/12759) - **More Coverity issues handled**
+* [#12754](https://github.com/IntelRealSense/librealsense/pull/12754) - **fix coverity issues**
+* [#12753](https://github.com/IntelRealSense/librealsense/pull/12753) - **fix slowness with viewer get_option_values() while drawing**
+* [#12731](https://github.com/IntelRealSense/librealsense/pull/12731) - **WTLAL move to rsutils** (float3 etc.)
+* [#12748](https://github.com/IntelRealSense/librealsense/pull/12748) - **Fix some Coverity issues**
+* [#12745](https://github.com/IntelRealSense/librealsense/pull/12745) - **Revert PR [#12671](https://github.com/IntelRealSense/librealsense/issues/12671): Viewer Accel and Gyro dashboards**
+* [#12743](https://github.com/IntelRealSense/librealsense/pull/12743) - **backend: mipi dfu default nodes**
+* [#12670](https://github.com/IntelRealSense/librealsense/pull/12670) - **hdr test converted to python and stabilized**
+* [#12671](https://github.com/IntelRealSense/librealsense/pull/12671) - **[Viewer] Accel & Gyro dashboards**
+* [#12722](https://github.com/IntelRealSense/librealsense/pull/12722) - **Auto removed from popup**
+* [#12728](https://github.com/IntelRealSense/librealsense/pull/12728) - **Add start_offset param to md parser with crc**
+* [#12687](https://github.com/IntelRealSense/librealsense/pull/12687) by [@m-mead](https://github.com/m-mead) - **Replace calls to cudaDeviceSynchronize with calls to only synchronize the default CUDA stream**
+* [#12720](https://github.com/IntelRealSense/librealsense/pull/12720) - **rs-enum: fix non-zero video index**
+* [#12708](https://github.com/IntelRealSense/librealsense/pull/12708) - **Options: add BOOLEAN & ENUM; rs2_set_option_value**
+* [#12714](https://github.com/IntelRealSense/librealsense/pull/12714) - **backend-v4l2: relax mipi filter**
+* [#12692](https://github.com/IntelRealSense/librealsense/pull/12692) - **Support strobe HMC (Emitter Always On) **
+* [#12661](https://github.com/IntelRealSense/librealsense/pull/12661) - **operator<() on rs2::device uses fw-update-id & check-fw-compat works on recovery devices, too**
+* [#12696](https://github.com/IntelRealSense/librealsense/pull/12696) - **V4l2 mipi compatible**
+* [#12693](https://github.com/IntelRealSense/librealsense/pull/12693) - **Extended HWM - Reuse first chunk**  (Continue [#12682](https://github.com/IntelRealSense/librealsense/issues/12682))
+* [#12683](https://github.com/IntelRealSense/librealsense/pull/12683) - **Small fixes**
+* [#12682](https://github.com/IntelRealSense/librealsense/pull/12682) - **Extended HWM commands refactor**
+* [#12678](https://github.com/IntelRealSense/librealsense/pull/12678) - **Remove HDR option**
+* [#12679](https://github.com/IntelRealSense/librealsense/pull/12679) - **Minimal CMake GHA test fix**
+* [#12589](https://github.com/IntelRealSense/librealsense/pull/12589) - **Create fps_helper.py**
+* [#12668](https://github.com/IntelRealSense/librealsense/pull/12668) - **Add more logs to MD alive test to debug failures**
+* [#12662](https://github.com/IntelRealSense/librealsense/pull/12662) - **Stabilize LibCI with retries until we fix the issues/tests**
+* [#12650](https://github.com/IntelRealSense/librealsense/pull/12650) - **Viewer relies on options-changed notifications, and gets ranges even for r/o options**
+* [#12637](https://github.com/IntelRealSense/librealsense/pull/12637) - **[LRS-GL] Support for Align-SSE**
+* [#12658](https://github.com/IntelRealSense/librealsense/pull/12658) - **Add Auto Exp/Gain Limit feature to all D400 except D415+D457**
+* [#12652](https://github.com/IntelRealSense/librealsense/pull/12652) - **FW logs parser should parse :f format as 32 bit float**
+* [#12655](https://github.com/IntelRealSense/librealsense/pull/12655) - **Link to libusb repo in Copyright fixed**
+* [#12651](https://github.com/IntelRealSense/librealsense/pull/12651) - **Add and update SW release compliance files to the repo**
+* [#12646](https://github.com/IntelRealSense/librealsense/pull/12646) - **reverse py_to_json integer types to match json::parse()**
+* [#12649](https://github.com/IntelRealSense/librealsense/pull/12649) - **doc: support linux kernel 6.5**
+* [#12642](https://github.com/IntelRealSense/librealsense/pull/12642) - **Enhance metadata test to verify sensor timestamp**
+* [#12636](https://github.com/IntelRealSense/librealsense/pull/12636) - **[Viewer] Option Open/Close dashboard area**
+- [#12616](https://github.com/IntelRealSense/librealsense/pull/12616) - **option-value and usage in options-changed notifications**
+* [#12640](https://github.com/IntelRealSense/librealsense/pull/12640) - **[Coverity] Fix Major issues**
+* [#12624](https://github.com/IntelRealSense/librealsense/pull/12624) - **Remove SKU D465**
+* [#12588](https://github.com/IntelRealSense/librealsense/pull/12588) - **[Viewer] Font size slider**
+* [#12628](https://github.com/IntelRealSense/librealsense/pull/12628) - **Add error handling mechanism**
+* [#12582](https://github.com/IntelRealSense/librealsense/pull/12582) - **Auto Exp/Gain Limit feature addition to D435i and D455**
+* [#12602](https://github.com/IntelRealSense/librealsense/pull/12602) - **RealSense kernel 6.5 support.**
+* [#12622](https://github.com/IntelRealSense/librealsense/pull/12622) - **Remove memcpy in HWM & command_transfer**
+* [#12621](https://github.com/IntelRealSense/librealsense/pull/12621) - **Enable blocking advanced mode setting**
+* [#12618](https://github.com/IntelRealSense/librealsense/pull/12618) - **Fix intrinsics calculation for non BROWN models**
+* [#12561](https://github.com/IntelRealSense/librealsense/pull/12561) - **run-unit-tests on ykush devices**
+* [#12615](https://github.com/IntelRealSense/librealsense/pull/12615) - **fix json = json_ref**
+* [#12610](https://github.com/IntelRealSense/librealsense/pull/12610) - **remove "frame counter reset" log when enabling HID stream**
+* [#12600](https://github.com/IntelRealSense/librealsense/pull/12600) - **Fix gated_by_value_option**
+* [#12585](https://github.com/IntelRealSense/librealsense/pull/12585) - **Separate frame archives for IR streams**
+* [#12556](https://github.com/IntelRealSense/librealsense/pull/12556) - **Fixing Depth Alignment in Align-GL processing block**
+* [#12576](https://github.com/IntelRealSense/librealsense/pull/12576) - **[PointCloud] Set texel intrinsic & extrinsic based on selected stream**
+* [#12575](https://github.com/IntelRealSense/librealsense/pull/12575) - **Frame queue per stream, not per extension**
+* [#12573](https://github.com/IntelRealSense/librealsense/pull/12573) - **Improve test.remote reliability**
+* [#12567](https://github.com/IntelRealSense/librealsense/pull/12567) - **fix setting initialization in rs-terminal and -enumerate-devices**
+* [#12563](https://github.com/IntelRealSense/librealsense/pull/12563) - **Align t2ff KPI to validation KPI**
+* [#12555](https://github.com/IntelRealSense/librealsense/pull/12555) - **rsutils::json cleanup & usage**
+* [#12558](https://github.com/IntelRealSense/librealsense/pull/12558) - **Set top level permissions to GHA**
+* [#12557](https://github.com/IntelRealSense/librealsense/pull/12557) - **config: udev rules for d555e dfu device.**
+* [#12554](https://github.com/IntelRealSense/librealsense/pull/12554) - **Fix exceptions when closing the viewer**
+* [#12418](https://github.com/IntelRealSense/librealsense/pull/12418) - **scripts: patch: modify Interface Protocol to UVC1.5 for 5e**
+* [#12550](https://github.com/IntelRealSense/librealsense/pull/12550) - **helper functions for formatted values on metadata**
+* [#12483](https://github.com/IntelRealSense/librealsense/pull/12483) - **Can update options automatically, get notification of value change**
+* [#12541](https://github.com/IntelRealSense/librealsense/pull/12541) - **Unit test for end recording and start streaming again bug fix**
+* [#12544](https://github.com/IntelRealSense/librealsense/pull/12544) - **test-live-frames-fps time to measure based on fps**
+* [#12549](https://github.com/IntelRealSense/librealsense/pull/12549) - **Add logs to unstable unit test - rgb options metadata consistency**
+* [#12540](https://github.com/IntelRealSense/librealsense/pull/12540) - **Add rs2::device type/desc APIs; dynamic col width in rs-enum; json fixes**
+* [#12517](https://github.com/IntelRealSense/librealsense/pull/12517) - **Add is_xxx() to json::nested; empty string in context config**
+* [#12535](https://github.com/IntelRealSense/librealsense/pull/12535) - **Disable test projection-from-recording from running**
+* [#12534](https://github.com/IntelRealSense/librealsense/pull/12534) - **End recording and start streaming again - bug fix **
+* [#12533](https://github.com/IntelRealSense/librealsense/pull/12533) - **Fix Coverity issues**
+* [#12531](https://github.com/IntelRealSense/librealsense/pull/12531) - **Coverity development validation**
+* [#12528](https://github.com/IntelRealSense/librealsense/pull/12528) - **Don't get GVD a second time to check if camera is locked**
+* [#12489](https://github.com/IntelRealSense/librealsense/pull/12489) - **Coverity - Uncaught exception**
+* [#12424](https://github.com/IntelRealSense/librealsense/pull/12424) - **Added class md_attribute_parser_with_crc to dev**
+* [#12511](https://github.com/IntelRealSense/librealsense/pull/12511) - **Fix: Should not set HDR when it is already enabled**
+* [#12513](https://github.com/IntelRealSense/librealsense/pull/12513) - **Refactor the logic and hover text for disabling the record button**
+* [#12508](https://github.com/IntelRealSense/librealsense/pull/12508) - **backlight compensation is for D400 only**
+* [#12481](https://github.com/IntelRealSense/librealsense/pull/12481) - **Test projection from recording**
+* [#12507](https://github.com/IntelRealSense/librealsense/pull/12507) - **Move ASIC & Projector temperatures to D400 only**
+* [#12482](https://github.com/IntelRealSense/librealsense/pull/12482) - **small refactor for synthetic source**
+* [#12498](https://github.com/IntelRealSense/librealsense/pull/12498) - **context construction using make()**
+* [#12506](https://github.com/IntelRealSense/librealsense/pull/12506) - **Spell fix on Jetson docs**
+* [#12484](https://github.com/IntelRealSense/librealsense/pull/12484) - **Make uvc sensor weak pointer**
+* [#12502](https://github.com/IntelRealSense/librealsense/pull/12502) - **udev: fix warnings reported by udevadm verify**
+* [#12494](https://github.com/IntelRealSense/librealsense/pull/12494) - **Add kernels 5.19 and 6.2 to docs**
+* [#12491](https://github.com/IntelRealSense/librealsense/pull/12491) - **fix auto return value error grrrrr**
+* [#12485](https://github.com/IntelRealSense/librealsense/pull/12485) - **[Coverity] Fix an unchecked dynamic cast issues**
+* [#12467](https://github.com/IntelRealSense/librealsense/pull/12467) - **Separate base- from rsutils executable-name; clarify check_false output in unit-tests**
+* [#12480](https://github.com/IntelRealSense/librealsense/pull/12480) - **depth test - removing comparison to no laser**
+* [#12475](https://github.com/IntelRealSense/librealsense/pull/12475) - **Set FW version**
+* [#12473](https://github.com/IntelRealSense/librealsense/pull/12473) - **moving test-image-quality & renaming to test-depth**
+* [#12472](https://github.com/IntelRealSense/librealsense/pull/12472) - **making terminal only functional when focused**
+* [#12466](https://github.com/IntelRealSense/librealsense/pull/12466) - **Add A module (disparity modulation) set and get test**
+* [#12471](https://github.com/IntelRealSense/librealsense/pull/12471) - **add run-unit-tests --device <>**
+* [#12468](https://github.com/IntelRealSense/librealsense/pull/12468) - **Update rsutils::version from 1-2-1-4 bytes to 2-2-2-2**
+* [#12449](https://github.com/IntelRealSense/librealsense/pull/12449) - **image quality test - adding comparison to laser off if depth is detected**
+* [#12465](https://github.com/IntelRealSense/librealsense/pull/12465) - **Fix Coverity issues**
+* [#12448](https://github.com/IntelRealSense/librealsense/pull/12448) - **Participant & liveliness QoS overrides**
+* [#12463](https://github.com/IntelRealSense/librealsense/pull/12463) - **move extract_firmware_version_string() into ds::, d400-private**
+* [#12458](https://github.com/IntelRealSense/librealsense/pull/12458) - **Test point-cloud-from-recordng**
+* [#12456](https://github.com/IntelRealSense/librealsense/pull/12456) - **WA for pipeline start stop until fixed**
+* [#12425](https://github.com/IntelRealSense/librealsense/pull/12425) - **abstract post-processing filter factory via context**
+* [#12402](https://github.com/IntelRealSense/librealsense/pull/12402) - **port tests post-processing-from bag to python**
+* [#12426](https://github.com/IntelRealSense/librealsense/pull/12426) - **Acroname reset on libCI start**
+* [#12447](https://github.com/IntelRealSense/librealsense/pull/12447) - **Fix visual preset depth settings**  (Colored IR settings were set along with RGB settings, moved to be with depth module settings.)
+* [#12446](https://github.com/IntelRealSense/librealsense/pull/12446) - **Handle mutex and CV properly on recovery DFU**
+* [#12384](https://github.com/IntelRealSense/librealsense/pull/12384) - **Add feature-interface to sensors**
+* [#12432](https://github.com/IntelRealSense/librealsense/pull/12432) - **derive context settings from configuration file**
+* [#12439](https://github.com/IntelRealSense/librealsense/pull/12439) - **update dds options documentation**
+* [#12441](https://github.com/IntelRealSense/librealsense/pull/12441) - **use non-copying get_to() in rsutils::json::get_ex()**
+* [#12427](https://github.com/IntelRealSense/librealsense/pull/12427) - **Fix Coverity issues**
+* [#12417](https://github.com/IntelRealSense/librealsense/pull/12417) - **move special_folder into rsutils**
+* [#12428](https://github.com/IntelRealSense/librealsense/pull/12428) - **move to non-virtual register_color_processing_blocks()**
+* [#12423](https://github.com/IntelRealSense/librealsense/pull/12423) - **make sure depth frame is used in hdr check to avoid merged frame from…**
+* [#12360](https://github.com/IntelRealSense/librealsense/pull/12360) - **Updating minimal_cmake_version test**
+* [#12410](https://github.com/IntelRealSense/librealsense/pull/12410) by [@mattiasbax](https://github.com/mattiasbax) - **FIX: Add iostream explicit dependency for building with older gcc (7.5.0)**
+* [#12420](https://github.com/IntelRealSense/librealsense/pull/12420) - **fix PR [#12378](https://github.com/IntelRealSense/librealsense/issues/12378) missing recordable< recommended-pbs >**
+* [#12415](https://github.com/IntelRealSense/librealsense/pull/12415) - **Relax start stop test**
+* [#12399](https://github.com/IntelRealSense/librealsense/pull/12399) - **Color Y formats**
+* [#12395](https://github.com/IntelRealSense/librealsense/pull/12395) - **FW update aligned**
+* [#12408](https://github.com/IntelRealSense/librealsense/pull/12408) - **fix json install for debians**
+* [#12397](https://github.com/IntelRealSense/librealsense/pull/12397) - **Rename temperatures options + add projector temp**
+* [#12398](https://github.com/IntelRealSense/librealsense/pull/12398) - **make json into proper interface lib**
+* [#12396](https://github.com/IntelRealSense/librealsense/pull/12396) - **laser change by textbox now changes value in list to 'Laser'**
+* [#12394](https://github.com/IntelRealSense/librealsense/pull/12394) - **Fix software-device matcher creation**
+* [#12386](https://github.com/IntelRealSense/librealsense/pull/12386) - **third test on image quality removed. now using max laser power**
+* [#12378](https://github.com/IntelRealSense/librealsense/pull/12378) - **remove recommended_processing_blocks_base**
+* [#12368](https://github.com/IntelRealSense/librealsense/pull/12368) - **remove platform dependency in stream.h**
+* [#12372](https://github.com/IntelRealSense/librealsense/pull/12372) - **clean up types.h**
+* [#12369](https://github.com/IntelRealSense/librealsense/pull/12369) - **refactor option.h and related**
+* [#12361](https://github.com/IntelRealSense/librealsense/pull/12361) by [@rhaschke](https://github.com/rhaschke) - **Fix dependencies in package.xml**
+* [#12364](https://github.com/IntelRealSense/librealsense/pull/12364) - **add PR template**
+* [#12322](https://github.com/IntelRealSense/librealsense/pull/12322) - **USB missing icon bug fix**
+* [#12353](https://github.com/IntelRealSense/librealsense/pull/12353) - **refactor software-device, sensor.h, streaming.h**
+* [#12359](https://github.com/IntelRealSense/librealsense/pull/12359) - **Add security.md file**
+* [#12355](https://github.com/IntelRealSense/librealsense/pull/12355) - **removed width restriction for fw version**
+* [#12358](https://github.com/IntelRealSense/librealsense/pull/12358) - **Gyro sensitivity might not be const for all models**
+* [#12357](https://github.com/IntelRealSense/librealsense/pull/12357) - **Align to GVD spec 0.4**
+* [#12354](https://github.com/IntelRealSense/librealsense/pull/12354) - **remove deprecated L500 APIs**
+* [#12356](https://github.com/IntelRealSense/librealsense/pull/12356) - **Add gated_by_value_option option type**
+* [#12350](https://github.com/IntelRealSense/librealsense/pull/12350) - **add tclap interface library**
+* [#12349](https://github.com/IntelRealSense/librealsense/pull/12349) - **Add `ensure_set_xu_option` option type**
+* [#12346](https://github.com/IntelRealSense/librealsense/pull/12346) - **metadata_helper::is_enabled() now returns true if not a USB device**
+* [#12310](https://github.com/IntelRealSense/librealsense/pull/12310) - **realsense2-all**
+* [#12345](https://github.com/IntelRealSense/librealsense/pull/12345) - **fix is_port_enable() on libci**
+* [#12342](https://github.com/IntelRealSense/librealsense/pull/12342) - **Syncer debug**
+* [#12330](https://github.com/IntelRealSense/librealsense/pull/12330) - **fix pybackend missing udev watcher**
+* [#12326](https://github.com/IntelRealSense/librealsense/pull/12326) - **Actual FPS simplification & unit change [API change]**
+* [#12331](https://github.com/IntelRealSense/librealsense/pull/12331) - **move all ExternalProjectTargets into '3rd Party'**
+* [#12334](https://github.com/IntelRealSense/librealsense/pull/12334) - **Removed third test comparing laser on/off**
+* [#12332](https://github.com/IntelRealSense/librealsense/pull/12332) - **use RS2_API_FULL_VERSION_STR in tools**
+* [#12318](https://github.com/IntelRealSense/librealsense/pull/12318) - **Cherry-pick PR [#12309](https://github.com/IntelRealSense/librealsense/issues/12309) - Fix pybind arg names**
+* [#12281](https://github.com/IntelRealSense/librealsense/pull/12281) - **Image quality test**
+* [#12303](https://github.com/IntelRealSense/librealsense/pull/12303) - **remove ppa install for GHA and fix U22 log files**
+* [#12301](https://github.com/IntelRealSense/librealsense/pull/12301) - **Fix wrong user message when trying to backup camera flash**
+* [#12289](https://github.com/IntelRealSense/librealsense/pull/12289) - **remove rs2 structs from context.h**
+* [#12298](https://github.com/IntelRealSense/librealsense/pull/12298) - **Use optical module SN + Disable FW backup stage**
+* [#12297](https://github.com/IntelRealSense/librealsense/pull/12297) - **Clean up types.h a little**
+* [#12283](https://github.com/IntelRealSense/librealsense/pull/12283) - **[GHA] Fix Minimal CMake version test**
+* [#12282](https://github.com/IntelRealSense/librealsense/pull/12282) - **Deadlock test & unit-test-config now listens to donotrun**
+* [#12275](https://github.com/IntelRealSense/librealsense/pull/12275) - **Context callback changes and device mutex removal [API change]**
+* [#12270](https://github.com/IntelRealSense/librealsense/pull/12270) - **static hw_monitor::build_command()**
+* [#12272](https://github.com/IntelRealSense/librealsense/pull/12272) - **Setting preset does not update color options**
+* [#12248](https://github.com/IntelRealSense/librealsense/pull/12248) - **Fix build DQT with visual studio 2017**
+* [#12269](https://github.com/IntelRealSense/librealsense/pull/12269) - **remove context knowledge of playback devices**
+* [#12266](https://github.com/IntelRealSense/librealsense/pull/12266) - **Fixing GHA Minimal CMake version check**
+* [#12265](https://github.com/IntelRealSense/librealsense/pull/12265) - **rscore/device-factory base & usage in context; fix warning**
+* [#12241](https://github.com/IntelRealSense/librealsense/pull/12241) - **hexarray & hexdump**
+* [#12259](https://github.com/IntelRealSense/librealsense/pull/12259) - **Device hub fixes and small refactor in backend**
+* [#12257](https://github.com/IntelRealSense/librealsense/pull/12257) - **Catch2 v3.4 as static lib; U22 in GHA**
+* [#12255](https://github.com/IntelRealSense/librealsense/pull/12255) - **Add support to update multiple MIPI devices in rs-fw-update tool**
+* [#12243](https://github.com/IntelRealSense/librealsense/pull/12243) - **Singleton backend/device-watcher**
+* [#12247](https://github.com/IntelRealSense/librealsense/pull/12247) - **add unit-test-config --not-live and make use in GHA**
+* [#11900](https://github.com/IntelRealSense/librealsense/pull/11900) by [@ciandonovan](https://github.com/ciandonovan) - **Refactor device enumeration for unprivileged containers**
+* [#12118](https://github.com/IntelRealSense/librealsense/pull/12118) - **GHA checking CMake minimal version test**
+* [#12225](https://github.com/IntelRealSense/librealsense/pull/12225) - **Replaced travis with Github Actions on readme files**
+* [#12234](https://github.com/IntelRealSense/librealsense/pull/12234) - **Y16 calibration format test**
+* [#12217](https://github.com/IntelRealSense/librealsense/pull/12217) - **backend-device-factory: separation from context**
+* [#12240](https://github.com/IntelRealSense/librealsense/pull/12240) - **add rs2_device_is_connected, rs2::device::is_connected [API change]**
+* [#12239](https://github.com/IntelRealSense/librealsense/pull/12239) - **enable unit-test-config --live**
+* [#12219](https://github.com/IntelRealSense/librealsense/pull/12219) - **Simplify time-service usage**
+* [#12228](https://github.com/IntelRealSense/librealsense/pull/12228) - **Signal in rsutils**
+* [#12231](https://github.com/IntelRealSense/librealsense/pull/12231) - **master -> development**
+* [#12230](https://github.com/IntelRealSense/librealsense/pull/12230) - **promote v2.54.2 to master**
+* [#12223](https://github.com/IntelRealSense/librealsense/pull/12223) - **fix unit-test-config cmake file detection; add cmake:dependencies**
+* [#12224](https://github.com/IntelRealSense/librealsense/pull/12224) - **New color for button on pop up window Viewer updated**
+* [#12200](https://github.com/IntelRealSense/librealsense/pull/12200) - **Refactor device.h**
+* [#12212](https://github.com/IntelRealSense/librealsense/pull/12212) - **allow multi filters for fw update via viewer**
+* [#12209](https://github.com/IntelRealSense/librealsense/pull/12209) - **Enable D457 FW update on LibCI**
+* [#12207](https://github.com/IntelRealSense/librealsense/pull/12207) - **win_event_device_watcher wait before notify**
+* [#12210](https://github.com/IntelRealSense/librealsense/pull/12210) - **Handle Coverity issues**
+* [#12195](https://github.com/IntelRealSense/librealsense/pull/12195) - **Fix static-analysis issue in frame_holder**
+* [#12193](https://github.com/IntelRealSense/librealsense/pull/12193) by [@hsuys](https://github.com/hsuys) - **Fix GetDistance() issue for SoftwareDevice in C#**
+* [#12196](https://github.com/IntelRealSense/librealsense/pull/12196) - **SW device depth-units per sensor's DEPTH_UNITS, if set**
+* [#12204](https://github.com/IntelRealSense/librealsense/pull/12204) - **Prevent the RGB camera from being disabled during FL calibration**
+* [#12201](https://github.com/IntelRealSense/librealsense/pull/12201) - **fix access violation when exiting viewer with playback device**
+* [#12191](https://github.com/IntelRealSense/librealsense/pull/12191) by [@AllenIsaacJose](https://github.com/AllenIsaacJose) - **Update installation_jetson.md**
+* [#12138](https://github.com/IntelRealSense/librealsense/pull/12138) - **Remove recordable<> from many interfaces**
+* [#12175](https://github.com/IntelRealSense/librealsense/pull/12175) - **Add cmdline args to realsense-viewer**
+* [#12174](https://github.com/IntelRealSense/librealsense/pull/12174) - **Fix Coverity issue**
+* [#12013](https://github.com/IntelRealSense/librealsense/pull/12013) - **Refactor Windows documentation**
+* [#12167](https://github.com/IntelRealSense/librealsense/pull/12167) - **calling the continuation method even on frame alloc failure**
+* [#12163](https://github.com/IntelRealSense/librealsense/pull/12163) - **Options registry for non-built-in options**
+* [#12162](https://github.com/IntelRealSense/librealsense/pull/12162) - **do not use IR frame for hdr merging if it does not support meta data**
+* [#12149](https://github.com/IntelRealSense/librealsense/pull/12149) - **Refactor frame interfaces and structures**
+* [#12160](https://github.com/IntelRealSense/librealsense/pull/12160) - **fix update_device::get_device_info**
+* [#12151](https://github.com/IntelRealSense/librealsense/pull/12151) by [@mengyui](https://github.com/mengyui) - **update project files to Android Studio 2022 with AGP 8.0**
+* [#12153](https://github.com/IntelRealSense/librealsense/pull/12153) - **[testing] disable ports only if acroname is connected**
+* [#12152](https://github.com/IntelRealSense/librealsense/pull/12152) - **Fw logger multipe devices**
+* [#10593](https://github.com/IntelRealSense/librealsense/pull/10593) by [@mengyui](https://github.com/mengyui) - **when launch DQT using default depth/ir profiles**
+* [#10965](https://github.com/IntelRealSense/librealsense/pull/10965) by [@kyosho-](https://github.com/kyosho-) - **Android 12 Support**
+* [#12141](https://github.com/IntelRealSense/librealsense/pull/12141) - **Devinfo**
+* [#12121](https://github.com/IntelRealSense/librealsense/pull/12121) - **Removing tensorflow wrapper example n.4 & n.5**
+* [#12143](https://github.com/IntelRealSense/librealsense/pull/12143) - **Move lazy to rsutils**
+* [#12060](https://github.com/IntelRealSense/librealsense/pull/12060) - **merge ADL branch to development.**
+* [#12146](https://github.com/IntelRealSense/librealsense/pull/12146) - **script: patches: jammy 6.2 append W10 format for D415**
+* [#12120](https://github.com/IntelRealSense/librealsense/pull/12120) - **scripts: patches: metadata: append SKU**
+* [#12132](https://github.com/IntelRealSense/librealsense/pull/12132) - **[testing] add retries directive**
+* [#12124](https://github.com/IntelRealSense/librealsense/pull/12124) - **add BUILD_LEGACY_PYBACKEND default OFF**
+* [#12115](https://github.com/IntelRealSense/librealsense/pull/12115) - **Fix get_intrinsics for unrectified image**
+* [#12128](https://github.com/IntelRealSense/librealsense/pull/12128) - **Restore calibration changed options only after apply or dismiss**
+* [#12126](https://github.com/IntelRealSense/librealsense/pull/12126) - **fix motion_get_intrinsics**
+* [#12109](https://github.com/IntelRealSense/librealsense/pull/12109) - **sw-dev profiles work; shorter rs-enum-devs output; use-basic-formats -> format-conversion**
+* [#12114](https://github.com/IntelRealSense/librealsense/pull/12114) - **move platform_camera out of context.cpp; remove recovery_info**
+* [#12110](https://github.com/IntelRealSense/librealsense/pull/12110) - **scripts: patches: append SKUs**
+* [#12108](https://github.com/IntelRealSense/librealsense/pull/12108) - **merge ADL to development**
+* [#12105](https://github.com/IntelRealSense/librealsense/pull/12105) - **Draw cross in calibration ROI**
+* [#12095](https://github.com/IntelRealSense/librealsense/pull/12095) - **rs-enumerate-devices fix**
+* [#12054](https://github.com/IntelRealSense/librealsense/pull/12054) - **rs-fw-update tool - handle D457 MIPI device**
+* [#12102](https://github.com/IntelRealSense/librealsense/pull/12102) - **scripts: ipu6 bind commentary**
+* [#12096](https://github.com/IntelRealSense/librealsense/pull/12096) - **scripts: support for kernel 6.2**
+* [#12101](https://github.com/IntelRealSense/librealsense/pull/12101) - **scripts: patch will skip hid for fixed versions**
+* [#12099](https://github.com/IntelRealSense/librealsense/pull/12099) - **Patch 5.4.232 noiio**
+* [#12078](https://github.com/IntelRealSense/librealsense/pull/12078) - **[testing] recycle all ports at start & disable all ports when finish**
+* [#12040](https://github.com/IntelRealSense/librealsense/pull/12040) - **Port test record-software-device  to python**
+* [#12070](https://github.com/IntelRealSense/librealsense/pull/12070) - **scripts: ipu6 aggregated camera support.**
+* [#12084](https://github.com/IntelRealSense/librealsense/pull/12084) - **Remove redundant file**
+* [#12042](https://github.com/IntelRealSense/librealsense/pull/12042) - **D457 Segfault when calling get_motion_intrinsics**
+* [#12083](https://github.com/IntelRealSense/librealsense/pull/12083) - **fix string concats in versions-db-manager.cpp**
+* [#12003](https://github.com/IntelRealSense/librealsense/pull/12003) by [@autoantwort](https://github.com/autoantwort) - **CMake: Use plain add_library**
+* [#12041](https://github.com/IntelRealSense/librealsense/pull/12041) - **merge to dev**
+* [#12052](https://github.com/IntelRealSense/librealsense/pull/12052) - **hdr options and metadata enabled for mipi**
+* [#12023](https://github.com/IntelRealSense/librealsense/pull/12023) - **scripts: rs-enum: update enumeration for jetson devices.**
+* [#11953](https://github.com/IntelRealSense/librealsense/pull/11953) - **GHA - Remove Foxy (EOL) and Galactic (EOL), add Iron (New Distro)**
+* [#12051](https://github.com/IntelRealSense/librealsense/pull/12051) - **remove debug enforcement (-g) from unix compile options**
+* [#12038](https://github.com/IntelRealSense/librealsense/pull/12038) - **Fix minimal FW version UT**
+* [#12034](https://github.com/IntelRealSense/librealsense/pull/12034) - **Update minimal FW version for d455**
+* [#12029](https://github.com/IntelRealSense/librealsense/pull/12029) - **Fix formats-converter bug **
+* [#11949](https://github.com/IntelRealSense/librealsense/pull/11949) - **Porting legacy live test - test software-device motion stream**
+* [#11969](https://github.com/IntelRealSense/librealsense/pull/11969) - **scripts: ipu6: fix media controller index**
+* [#12008](https://github.com/IntelRealSense/librealsense/pull/12008) - **merge to development**
+* [#11990](https://github.com/IntelRealSense/librealsense/pull/11990) - **IMU with combined motion stream**
+* [#12002](https://github.com/IntelRealSense/librealsense/pull/12002) - **Remove L500**
+* [#11995](https://github.com/IntelRealSense/librealsense/pull/11995) - **Close laser emitter on Focal Length calibration**
+* [#11992](https://github.com/IntelRealSense/librealsense/pull/11992) - **[RS-Viewer] 3D D455 model added**
+* [#11988](https://github.com/IntelRealSense/librealsense/pull/11988) - **Remove SR300**
+* [#11989](https://github.com/IntelRealSense/librealsense/pull/11989) - **Update API comment**
+* [#11946](https://github.com/IntelRealSense/librealsense/pull/11946) - **DDS using generic format types**
+* [#11962](https://github.com/IntelRealSense/librealsense/pull/11962) - **Fix building with -DBUILD_EASYLOGGINGPP=OFF**
+* [#11959](https://github.com/IntelRealSense/librealsense/pull/11959) - **Fix the installation target directory of the pyrealsense2**
+* [#11952](https://github.com/IntelRealSense/librealsense/pull/11952) - **Add full version attribute for python wrapper**
+* [#11880](https://github.com/IntelRealSense/librealsense/pull/11880) - **Legacy live test - Units transform test**
+* [#11930](https://github.com/IntelRealSense/librealsense/pull/11930) - **[testing] improve exception handling in rspy.test**
+* [#11713](https://github.com/IntelRealSense/librealsense/pull/11713) - **Refactoring Linux installation guide**
+* [#11851](https://github.com/IntelRealSense/librealsense/pull/11851) by [@mengyui](https://github.com/mengyui) - **Fix YCrCb2RGB issue in CUDA code.**
+* [#11915](https://github.com/IntelRealSense/librealsense/pull/11915) - **Linux collaterals in single build dir**
+* [#11850](https://github.com/IntelRealSense/librealsense/pull/11850) - **virtual software_device::add_xxx_stream(); support in formats-converter**
+* [#11861](https://github.com/IntelRealSense/librealsense/pull/11861) - **Python wrapper - Explicit config `enable_stream(...)` to have unique arg count [API CHANGE]**
+* [#11917](https://github.com/IntelRealSense/librealsense/pull/11917) by [@davids91](https://github.com/davids91) - **Fixed compile error: ‘uint64_t’ does not name a type**
+* [#11902](https://github.com/IntelRealSense/librealsense/pull/11902) - **backend-v4l: stop metadata before video for ipu6**
+* [#11907](https://github.com/IntelRealSense/librealsense/pull/11907) by [@WurmD](https://github.com/WurmD) - **fix: issue [#11899](https://github.com/IntelRealSense/librealsense/issues/11899) log line fix**
+* [#11903](https://github.com/IntelRealSense/librealsense/pull/11903) - **fix cppcheck parser for missing 'file0' in error**
+* [#11892](https://github.com/IntelRealSense/librealsense/pull/11892) - **depth ae mode added to options to ignore in test**
+* [#11886](https://github.com/IntelRealSense/librealsense/pull/11886) - **merge master to dev**
+* [#11858](https://github.com/IntelRealSense/librealsense/pull/11858) - **Update synthetic-stream.cpp**
+* [#11856](https://github.com/IntelRealSense/librealsense/pull/11856) - **remove internal unit-tests (with BUILD_INTERNAL_UNIT_TESTS)**
+* [#11810](https://github.com/IntelRealSense/librealsense/pull/11810) - **Formats-converter renaming and adding comments for clarity**
+* [#11822](https://github.com/IntelRealSense/librealsense/pull/11822) - **Adlp metadata**
+* [#11834](https://github.com/IntelRealSense/librealsense/pull/11834) - **log_to_console now logs to console in Windows**
+* [#11837](https://github.com/IntelRealSense/librealsense/pull/11837) - **scripts: support for jammy 5.19**
+* [#11840](https://github.com/IntelRealSense/librealsense/pull/11840) - **patches: Change device match to uvc1.5 compliant.**
+* [#11825](https://github.com/IntelRealSense/librealsense/pull/11825) - **scripts: patch-hid ignore 5.15.0-72+**
+* [#11830](https://github.com/IntelRealSense/librealsense/pull/11830) - **create rsutils-os.cpp, rsutils-os.h**
+* [#11780](https://github.com/IntelRealSense/librealsense/pull/11780) - **Fix CMake build on a root folder that contains spaces**
+* [#11801](https://github.com/IntelRealSense/librealsense/pull/11801) - **using the method both from sensor and ros_reader**
+* [#11714](https://github.com/IntelRealSense/librealsense/pull/11714) - **Formats conversion**
+* [#11766](https://github.com/IntelRealSense/librealsense/pull/11766) by [@Allius27](https://github.com/Allius27) - **create temporary file in build directory instead of source**
+* [#11760](https://github.com/IntelRealSense/librealsense/pull/11760) - **Add GHA timeout**
+* [#11637](https://github.com/IntelRealSense/librealsense/pull/11637) - **RS-Viewer : metadata scrollbar added**
+* [#11751](https://github.com/IntelRealSense/librealsense/pull/11751) - **[testing] improve rspy.test.remote.Error output**
+* [#11707](https://github.com/IntelRealSense/librealsense/pull/11707) - **replace rspy.test abort_on_fail:bool with on_fail:str (ABORT/RAISE/LOG)**
+* [#11711](https://github.com/IntelRealSense/librealsense/pull/11711) - **Verify support for options before setting them**
+* [#11697](https://github.com/IntelRealSense/librealsense/pull/11697) - **Fix unstable test metadata alive **
+* [#11668](https://github.com/IntelRealSense/librealsense/pull/11668) - **live-frames-fps test monitors frame drops**
+* [#11695](https://github.com/IntelRealSense/librealsense/pull/11695) - **add metadata-syncer unit-tests**
+* [#11699](https://github.com/IntelRealSense/librealsense/pull/11699) - **Allow change AE type while not streaming (even if AE is on)**
+* [#11665](https://github.com/IntelRealSense/librealsense/pull/11665) - **improve shorten_json_string; use std::string for json; [testing] improve test.remote & GHA**
+* [#11666](https://github.com/IntelRealSense/librealsense/pull/11666) - **Run more tests on more devices**
+* [#11664](https://github.com/IntelRealSense/librealsense/pull/11664) - **Add a short stress test for start/stop**
+* [#11653](https://github.com/IntelRealSense/librealsense/pull/11653) - **Metadata test alive calibration**
+* [#11651](https://github.com/IntelRealSense/librealsense/pull/11651) by [@coolsarne](https://github.com/coolsarne) - **Added support for D405 camera**
+* [#11650](https://github.com/IntelRealSense/librealsense/pull/11650) - **add "gha" to rspy.test.context using GITHUB_ACTIONS env var**
+* [#11647](https://github.com/IntelRealSense/librealsense/pull/11647) - **Remove unrelated device in metadata test**
+* [#11618](https://github.com/IntelRealSense/librealsense/pull/11618) - **adl-p temporary disable metadata node**
+* [#11615](https://github.com/IntelRealSense/librealsense/pull/11615) - **refactor & optimize frame creation, invocation, metadata syncing**
+* [#11600](https://github.com/IntelRealSense/librealsense/pull/11600) - **MD performance and misc changes**
+* [#11598](https://github.com/IntelRealSense/librealsense/pull/11598) - **add slice and shorten_json_string**
+* [#11592](https://github.com/IntelRealSense/librealsense/pull/11592) - **rs-enum: support for metadata nodes format updates**
+* [#11566](https://github.com/IntelRealSense/librealsense/pull/11566) - **Add support for post processing filters**
+* [#11587](https://github.com/IntelRealSense/librealsense/pull/11587) - **external json & pybind11_json**
+* [#11561](https://github.com/IntelRealSense/librealsense/pull/11561) - **rsutils::deferred RAII; change archive to move data**
+* [#11550](https://github.com/IntelRealSense/librealsense/pull/11550) - **[ADL-P] Automate rs-enum script to udev rules**
+* [#11412](https://github.com/IntelRealSense/librealsense/pull/11412) - **Search extra_data for software-device**
+* [#11536](https://github.com/IntelRealSense/librealsense/pull/11536) - **add rsutils::os::executable_name()**
+* [#11534](https://github.com/IntelRealSense/librealsense/pull/11534) - **add D415 formats**
+* [#11472](https://github.com/IntelRealSense/librealsense/pull/11472) - **backend: dfu - add support for multiple cameras**
+* [#11489](https://github.com/IntelRealSense/librealsense/pull/11489) - **fix cppcheck warnings**
+* [#11446](https://github.com/IntelRealSense/librealsense/pull/11446) - **[testing] add proper indents to rspy.test failures**
+* [#11145](https://github.com/IntelRealSense/librealsense/pull/11145) - **Update rsutils::shared_ptr_singleton; [testing] run-unit-tests --tag negation & using manifest**
+* [#11319](https://github.com/IntelRealSense/librealsense/pull/11319) - **Enumerate video nodes by name**
+* [#11324](https://github.com/IntelRealSense/librealsense/pull/11324) - **[testing] add rspy.test.check_float_lists**
+* [#11294](https://github.com/IntelRealSense/librealsense/pull/11294) - **color processing block acc to platform**
+* [#11295](https://github.com/IntelRealSense/librealsense/pull/11295) - **[ADL-P] LRS V4L2 Backend MPLANE streaming support**
+* [#11165](https://github.com/IntelRealSense/librealsense/pull/11165) - **Build_CI restructure with live-tests on Linux only**
+* [#11102](https://github.com/IntelRealSense/librealsense/pull/11102) - **[testing] change rspy.test.check_equal() to throw an exception for lists**
+* [#11080](https://github.com/IntelRealSense/librealsense/pull/11080) - **clean up rs-enumerate-devices tab output; add --verbose**
+* [#11075](https://github.com/IntelRealSense/librealsense/pull/11075) - **rs-enumerate-devices works**
+* [#11063](https://github.com/IntelRealSense/librealsense/pull/11063) - **add operator<() to rs2::device**
+* [#11042](https://github.com/IntelRealSense/librealsense/pull/11042) - **move json utils into utilities/json.h**
+* [#11036](https://github.com/IntelRealSense/librealsense/pull/11036) - **fix throws; in locked_transfer::send_receive; [testing] fix test-rgb-options-metadata-consistency**
+* [#11022](https://github.com/IntelRealSense/librealsense/pull/11022) - **CUDA fixes for dds branch in release flow**
+* [#10386](https://github.com/IntelRealSense/librealsense/pull/10386) - **context json settings**
+
+**Full Changelog**: https://github.com/IntelRealSense/librealsense/compare/v2.54.2...v2.55.1
+
+
 ## Release 2.54.2
 Release Date: 28th Sep, 2023
 
