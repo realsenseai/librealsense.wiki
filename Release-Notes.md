@@ -1,11 +1,35 @@
 ## Release 2.55.1
-Release Date: TBD
+Release Date: April 21st, 2024
 
 ### API Changes
 https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2551
 
 ### What's new
-TBD
+- Support for variable IMU gyro sensitivity on D455 and D435i
+- MIPI
+    - Enumerate video nodes by name (JP5 and newer)
+    - `rs-fw-update` can update multiple devices
+    - Please **reinstall** udev rules and [driver](https://github.com/IntelRealSense/realsense_mipi_platform_driver/releases/tag/v1.0.1.21) (v1.0.1.21)
+- Linux compilation collaterals are now placed inside `build/<configuration>` directory (e.g., `build/Release`) rather than spread out in different project directories (like in Windows)
+- And additional static compilation target `realsense2-all` is now available, packaging all other dependent libraries for ease of use
+- Removed support for L515, SR300
+- Support for Linux kernels 5.19, 6.2, 6.5
+    - Please make sure DKMS is up-to-date
+- Support for JetPack 6.0
+- Added periodic options-changed notifications (see API changes)
+- Auto Exposure Limit & Auto Gain Limit options are back and now available across the D400 line except D415 and D457
+- Added SSE optimizations for alignment processing
+- Metadata scrollbar in the Viewer
+- New rs-enumerate-devices format for better readability
+
+### New FW version **[5.16.0.1](https://dev.intelrealsense.com/docs/firmware-releases)**
+- IMU values are now reported by the camera as 32 bits, for both accelerometer and gyroscope values
+- This API change will **NOT** work with older versions of LibRealSense!
+    | IMU       | SDK >= 5.16                                                                                         | SDK < 5.16                                   |
+    | --------- | --------------------------------------------------------------------------------------------------- | -------------------------------------------- |
+    | FW = 5.16 | D455/D435i: **dynamic** gyro sensitivity.<br>All other SKUs: static gyro sensitivity (1000 Deg/Sec) | **Corrupted** IMU values (both Gyro + Accel) |
+    | FW < 5.16 | Static gyro sensitivity (1000 Deg/Sec)                                                              | Static gyro sensitivity (1000 Deg/Sec)       |
+
 
 ### Bug Fixes and Enhancements
 * [#12849](https://github.com/IntelRealSense/librealsense/pull/12849) - **Fix settings in rs2_create_context**
