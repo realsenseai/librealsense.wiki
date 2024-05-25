@@ -12,8 +12,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2551
     - Please **reinstall** udev rules and [driver](https://github.com/IntelRealSense/realsense_mipi_platform_driver/releases/tag/v1.0.1.21) (v1.0.1.21)
 - Linux compilation collaterals are now placed inside `build/<configuration>` directory (e.g., `build/Release`) rather than spread out in different project directories (like in Windows)
 - And additional static compilation target `realsense2-all` is now available, packaging all other dependent libraries for ease of use
-- Removed support for SR300
-- Removed support for L515:
+- Removed support for SR300 and L515; please see previous versions:
     - The last validated release supporting L515 camera is: [Version 2.50.0](https://github.com/IntelRealSense/librealsense/releases/tag/v2.50.0)
     - SDK version [2.54.2](https://github.com/IntelRealSense/librealsense/releases/tag/v2.54.2) supports L515 but was not validated
     - For more information please refer to https://www.intelrealsense.com/message-to-customers/
