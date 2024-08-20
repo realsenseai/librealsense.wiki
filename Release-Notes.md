@@ -20,7 +20,6 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-bet
 ### Bug Fixes and Enhancements
 [Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.55.1...v2.56.1)
 * [#13168](https://github.com/IntelRealSense/librealsense/pull/13168) - **change get/set calibration config API to work with JSONs directly**
-* [#13154](https://github.com/IntelRealSense/librealsense/pull/13154) - **add support for D555 FL calibration**
 * [#13166](https://github.com/IntelRealSense/librealsense/pull/13166) - **enable adding metadata of size bigger than 255 bytes in playback device**
 * [#13157](https://github.com/IntelRealSense/librealsense/pull/13157) - **update docs for u24 additon and u18 removal**
 * [#12335](https://github.com/IntelRealSense/librealsense/pull/12335) - **fps permutations test**
