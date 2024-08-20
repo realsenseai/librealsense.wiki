@@ -55,7 +55,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-bet
 * [#13033](https://github.com/IntelRealSense/librealsense/pull/13033) - **d500 devices - hw ts from capture stats**
 * [#13048](https://github.com/IntelRealSense/librealsense/pull/13048) - **fix 'format not a string literal' warning**
 * [#13042](https://github.com/IntelRealSense/librealsense/pull/13042) - **add motion_frame::get_combined_motion_data() for DDS Motion streams**
-* [#13045](https://github.com/IntelRealSense/librealsense/pull/13045) - **Update NVIDIA docs **  (Fix NVIDIA B & TM [Aligned to development doc])
+* [#13045](https://github.com/IntelRealSense/librealsense/pull/13045) - **Update NVIDIA docs**  (Fix NVIDIA B & TM [Aligned to development doc])
 * [#13012](https://github.com/IntelRealSense/librealsense/pull/13012) - **Update NVIDIA docs**
 * [#13041](https://github.com/IntelRealSense/librealsense/pull/13041) - **fix DDS motion stream to show gyro/accel components**
 * [#12251](https://github.com/IntelRealSense/librealsense/pull/12251) by [@hsuys](https://github.com/hsuys) - **Fix D457 RGB sensor exposure control range issue**
