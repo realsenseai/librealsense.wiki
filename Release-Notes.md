@@ -5,7 +5,7 @@ Release Date: August 20th, 2024
 
 ### API Changes
 https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561
-Please note that API changes in beta versions may not be final.
+<br>Please note that API changes in beta versions may not be final.
 
 ### What's new
 - SDK API documentation is back: [Doxygen](https://intelrealsense.github.io/librealsense/doxygen/annotated.html) (C++) and [Sphinx](https://intelrealsense.github.io/librealsense/python_docs/_generated/pyrealsense2.html) (Python)
