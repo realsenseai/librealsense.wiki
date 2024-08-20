@@ -1,3 +1,14 @@
+## Version [2.56.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.1) beta
+Please note that API changes in beta versions may not be final.
+* added `RS2_OPTION_REGION_OF_INTEREST` and its type, `RS2_OPTION_TYPE_RECT` and `rs2_option_rect`
+* New APIs
+    * `rs2_start_collecting_fw_logs` and `rs2_stop_collecting_fw_logs` to start/stop FW logging for a specific device, with C++ `rs2::device::start_collecting()` and `stop_collecting()`
+    * `rs2_get_fw_log_parsed_module_name` to get the FW log parsed message module name
+    * `rs2_pipeline_set_device` to set the device used by the pipeline, with C++ `rs2::pipeline::set_device()`
+    * `rs2_get_calibration_config` and `rs2_set_calibration_config` to get & set calibration configuration using JSON
+    * `rs2::motion_frame::get_combined_motion_data()` can be used for access to the plain motion data used with `RS2_STREAM_MOTION` and `RS2_FORMAT_COMBINED_MOTION`
+
+
 ## Version [2.55.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.55.1)
 * `RS2_FRAME_METADATA_ACTUAL_FPS` better reflects actual HW FPS (based on timestamp & frame counts; same as shown in the Viewer as "Hardware FPS") but with better precision, with each unit being 0.001 FPS (see [#12326](https://github.com/IntelRealSense/librealsense/pull/12326))
 * When a context is deleted any callback set with `rs2_set_devices_changed_callback` will no longer get called (see [#12275](https://github.com/IntelRealSense/librealsense/pull/12275))
