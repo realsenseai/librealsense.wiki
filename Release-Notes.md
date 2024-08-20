@@ -16,6 +16,7 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-bet
 - Python 3.7, JetPack 4.0 and Ubuntu 18 are all EOL — We are pleased to continue offering the source code for developers who wish to download and compile it for their own use
 - Added support for exposure dynamically update in runtime while HDR mode is enabled
 - Bug fixes (see full changelog)
+- New version of the MIPI drivers, version [1.0.1.23](https://github.com/IntelRealSense/realsense_mipi_platform_driver/releases/tag/v1.0.1.23)
 
 ### Bug Fixes and Enhancements
 [Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.55.1...v2.56.1)
