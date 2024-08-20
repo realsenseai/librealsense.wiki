@@ -1,3 +1,140 @@
+## Release 2.56.1 beta
+Release Date: August 20th, 2024
+
+### This is a PRE-PRODUCTION interim release, with limited validation but no known major issues.
+
+### API Changes
+https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561
+Please note that API changes in beta versions may not be final.
+
+### What's new
+- SDK API documentation is back: [Doxygen](https://intelrealsense.github.io/librealsense/doxygen/annotated.html) (C++) and [Sphinx](https://intelrealsense.github.io/librealsense/python_docs/_generated/pyrealsense2.html) (Python)
+- Introducing Python 3.12 support
+- Introducing JetPack 6.0 support
+- Introducing Ubuntu 24 support including documentation
+- Introducing ROS2 Jazzy distro support on Ubuntu 24.04 with the ROS Wrapper
+- Python 3.7, JetPack 4.0 and Ubuntu 18 are all EOL — We are pleased to continue offering the source code for developers who wish to download and compile it for their own use
+- Added support for exposure dynamically update in runtime while HDR mode is enabled
+- Bug fixes (see full changelog)
+
+### Bug Fixes and Enhancements
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.55.1...r/256)
+* [#13168](https://github.com/IntelRealSense/librealsense/pull/13168) - **change get/set calibration config API to work with JSONs directly**
+* [#13154](https://github.com/IntelRealSense/librealsense/pull/13154) - **add support for D555 FL calibration**
+* [#13166](https://github.com/IntelRealSense/librealsense/pull/13166) - **enable adding metadata of size bigger than 255 bytes in playback device**
+* [#13157](https://github.com/IntelRealSense/librealsense/pull/13157) - **update docs for u24 additon and u18 removal**
+* [#12335](https://github.com/IntelRealSense/librealsense/pull/12335) - **fps permutations test**
+* [#13149](https://github.com/IntelRealSense/librealsense/pull/13149) - **fix typo in hello-realsense example readme.md**
+* [#13135](https://github.com/IntelRealSense/librealsense/pull/13135) - **new API rs2_pipeline_set_device**
+* [#13138](https://github.com/IntelRealSense/librealsense/pull/13138) - **display NVIDIA license before syncing source**
+* [#13143](https://github.com/IntelRealSense/librealsense/pull/13143) - **remove py3.7; add py3.12**
+* [#13128](https://github.com/IntelRealSense/librealsense/pull/13128) - **fix possible bug in D400 coefficient table handling**
+* [#13097](https://github.com/IntelRealSense/librealsense/pull/13097) - **scripts: rs-enum: Use media link to get video nodes indexes.**
+* [#13104](https://github.com/IntelRealSense/librealsense/pull/13104) - **rs-dds-config**
+* [#13102](https://github.com/IntelRealSense/librealsense/pull/13102) - **Ubuntu24 RS-Viewer DFU fix - D457 w/a removed**
+* [#13111](https://github.com/IntelRealSense/librealsense/pull/13111) - **SENSOR_TIMESTAMP metadata pulling fixed**
+* [#13105](https://github.com/IntelRealSense/librealsense/pull/13105) - **update README regarding ros2-master**
+* [#13106](https://github.com/IntelRealSense/librealsense/pull/13106) - **adding githubpages extension to sphinx**
+* [#13091](https://github.com/IntelRealSense/librealsense/pull/13091) - **test added for checking sensor timestamp and frame timestamp metadata values**
+* [#13084](https://github.com/IntelRealSense/librealsense/pull/13084) - **fix Y12i stream output in MIPI with CUDA case**
+* [#13074](https://github.com/IntelRealSense/librealsense/pull/13074) - **viewer presets for dds devices**
+* [#13089](https://github.com/IntelRealSense/librealsense/pull/13089) - **adjust dds dfu timeout based on image size**
+* [#13092](https://github.com/IntelRealSense/librealsense/pull/13092) - **fix sphinx to publish python API documentation**
+* [#13079](https://github.com/IntelRealSense/librealsense/pull/13079) by [@eufrizz](https://github.com/eufrizz) - **Install pyrealsense2 .so and __init__.py**
+* [#13060](https://github.com/IntelRealSense/librealsense/pull/13060) - **fix D405 VGA resolution intrinsics calculation**
+* [#13075](https://github.com/IntelRealSense/librealsense/pull/13075) - **reduce lease duration to 3sec and announcement period to 1.5**
+* [#13076](https://github.com/IntelRealSense/librealsense/pull/13076) - **don't start backend if device-mask specifies sw-only**
+* [#13078](https://github.com/IntelRealSense/librealsense/pull/13078) - **re-reduce PNG file size**
+* [#13077](https://github.com/IntelRealSense/librealsense/pull/13077) - **remove warning about mismatching arguments**
+* [#13073](https://github.com/IntelRealSense/librealsense/pull/13073) - **fix bad CMake syntax at OpenCV example**
+* [#13005](https://github.com/IntelRealSense/librealsense/pull/13005) by [@acasalboni](https://github.com/acasalboni) - **align to width and height -1 to prevent SSEGV accessing out of range buffer**
+* [#13055](https://github.com/IntelRealSense/librealsense/pull/13055) - **L4T UVC/HID manual patch for JP6**
+* [#13056](https://github.com/IntelRealSense/librealsense/pull/13056) - **reduce gifs and images size**
+* [#13051](https://github.com/IntelRealSense/librealsense/pull/13051) - **remove py3.7 from documentation**
+* [#13054](https://github.com/IntelRealSense/librealsense/pull/13054) - **md parser for always enabled param added**
+* [#13033](https://github.com/IntelRealSense/librealsense/pull/13033) - **d500 devices - hw ts from capture stats**
+* [#13048](https://github.com/IntelRealSense/librealsense/pull/13048) - **fix 'format not a string literal' warning**
+* [#13042](https://github.com/IntelRealSense/librealsense/pull/13042) - **add motion_frame::get_combined_motion_data() for DDS Motion streams**
+* [#13045](https://github.com/IntelRealSense/librealsense/pull/13045) - **Update NVIDIA docs **  (Fix NVIDIA B & TM [Aligned to development doc])
+* [#13012](https://github.com/IntelRealSense/librealsense/pull/13012) - **Update NVIDIA docs**
+* [#13041](https://github.com/IntelRealSense/librealsense/pull/13041) - **fix DDS motion stream to show gyro/accel components**
+* [#12251](https://github.com/IntelRealSense/librealsense/pull/12251) by [@hsuys](https://github.com/hsuys) - **Fix D457 RGB sensor exposure control range issue**
+* [#13031](https://github.com/IntelRealSense/librealsense/pull/13031) - **Support calibration config conversion from/to JSON string**
+* [#13029](https://github.com/IntelRealSense/librealsense/pull/13029) - **D500 calib config to dev**
+* [#13024](https://github.com/IntelRealSense/librealsense/pull/13024) - **enable github actions for U24**
+* [#13022](https://github.com/IntelRealSense/librealsense/pull/13022) - **enabling ROS2 CI for Jazzy distro**
+* [#13007](https://github.com/IntelRealSense/librealsense/pull/13007) - **update libcurl  version to latest version 8.8.0**  (Verified on Win + Linux)
+* [#13004](https://github.com/IntelRealSense/librealsense/pull/13004) - **rs2_get_video_stream_intrinsics no longer reports errors if no intrinsics available**
+* [#12944](https://github.com/IntelRealSense/librealsense/pull/12944) - **DFU for D457 recovery device**
+* [#12982](https://github.com/IntelRealSense/librealsense/pull/12982) - **handle Accel correctly in D500**
+* [#12993](https://github.com/IntelRealSense/librealsense/pull/12993) - **add more badges to readme.md**
+* [#12983](https://github.com/IntelRealSense/librealsense/pull/12983) - **enable dds flow controller**
+* [#12972](https://github.com/IntelRealSense/librealsense/pull/12972) - **fix MacOS M processor compilation + GHA upgrade to use  macos 14 + update upload tool version**
+* [#12965](https://github.com/IntelRealSense/librealsense/pull/12965) - **IMU frame index jump in D457-Mipi**
+* [#12978](https://github.com/IntelRealSense/librealsense/pull/12978) - **LRS_LOG_LEVEL fix; enable log optimizations**
+* [#12971](https://github.com/IntelRealSense/librealsense/pull/12971) - **add new line for error comments in fw-update.cpp**
+* [#12964](https://github.com/IntelRealSense/librealsense/pull/12964) - **D500 DFU - cleaning d400 fw update code, avoid stucking of d500 w/o dfu monitoring**
+* [#12963](https://github.com/IntelRealSense/librealsense/pull/12963) - **fix json clone for a build directory that contain spaces**
+* [#12950](https://github.com/IntelRealSense/librealsense/pull/12950) - **fix typo in rs-fw-update.cpp**
+* [#12948](https://github.com/IntelRealSense/librealsense/pull/12948) - **add D500 DFU progress monitoring support**
+* [#12956](https://github.com/IntelRealSense/librealsense/pull/12956) - **make json clone more robust**
+* [#12961](https://github.com/IntelRealSense/librealsense/pull/12961) - **FastDDS v2.11.2 -> 2.10.4 (LTS)**
+* [#12959](https://github.com/IntelRealSense/librealsense/pull/12959) - **Jammy compilation fix with log macro changes**
+* [#12949](https://github.com/IntelRealSense/librealsense/pull/12949) - **revert usage of power_for_duration (PR [#12897](https://github.com/IntelRealSense/librealsense/issues/12897)) because of CI failures**
+* [#12943](https://github.com/IntelRealSense/librealsense/pull/12943) - **add NO_TLS for FastDDS builds to disable SSL linkage**
+* [#12935](https://github.com/IntelRealSense/librealsense/pull/12935) - **refer to students game example**
+* [#12862](https://github.com/IntelRealSense/librealsense/pull/12862) by [@rurban](https://github.com/rurban) - **C++ 17 fixes**
+* [#12933](https://github.com/IntelRealSense/librealsense/pull/12933) - **fix PR [#12911](https://github.com/IntelRealSense/librealsense/issues/12911): sleep if test is not live**
+* [#12924](https://github.com/IntelRealSense/librealsense/pull/12924) - **flow controller & misc**
+* [#12911](https://github.com/IntelRealSense/librealsense/pull/12911) - **LibCI - Recycle device on retry**
+* [#12927](https://github.com/IntelRealSense/librealsense/pull/12927) - **update minimal CMake version 3.8**
+* [#11997](https://github.com/IntelRealSense/librealsense/pull/11997) by [@autoantwort](https://github.com/autoantwort) - **simplify C++ version check**
+* [#12914](https://github.com/IntelRealSense/librealsense/pull/12914) - **force shallow clone of json 3-rd party**
+* [#12908](https://github.com/IntelRealSense/librealsense/pull/12908) - **enable runtime exposure update in HDR mode**
+* [#12905](https://github.com/IntelRealSense/librealsense/pull/12905) - **add uvcvideo version update patch**
+* [#12897](https://github.com/IntelRealSense/librealsense/pull/12897) - **power on UVC sensors after creation to speed initialization**
+* [#12899](https://github.com/IntelRealSense/librealsense/pull/12899) - **reverse order of sensor open in pipeline API**
+* [#12879](https://github.com/IntelRealSense/librealsense/pull/12879) - **DDS metadata: add ToA, backend, actual FPS, raw-frame-size**
+* [#12891](https://github.com/IntelRealSense/librealsense/pull/12891) - **improvements added**
+* [#12874](https://github.com/IntelRealSense/librealsense/pull/12874) by [@kadiredd](https://github.com/kadiredd) - **added param test_dir in run-unit-tests.py**
+* [#12857](https://github.com/IntelRealSense/librealsense/pull/12857) - **RSUSB support for imu sensitivity**
+* [#12854](https://github.com/IntelRealSense/librealsense/pull/12854) - **unit-tests: check hwmc error codes**
+* [#12856](https://github.com/IntelRealSense/librealsense/pull/12856) - **d500 auto calib added for future capabilities**
+* [#12853](https://github.com/IntelRealSense/librealsense/pull/12853) - **fix FW logs bug**
+* [#12848](https://github.com/IntelRealSense/librealsense/pull/12848) - **fix settings in rs2_create_context**
+* [#12789](https://github.com/IntelRealSense/librealsense/pull/12789) - **size & CRC in dfu-start; topic-reader stop-from-callback crashes**
+* [#12819](https://github.com/IntelRealSense/librealsense/pull/12819) - **DDS ROI support; enums in adapter**
+* [#12842](https://github.com/IntelRealSense/librealsense/pull/12842) by [@GAFMONKEY](https://github.com/GAFMONKEY) - **update readme.md**
+* [#12836](https://github.com/IntelRealSense/librealsense/pull/12836) - **update tests to use default profiles**
+* [#12835](https://github.com/IntelRealSense/librealsense/pull/12835) - **update fw_logs in Python wrapper + few fixes**
+* [#12741](https://github.com/IntelRealSense/librealsense/pull/12741) - **D500 temperatures as xu**
+* [#12822](https://github.com/IntelRealSense/librealsense/pull/12822) - **fix legacy intrinsics serialization and uppercase 'OK' status**
+* [#12821](https://github.com/IntelRealSense/librealsense/pull/12821) - **static-analysis fix - Check dynamic cast**
+* [#12788](https://github.com/IntelRealSense/librealsense/pull/12788) - **DDS scaled intrinsics**
+* [#12813](https://github.com/IntelRealSense/librealsense/pull/12813) - **power line freq option with hardcoded range**
+* [#12817](https://github.com/IntelRealSense/librealsense/pull/12817) - **fix wrong gyro values**
+* [#12688](https://github.com/IntelRealSense/librealsense/pull/12688) - **support FW logs extended format**
+* [#12778](https://github.com/IntelRealSense/librealsense/pull/12778) - **tests: rs-enumerate-devices**
+* [#12791](https://github.com/IntelRealSense/librealsense/pull/12791) - **non-float option fixes**
+* [#12799](https://github.com/IntelRealSense/librealsense/pull/12799) - **L4T: uvc patch fix localversion**
+* [#12798](https://github.com/IntelRealSense/librealsense/pull/12798) - **fix IMU back compat for D457**
+* [#12797](https://github.com/IntelRealSense/librealsense/pull/12797) - **IMU sensitivity fixes**
+* [#12765](https://github.com/IntelRealSense/librealsense/pull/12765) - **[Colorizer] Check Depth stream format supported or not before process**
+* [#12785](https://github.com/IntelRealSense/librealsense/pull/12785) - **relax enumeration logs**
+* [#12775](https://github.com/IntelRealSense/librealsense/pull/12775) - **reduce compilation warnings to 0**
+* [#12777](https://github.com/IntelRealSense/librealsense/pull/12777) - **Viewer add control to number of logs kept**
+* [#12776](https://github.com/IntelRealSense/librealsense/pull/12776) - **correct glsl debug issue**
+* [#12772](https://github.com/IntelRealSense/librealsense/pull/12772) - **fix configuration bug in DQT**
+* [#12767](https://github.com/IntelRealSense/librealsense/pull/12767) - **fix skipped options showing in viewer**
+* [#12760](https://github.com/IntelRealSense/librealsense/pull/12760) - **add byte manipulation functions**
+* [#12764](https://github.com/IntelRealSense/librealsense/pull/12764) - **Jetson Orin JP6 install**
+* [#12559](https://github.com/IntelRealSense/librealsense/pull/12559) - **set top level permissions to GHA**
+* [#12505](https://github.com/IntelRealSense/librealsense/pull/12505) - **update jetson installation doc**  (Update spell errors)
+* [#12497](https://github.com/IntelRealSense/librealsense/pull/12497) - **add new supported kernel versions to docs**
+* [#12409](https://github.com/IntelRealSense/librealsense/pull/12409) - **fix compile error: ‘uint64_t’ does not name a type**
+* [#12309](https://github.com/IntelRealSense/librealsense/pull/12309) by [@oceanusxiv](https://github.com/oceanusxiv) - **fix pybind arg names**
+
+
 ## Release 2.55.1
 Release Date: April 21st, 2024
 
