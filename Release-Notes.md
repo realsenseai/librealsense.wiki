@@ -1,7 +1,7 @@
 ## Release 2.56.1 beta
 Release Date: August 20th, 2024
 
-### This is a PRE-PRODUCTION interim release, with limited validation but no known major issues.
+### This is a PRE-PRODUCTION interim release, with limited validation.
 
 ### API Changes
 https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-beta
