@@ -4,7 +4,7 @@ Release Date: October 16, 2024
 ### This is a Beta release with source code only, no Debian or PyPi collaterals were published.
 
 ### API Changes
-None (for previous API changes see: https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-beta)
+None (for previous API changes see: [API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-beta))
 <br>_Please note that API changes in beta versions may not be final._
 
 ### What's new
