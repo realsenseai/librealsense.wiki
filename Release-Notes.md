@@ -1,7 +1,69 @@
+## Release 2.56.2 beta
+Release Date: October 16, 2024
+
+### This is a Beta release with source code only, no Debian or PyPi collaterals were published.
+
+### API Changes
+None (for previous API changes see: https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-beta)
+<br>_Please note that API changes in beta versions may not be final._
+
+### What's new
+- Added manual kernel driver patches for Kernel 6.8 on Ubuntu Jammy and Noble
+- Bug fixes (see full changelog)
+- Introducing ARM NEON intrinsics to unpack_yuy2 (Community work) 
+- Introducing RISCV build support (Community work) 
+
+### Bug Fixes and Enhancements
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.56.1...v2.56.2)
+* [#13354](https://github.com/IntelRealSense/librealsense/pull/13354) - fix filter BUG
+* [#13353](https://github.com/IntelRealSense/librealsense/pull/13353) - fixing pipeline-start-stop failures after Coverity fix
+* [#13270](https://github.com/IntelRealSense/librealsense/pull/13270) by @fateshelled: Add ARM NEON intrinsics to unpack_yuy2
+* [#13348](https://github.com/IntelRealSense/librealsense/pull/13348) - fix viewer crash when exporting to PLY
+* [#13347](https://github.com/IntelRealSense/librealsense/pull/13347) - some Coverity issues fixed
+* [#13345](https://github.com/IntelRealSense/librealsense/pull/13345) - move common classes to common.h
+* [#13332](https://github.com/IntelRealSense/librealsense/pull/13332) - removing unused calibration data types
+* [#13316](https://github.com/IntelRealSense/librealsense/pull/13316) - update FW version display after FW update
+* [#13328](https://github.com/IntelRealSense/librealsense/pull/13328) - set_option api checking range restored
+* [#13327](https://github.com/IntelRealSense/librealsense/pull/13327) - new depth calibration returned when tc succeeds
+* [#13236](https://github.com/IntelRealSense/librealsense/pull/13236) - manual patches for Kernel 6.8 Jammy and Noble
+* [#13321](https://github.com/IntelRealSense/librealsense/pull/13321) - remove live-test build
+* [#13322](https://github.com/IntelRealSense/librealsense/pull/13322) - depth symmetrization - using MRD command is stream pipe config table' 
+* [#13292](https://github.com/IntelRealSense/librealsense/pull/13292) - remove legacy live tests
+* [#13296](https://github.com/IntelRealSense/librealsense/pull/13296) - linux v4l2 backend - method get_devname_from_video_path efficiency improved
+* [#13234](https://github.com/IntelRealSense/librealsense/pull/13234) - reading depth symmetrization from table using GET_HKR_CONFIG_TABLE instead of MRD added
+* [#13267](https://github.com/IntelRealSense/librealsense/pull/13267) - std::move in DFU process
+* [#13265](https://github.com/IntelRealSense/librealsense/pull/13265) - validate option setting for calibrations
+* [#13258](https://github.com/IntelRealSense/librealsense/pull/13258) - handle small Coverity issues
+* [#13255](https://github.com/IntelRealSense/librealsense/pull/13255) - hwm extended buffers: computing number of chunks corrected
+* [#5689](https://github.com/IntelRealSense/librealsense/pull/5689) by @radfordi: Augment "Add Source" button with the number available
+* [#13239](https://github.com/IntelRealSense/librealsense/pull/13239) - adjust previous hwm api to send_and_receive api
+* [#13235](https://github.com/IntelRealSense/librealsense/pull/13235) - handle some Coverity warnings
+* [#13218](https://github.com/IntelRealSense/librealsense/pull/13218) - make our own json dump available in Python
+* [#13216](https://github.com/IntelRealSense/librealsense/pull/13216) - fix rs2_register_calibration_change_callback interface requirement
+* [#13232](https://github.com/IntelRealSense/librealsense/pull/13232) - checking only depth sensor instead of _all sensors present_
+* [#13224](https://github.com/IntelRealSense/librealsense/pull/13224) - add --debug and --sw-only to rs-depth-quality
+* [#13220](https://github.com/IntelRealSense/librealsense/pull/13220) - update rs-fw-update readme & bug fix
+* [#13219](https://github.com/IntelRealSense/librealsense/pull/13219) - viewer displays options in the order reported by librealsense
+* [#13217](https://github.com/IntelRealSense/librealsense/pull/13217) - make dfu flow slower based on feedback
+* [#13215](https://github.com/IntelRealSense/librealsense/pull/13215) - fix 'UNKNOWN in rs2_get_frame_data' error on activating IMU
+* [#13211](https://github.com/IntelRealSense/librealsense/pull/13211) by @per1cycle: Add riscv build support
+* [#13156](https://github.com/IntelRealSense/librealsense/pull/13156) - post processing filters tests ported from legacy live tests
+* [#13205](https://github.com/IntelRealSense/librealsense/pull/13205) - commenting update_samples_base method
+* [#13189](https://github.com/IntelRealSense/librealsense/pull/13189) - calib_engine - set_calibration_table removed from engine
+* [#13202](https://github.com/IntelRealSense/librealsense/pull/13202) - fix #13185 & #13192: move inline bool operator to json.h
+* [#12451](https://github.com/IntelRealSense/librealsense/pull/12451) - fix global timestamp mapping issue when HW timestamp is rollback to 0
+* [#13192](https://github.com/IntelRealSense/librealsense/pull/13192) - fix PR #13185: json bool operator now same as json_ref' 
+* [#13185](https://github.com/IntelRealSense/librealsense/pull/13185) - replace default json serializer to improve readability' 
+* [#13177](https://github.com/IntelRealSense/librealsense/pull/13177) - update find_first_device_or_exit - hw reset test improve
+
+
+***
+
+
 ## Release 2.56.1 beta
 Release Date: August 20th, 2024
 
-### This is a PRE-PRODUCTION interim release, with limited validation.
+### This is a Beta release with source code only, no Debian or PyPi collaterals were published.
 
 ### API Changes
 https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-beta
@@ -20,6 +82,10 @@ https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2561-bet
 
 ### Bug Fixes and Enhancements
 [Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.55.1...v2.56.1)
+
+[#13215](https://github.com/IntelRealSense/librealsense/pull/13215) - fix 'UNKNOWN in rs2_get_frame_data' error on activating IMU
+
+
 * [#13168](https://github.com/IntelRealSense/librealsense/pull/13168) - **change get/set calibration config API to work with JSONs directly**
 * [#13166](https://github.com/IntelRealSense/librealsense/pull/13166) - **enable adding metadata of size bigger than 255 bytes in playback device**
 * [#13157](https://github.com/IntelRealSense/librealsense/pull/13157) - **update docs for u24 additon and u18 removal**
