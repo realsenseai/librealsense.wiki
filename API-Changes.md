@@ -1,4 +1,4 @@
-## Version [2.55.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.3)
+## Version [2.56.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.3)
 _Please note that API changes in beta versions may not be final._
 * New APIs
     * `rs2_hw_monitor_get_opcode_string` that allow the user that use raw HW monitor commands error respond code to a string.
