@@ -1,3 +1,8 @@
+## Version [2.55.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.3)
+_Please note that API changes in beta versions may not be final._
+* New APIs
+    * `rs2_hw_monitor_get_opcode_string` that allow the user that use raw HW monitor commands error respond code to a string.
+
 ## Version [2.56.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.1) beta
 Please note that API changes in beta versions may not be final.
 * added `RS2_OPTION_REGION_OF_INTEREST` and its type, `RS2_OPTION_TYPE_RECT` and `rs2_option_rect`
