@@ -1,3 +1,67 @@
+## Release 2.56.3 beta
+Release Date: December 3, 2025
+
+### This is a Beta release with source code only, no Debian or PyPi collaterals were published.
+
+### API Changes - [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2563-beta)
+
+
+_Please note that API changes in beta versions may not be final._
+
+### What's new
+- Feature - Introducing a new depth & IR post processing (90/180/270 deg) frame rotation filter [GitHub #6023, RSDSO-19843]
+- Platform - ARM NEON CPU acceleration support included in the SDK (align, pointcloud) [PR #13396 , #13389]
+- Platform - Updated minimal Jetson version support to v5.0.2
+- Wrapper - Updated minimal Python version support to v3.9 (Python 3.8 is EOL, can be built from source) [LRS-1154]
+- Use Case - Water safety alert system using RealSense camera reference (in collaboration with the Technion™)
+
+### Bug Fixes
+- Refresh D457 device information after DFU [LRS-686]
+- Added support for D457 recovery mode [RSDSO-19297]
+- Optimize USB enumeration time [RSDSO-19750]
+- Broken metadata timestamp in D457 GMSL mode [RSDSO-19754]
+- D405 UV errors and intrinsic misalignment [RSDSO-17488, RSDSO-18999]
+
+### Security
+- Switched on security for compilation and linkage flags by default [PR #13378, LRS-1183]
+- Windows Installer - Fix insecure folder permissions allows privilege escalation [PSIRT #PTK0005062]
+- Windows Installer - Fix Time-Of-Check Time-Of-Use in Windows installer [PSIRT# PTK0004998]
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.56.2...v2.56.3)
+
+* [#13543](https://github.com/IntelRealSense/librealsense/pull/13543) - **Fix python UCAL example**
+* [#13526](https://github.com/IntelRealSense/librealsense/pull/13526) - **Fix static analysis issue**
+* [#13431](https://github.com/IntelRealSense/librealsense/pull/13431) by [@aaron-evercoast](https://github.com/aaron-evercoast) - **Improve query_devices time on high device count systems**
+* [#13499](https://github.com/IntelRealSense/librealsense/pull/13499) - **Add new post processing filter - rotation filter**
+* [#13510](https://github.com/IntelRealSense/librealsense/pull/13510) - **remove response size limitation, and remove log prints for cmds with empty responses**
+* [#13512](https://github.com/IntelRealSense/librealsense/pull/13512) - **Table read error fallback**
+* [#13498](https://github.com/IntelRealSense/librealsense/pull/13498) - **Adding string to opcode mismatch error**
+* [#13488](https://github.com/IntelRealSense/librealsense/pull/13488) - **Add retry for get_gvd command**
+* [#13479](https://github.com/IntelRealSense/librealsense/pull/13479) - **Remove libusb leftovers**
+* [#13476](https://github.com/IntelRealSense/librealsense/pull/13476) by [@bewuethr](https://github.com/bewuethr) - **Add step to change directory**
+* [#13378](https://github.com/IntelRealSense/librealsense/pull/13378) - **Use Security Standard Compiler flags**
+* [#13444](https://github.com/IntelRealSense/librealsense/pull/13444) - **make hwmon_response product line dependent**
+* [#13473](https://github.com/IntelRealSense/librealsense/pull/13473) - **Fix width/height for resolution calculation**
+* [#13469](https://github.com/IntelRealSense/librealsense/pull/13469) - **D457 timestamp handling back compatable**
+* [#13466](https://github.com/IntelRealSense/librealsense/pull/13466) - **MIPI - Mapping AE attribute value in RGB metadata to 0 or 1**
+* [#13465](https://github.com/IntelRealSense/librealsense/pull/13465) - **Hardcoding the AE control range of MIPI device**
+* [#13315](https://github.com/IntelRealSense/librealsense/pull/13315) - **Sensor ts metadata mipi corrected**
+* [#13418](https://github.com/IntelRealSense/librealsense/pull/13418) - **update libusb**
+* [#13441](https://github.com/IntelRealSense/librealsense/pull/13441) - **pyrealdds.image_msg.data as a memoryview; fps.py --save-frames**
+* [#13432](https://github.com/IntelRealSense/librealsense/pull/13432) - **update for Android Studio 2024.2.1**
+* [#13389](https://github.com/IntelRealSense/librealsense/pull/13389) by [@fateshelled](https://github.com/fateshelled) - **Add ARM NEON intrinsics to align**
+* [#13396](https://github.com/IntelRealSense/librealsense/pull/13396) by [@fateshelled](https://github.com/fateshelled) - **Add ARM NEON intrinsics to pointcloud**
+* [#13408](https://github.com/IntelRealSense/librealsense/pull/13408) - **remove py3.8 support**
+* [#13406](https://github.com/IntelRealSense/librealsense/pull/13406) by [@Arun-Prasad-V](https://github.com/Arun-Prasad-V) - **Bug fix: manual patch script for Noble**
+* [#13385](https://github.com/IntelRealSense/librealsense/pull/13385) - **fix rs-fw-update wait for device to reconnect**
+* [#13402](https://github.com/IntelRealSense/librealsense/pull/13402) - **Add a drowning detection example reference - Technion Industrial Course**
+* [#13388](https://github.com/IntelRealSense/librealsense/pull/13388) - **add flush after printf on rs-fw-update**
+* [#13369](https://github.com/IntelRealSense/librealsense/pull/13369) - **check sensors exist**
+* [#13359](https://github.com/IntelRealSense/librealsense/pull/13359) - **Update installation_jetson.md**
+
+
+***
+
 ## Release 2.56.2 beta
 Release Date: October 16, 2024
 
