@@ -1,3 +1,10 @@
+## Version [2.56.4](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.4)
+* New APIs
+    * `rs2_get_stream_profile_name` - Allows the user to get the required profile name as a string.
+    * `RS2_CAMERA_INFO_CONNECTION_TYPE` - New camera info to distinguish between USB / MIPI / DDS connection type, see `rs2_camera_info`
+* Changed APIs
+    * `rs2_create_rotation_filter_block` is extended to support multiple stream types (color / depth / infrared) see new parameter `rs2_streams_list streams_to_rotate`
+
 ## Version [2.56.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.3) beta
 _Please note that API changes in beta versions may not be final._
 * New APIs
