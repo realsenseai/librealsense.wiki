@@ -1,3 +1,15 @@
+## Release 2.56.5
+Release Date: July 28, 2025
+
+### API Changes - None.
+For previous API changes, [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2564)
+
+### What's new
+New Firmware version 5.17.0.10.
+
+
+***
+
 ## Release 2.56.4
 Release Date: July 20, 2025
 
