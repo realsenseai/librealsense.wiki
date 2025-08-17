@@ -1,3 +1,106 @@
+## Release 2.57.2 beta
+Release Date: August 17, 2025
+
+### API Changes - None.
+For previous API changes, [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes)
+
+### What's new
+- Feature - Auto HDR support
+- Platform - Android14 support in lrs android wrapper example RS Camera - see PR #13910 
+- Wrapper - Rest API Wrapper - see [here](https://github.com/IntelRealSense/librealsense/tree/development/wrappers/rest-api)
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.56.5...v2.57.2)
+
+
+* [#14192](https://github.com/IntelRealSense/librealsense/pull/14192) - **Restrict Auto HDR to D45***
+* [#14190](https://github.com/IntelRealSense/librealsense/pull/14190) - **Add manual on setting host MTU**
+* [#14187](https://github.com/IntelRealSense/librealsense/pull/14187) - **Enhance depth test**
+* [#14188](https://github.com/IntelRealSense/librealsense/pull/14188) - **Update Copyrights**
+* [#14186](https://github.com/IntelRealSense/librealsense/pull/14186) - **Add bandwidth info message for DDS streams**
+* [#14189](https://github.com/IntelRealSense/librealsense/pull/14189) - **Fix Python run_uv_map_calibration API**
+* [#14173](https://github.com/IntelRealSense/librealsense/pull/14173) - **Fix access violation bug**
+* [#14174](https://github.com/IntelRealSense/librealsense/pull/14174) - **Add eth_config unit test**
+* [#14179](https://github.com/IntelRealSense/librealsense/pull/14179) - **fix hdr bug where no depth sensor exists**
+* [#14161](https://github.com/IntelRealSense/librealsense/pull/14161) - **Create a test runner for the python rest-api wrapper**
+* [#14157](https://github.com/IntelRealSense/librealsense/pull/14157) - **Update RealSense logo and links**
+* [#14159](https://github.com/IntelRealSense/librealsense/pull/14159) - **Add Auto HDR support**
+* [#14154](https://github.com/IntelRealSense/librealsense/pull/14154) - **Traffic shaping**
+* [#14163](https://github.com/IntelRealSense/librealsense/pull/14163) - **Disable rec-play test for D555 until it will be stable**
+* [#14143](https://github.com/IntelRealSense/librealsense/pull/14143) - **reload driver after recovery for d457**
+* [#14140](https://github.com/IntelRealSense/librealsense/pull/14140) - **Enable playback tests for D555**
+* [#14133](https://github.com/IntelRealSense/librealsense/pull/14133) - **Verify depth metrics roi size**
+* [#14095](https://github.com/IntelRealSense/librealsense/pull/14095) - **Refactor backend-v4l::named_mutex**
+* [#14104](https://github.com/IntelRealSense/librealsense/pull/14104) - **Add UI for HDR configurations**
+* [#14128](https://github.com/IntelRealSense/librealsense/pull/14128) - **flash signed fw firsT**
+* [#14115](https://github.com/IntelRealSense/librealsense/pull/14115) - **override toggle_advanced_mode to simulate connect/disconnect events**
+* [#14120](https://github.com/IntelRealSense/librealsense/pull/14120) - **Rs fw update tool align to viewer flow**
+* [#14119](https://github.com/IntelRealSense/librealsense/pull/14119) - **add check for empty ports**
+* [#14117](https://github.com/IntelRealSense/librealsense/pull/14117) - **Support adding external Signed FW file path**
+* [#14107](https://github.com/IntelRealSense/librealsense/pull/14107) - **I2c unsigned fw retry fix**
+* [#13965](https://github.com/IntelRealSense/librealsense/pull/13965) - **add new Rest api wrapper**
+* [#14106](https://github.com/IntelRealSense/librealsense/pull/14106) - **fw compatibility added for mipi devices**
+* [#14098](https://github.com/IntelRealSense/librealsense/pull/14098) - **Compile pybackend2 library in librealsense**
+* [#14069](https://github.com/IntelRealSense/librealsense/pull/14069) by [@JafarAbdi](https://github.com/JafarAbdi) - **Fix `udev-device-watcher` target's include directories for libudev**
+* [#14072](https://github.com/IntelRealSense/librealsense/pull/14072) - **added auto-hdr unit test**
+* [#14077](https://github.com/IntelRealSense/librealsense/pull/14077) - **Calibrations issue exposure warning to users only if AE is disabled**
+* [#14075](https://github.com/IntelRealSense/librealsense/pull/14075) - **fix quick disconnection bug**
+* [#14074](https://github.com/IntelRealSense/librealsense/pull/14074) - **Run GT calib at 30 FPS when possible**
+* [#14057](https://github.com/IntelRealSense/librealsense/pull/14057) - **fix UI multi camera advanced mode**
+* [#14056](https://github.com/IntelRealSense/librealsense/pull/14056) - **Enable tests for D555**
+* [#14065](https://github.com/IntelRealSense/librealsense/pull/14065) - **stabilize got-playback-frames**
+* [#14046](https://github.com/IntelRealSense/librealsense/pull/14046) - **Allow loading json for auto-hdr**
+* [#14059](https://github.com/IntelRealSense/librealsense/pull/14059) - **Handle D400 calibrations that need advanced mode**
+* [#14058](https://github.com/IntelRealSense/librealsense/pull/14058) - **Update Windows actions runner image**
+* [#14048](https://github.com/IntelRealSense/librealsense/pull/14048) - **min fw updated**
+* [#14045](https://github.com/IntelRealSense/librealsense/pull/14045) - **d457 syncer only acc to timestamp, as d455**
+* [#14027](https://github.com/IntelRealSense/librealsense/pull/14027) - **Support FW logs dictionary per module**
+* [#14037](https://github.com/IntelRealSense/librealsense/pull/14037) - **fixing calib handler param design**
+* [#14044](https://github.com/IntelRealSense/librealsense/pull/14044) - **Fix GHA build by updating ros-tooling version**
+* [#14036](https://github.com/IntelRealSense/librealsense/pull/14036) - **add option --retry to run-unit-tests**
+* [#14032](https://github.com/IntelRealSense/librealsense/pull/14032) - **fix failure log print**
+* [#14029](https://github.com/IntelRealSense/librealsense/pull/14029) - **remove check for port status on toggling ports**
+* [#14021](https://github.com/IntelRealSense/librealsense/pull/14021) - **Change GLSL for processing to default off**
+* [#14019](https://github.com/IntelRealSense/librealsense/pull/14019) - **add signal handling to libci**
+* [#14015](https://github.com/IntelRealSense/librealsense/pull/14015) - **Add UYVY to YUYV conversion for D457**
+* [#14010](https://github.com/IntelRealSense/librealsense/pull/14010) - **disable OCC when RGB streaming**
+* [#14012](https://github.com/IntelRealSense/librealsense/pull/14012) - **remove age and gender from RealSense Viewer**
+* [#13991](https://github.com/IntelRealSense/librealsense/pull/13991) - **Enable IMU STREAMING for RS-capture example**
+* [#14004](https://github.com/IntelRealSense/librealsense/pull/14004) - **Add unit test for jpeg streaming**
+* [#13997](https://github.com/IntelRealSense/librealsense/pull/13997) - **Adding test for be ts after frame ts**
+* [#13998](https://github.com/IntelRealSense/librealsense/pull/13998) - **safe pipe use in hdr long test**
+* [#14005](https://github.com/IntelRealSense/librealsense/pull/14005) - **libci-mipi-motion-test-relaxing**
+* [#13994](https://github.com/IntelRealSense/librealsense/pull/13994) - **d421 added in patches for jetson 5.0.2**
+* [#13999](https://github.com/IntelRealSense/librealsense/pull/13999) - **Handle DDS in/extrinsics data errors better**
+* [#13995](https://github.com/IntelRealSense/librealsense/pull/13995) - **Viewer - update control from slider only, after dragging it**
+* [#13985](https://github.com/IntelRealSense/librealsense/pull/13985) - **optimize RS-Viewer loading time**
+* [#13988](https://github.com/IntelRealSense/librealsense/pull/13988) - **Adding python example for color/depth alignment using SW device**
+* [#13987](https://github.com/IntelRealSense/librealsense/pull/13987) - **enable config for context on C#**
+* [#13986](https://github.com/IntelRealSense/librealsense/pull/13986) - **Disable extrinsics-imu test for D555**
+* [#13982](https://github.com/IntelRealSense/librealsense/pull/13982) - **Update GHA ROS build timeout**
+* [#13978](https://github.com/IntelRealSense/librealsense/pull/13978) - **add multiple hubs support**
+* [#13981](https://github.com/IntelRealSense/librealsense/pull/13981) - **disabling test until bug fixed**
+* [#13979](https://github.com/IntelRealSense/librealsense/pull/13979) - **replaced using strncpy with snprintf**
+* [#13970](https://github.com/IntelRealSense/librealsense/pull/13970) - **Added parameters and read-write/read-only changes**
+* [#13941](https://github.com/IntelRealSense/librealsense/pull/13941) - **combine shared data function**
+* [#13961](https://github.com/IntelRealSense/librealsense/pull/13961) - **giving time for the device to be discovered after burning fw**
+* [#13967](https://github.com/IntelRealSense/librealsense/pull/13967) - **improve depth test**
+* [#13968](https://github.com/IntelRealSense/librealsense/pull/13968) - **Handle DDS devices in Recovery Mode**
+* [#13936](https://github.com/IntelRealSense/librealsense/pull/13936) - **add Calibration Data window for D555**
+* [#13962](https://github.com/IntelRealSense/librealsense/pull/13962) - **Fix Coverity issue. Check dynamic cast success**
+* [#13959](https://github.com/IntelRealSense/librealsense/pull/13959) - **Add exposure value check for on-chip calibration**
+* [#13960](https://github.com/IntelRealSense/librealsense/pull/13960) - **Update rs-on-chip-calib example**
+* [#13957](https://github.com/IntelRealSense/librealsense/pull/13957) - **Support receiving frames in ROS2 CompressedImage format**
+* [#13937](https://github.com/IntelRealSense/librealsense/pull/13937) - **Add numpy-to-frame example**
+* [#13940](https://github.com/IntelRealSense/librealsense/pull/13940) - **Rotate_depth_and_ir_frames_together**
+* [#13910](https://github.com/IntelRealSense/librealsense/pull/13910) by [@nanotuxi](https://github.com/nanotuxi) - **Add android14 support in lrs android wrapper example RS Camera**
+* [#13938](https://github.com/IntelRealSense/librealsense/pull/13938) - **remove 'host assistance' checkbox ==> RSDSO-20145**
+* [#13934](https://github.com/IntelRealSense/librealsense/pull/13934) - **Remove unused flexible-reader/writer**
+* [#13879](https://github.com/IntelRealSense/librealsense/pull/13879) - **Update maintainers list**
+***
+
 ## Release 2.56.5
 Release Date: July 28, 2025
 
