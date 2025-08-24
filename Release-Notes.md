@@ -12,6 +12,9 @@ For previous API changes, [see here](https://github.com/IntelRealSense/librealse
 ### Bug Fixes
 Various bugs fixes - see below PR list.
 
+### Known issues
+- Check for updates button on the RealSense Viewer does not work
+
 [Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.56.5...v2.57.2)
 
 
