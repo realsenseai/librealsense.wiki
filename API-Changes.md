@@ -1,3 +1,29 @@
+## Version [2.57.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.3) beta
+* New APIs
+    * `RS2_EXTENSION_ETH_CONFIG` - Ethernet configuration extension for devices that support ethernet configuration.
+    * `rs2_supports_eth_config` - Check if device supports the Ethernet Configuration feature
+    * `rs2_get_link_speed` - Get Ethernet link speed, 0 if not linked
+    * `rs2_get_link_priority` - Get current link priority setting
+    * `rs2_set_link_priority` - Set link priority
+    * `rs2_get_link_timeout` - Get current link timeout setting in milliseconds
+    * `rs2_set_link_timeout` - Set link timeout in milliseconds
+    * `rs2_get_dds_domain` - Get current DDS domain (0-232)
+    * `rs2_set_dds_domain` - Set DDS domain (0-232)
+    * `rs2_get_ip_address` - Get current IP address
+    * `rs2_set_ip_address` - Set IP address
+    * `rs2_get_netmask` - Get current network mask
+    * `rs2_set_netmask` - Set network mask
+    * `rs2_get_gateway` - Get current gateway address
+    * `rs2_set_gateway` - Set gateway address
+    * `rs2_get_dhcp_config` - Get DHCP configuration
+    * `rs2_set_dhcp_config` - Set DHCP configuration
+    * `rs2_get_mtu` - Get current MTU (Maximum Transmission Unit)
+    * `rs2_set_mtu` - Set current MTU (Maximum Transmission Unit)
+    * `rs2_get_transmission_delay` - Get current transmission delay
+    * `rs2_set_transmission_delay` - Set current transmission delay
+    * `rs2_restore_default_eth_config` - Restores configuration to factory settings
+    * `rs2_create_m420_decoder` - Creates M420 decoder processing block
+
 ## Version [2.56.4](https://github.com/IntelRealSense/librealsense/releases/tag/v2.56.4)
 * New APIs
     * `rs2_get_stream_profile_name` - Allows the user to get the required profile name as a string.
