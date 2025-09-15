@@ -1,3 +1,76 @@
+## Release 2.57.3 beta
+Release Date: September 15, 2025
+
+### API Changes: [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2573-beta)
+
+### What's new
+- Feature - Ethernet Configuration Device
+- Platform - Support Ubuntu kernels 6.11, 6.14
+- Platform - Jetson JP 6.1, 6.2, 7.0
+- UI - RealSense Inc. Logo 
+- UI - librealsense github page updated
+
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+### Known issues
+- Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
+- If some dependancies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false  
+
+### Notes
+- The CMake minimal version is now 3.10
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.57.2...v2.57.3)
+
+
+* [#14288](https://github.com/IntelRealSense/librealsense/pull/14288) - **support for JP7.0 and fixed version comparison issues**
+* [#14266](https://github.com/IntelRealSense/librealsense/pull/14266) - **D415 OCC handling**
+* [#14264](https://github.com/IntelRealSense/librealsense/pull/14264) by [@nathantsoi](https://github.com/nathantsoi) - **add support for L4T 36.4.4, tested on Jetson Orin Nano 8GB Developer Kit**
+* [#14262](https://github.com/IntelRealSense/librealsense/pull/14262) - **LibCI --> exclude-device added**
+* [#14225](https://github.com/IntelRealSense/librealsense/pull/14225) - **Readme refactor**
+* [#14258](https://github.com/IntelRealSense/librealsense/pull/14258) - **Handle Coverity issue**
+* [#14259](https://github.com/IntelRealSense/librealsense/pull/14259) - **support for JP6.1**
+* [#14257](https://github.com/IntelRealSense/librealsense/pull/14257) - **Fix Auto HDR unit test**
+* [#14256](https://github.com/IntelRealSense/librealsense/pull/14256) - **Support jp6.2**
+* [#13311](https://github.com/IntelRealSense/librealsense/pull/13311) by [@mprat](https://github.com/mprat) - **CMake Compatibility with FetchContent**
+* [#14250](https://github.com/IntelRealSense/librealsense/pull/14250) - **host assisted UCAL uses HD resolution**
+* [#14248](https://github.com/IntelRealSense/librealsense/pull/14248) - **create unique popup name**
+* [#14246](https://github.com/IntelRealSense/librealsense/pull/14246) - **hw_reset and toggle_adv_mode methods refactored to new class for mipi**
+* [#14229](https://github.com/IntelRealSense/librealsense/pull/14229) - **Fix Check For Updates crash**
+* [#14228](https://github.com/IntelRealSense/librealsense/pull/14228) - **Add Ethernet configuration API**
+* [#14239](https://github.com/IntelRealSense/librealsense/pull/14239) - **add device_hub to python api**
+* [#14245](https://github.com/IntelRealSense/librealsense/pull/14245) - **Logo outlined**
+* [#14243](https://github.com/IntelRealSense/librealsense/pull/14243) - **D415_GMSL fw update via viewer corrected**
+* [#14224](https://github.com/IntelRealSense/librealsense/pull/14224) - **adding formats and skus to kernel 6.11 and kernel 6.14**
+* [#14241](https://github.com/IntelRealSense/librealsense/pull/14241) - **Update min FW version for D415 GMSL**
+* [#14236](https://github.com/IntelRealSense/librealsense/pull/14236) - **D415 GMSL HW reset fix**
+* [#14227](https://github.com/IntelRealSense/librealsense/pull/14227) - **RW16 added as raw format**
+* [#14230](https://github.com/IntelRealSense/librealsense/pull/14230) - **fix device_hub.is_connected issue for DDS**
+* [#14233](https://github.com/IntelRealSense/librealsense/pull/14233) - **Fix new compilation warning**
+* [#14209](https://github.com/IntelRealSense/librealsense/pull/14209) - **D457 unsigned fw update check**
+* [#14213](https://github.com/IntelRealSense/librealsense/pull/14213) - **Develop Auto HDR tests for CI - Basic**
+* [#14100](https://github.com/IntelRealSense/librealsense/pull/14100) - **Create timestamp synchronization test**
+* [#14221](https://github.com/IntelRealSense/librealsense/pull/14221) - **Disable test-y16-calibration-format for D457 until fixed**
+* [#14219](https://github.com/IntelRealSense/librealsense/pull/14219) - **CMake minimal 3.10 + json version 3.12**
+* [#14218](https://github.com/IntelRealSense/librealsense/pull/14218) - **DDS device implements calibration_change_device API**
+* [#14170](https://github.com/IntelRealSense/librealsense/pull/14170) - **add check for D500 device before HWMC**
+* [#14215](https://github.com/IntelRealSense/librealsense/pull/14215) - **Enable test-live-frames-fps-permutations for D555 device**
+* [#14205](https://github.com/IntelRealSense/librealsense/pull/14205) - **Enable test-live-options-drops-on-set on D500 devices**
+* [#14208](https://github.com/IntelRealSense/librealsense/pull/14208) - **D555 excluded from D585S specific tests**
+* [#14185](https://github.com/IntelRealSense/librealsense/pull/14185) by [@martindevans](https://github.com/martindevans) - **Fixed Resource Leak In Point Cloud Example**
+* [#14096](https://github.com/IntelRealSense/librealsense/pull/14096) - **IQ basic color test**
+* [#14097](https://github.com/IntelRealSense/librealsense/pull/14097) - **IQ basic depth test**
+* [#14166](https://github.com/IntelRealSense/librealsense/pull/14166) - **basic calibration tests**
+* [#14099](https://github.com/IntelRealSense/librealsense/pull/14099) - **Create test-texture-mapping.py**
+* [#14203](https://github.com/IntelRealSense/librealsense/pull/14203) - **fix dds targets issue on debian**
+* [#14177](https://github.com/IntelRealSense/librealsense/pull/14177) - **hkr merged to dev**
+* [#14202](https://github.com/IntelRealSense/librealsense/pull/14202) - **Re-enable rec-play tests for D500**
+* [#14196](https://github.com/IntelRealSense/librealsense/pull/14196) - **Fix extrinsics unit test for D436**
+* [#14147](https://github.com/IntelRealSense/librealsense/pull/14147) by [@GYKrauss](https://github.com/GYKrauss) - **Update patch-realsense-ubuntu-lts.sh remote address**
+* [#14194](https://github.com/IntelRealSense/librealsense/pull/14194) - **fix REST IMU streaming bug**
+***
+
 ## Release 2.57.2 beta
 Release Date: August 17, 2025
 
