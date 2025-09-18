@@ -17,6 +17,8 @@ Various bugs fixes - see below PR list.
 ### Known issues
 - Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
 - If some dependancies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false  
+- Consuming the SDK using wget from the release source file zip cause a build error due to a `curl` issue.
+WA is to rename the main folder not to include `.3` at the postfix. resolved in PR #[14292](https://github.com/IntelRealSense/librealsense/pull/14292)
 
 ### Notes
 - The CMake minimal version is now 3.10
