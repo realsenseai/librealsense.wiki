@@ -1,3 +1,67 @@
+## Release 2.57.4 beta
+Release Date: October 28, 2025
+
+### API Changes - None.
+For previous API changes, [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes)
+
+### What's new
+- Platform - Permit unprivileged container
+- Platform - Enhance support for Nvidia JP 7.0
+- Behavior change - Disable Threshold Filter from Default Post-Processing
+
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+### Known issues
+- Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
+- For non-D555 users: if some dependencies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false 
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.57.3...v2.57.4)
+
+* [#14399](https://github.com/IntelRealSense/librealsense/pull/14399) - **Fix D555 throwing on Linux in Debug build**
+* [#14384](https://github.com/IntelRealSense/librealsense/pull/14384) - **Fix DQT startup for DDS devices that support advanced mode**
+* [#14382](https://github.com/IntelRealSense/librealsense/pull/14382) - **Fix D555 recovery mode not recognized**
+* [#14362](https://github.com/IntelRealSense/librealsense/pull/14362) - **disable threshold filter by default**
+* [#14361](https://github.com/IntelRealSense/librealsense/pull/14361) - **Add JP7 support on docs**
+* [#14327](https://github.com/IntelRealSense/librealsense/pull/14327) - **Add missing constants & fixed 6fps bug for live/FPS weekly CI**
+* [#14346](https://github.com/IntelRealSense/librealsense/pull/14346) - **D457 - Add test to ensure pre-minimal fw**
+* [#14334](https://github.com/IntelRealSense/librealsense/pull/14334) - **CI: Add AE convergence test**
+* [#14349](https://github.com/IntelRealSense/librealsense/pull/14349) by [@shakkar23](https://github.com/shakkar23) - **fix spelling in /examples/CMakeLists.txt**
+* [#14313](https://github.com/IntelRealSense/librealsense/pull/14313) - **Advanced controls over DDS**
+* [#14343](https://github.com/IntelRealSense/librealsense/pull/14343) - **[LibCI] stable fps permutation test**
+* [#14340](https://github.com/IntelRealSense/librealsense/pull/14340) - **disable occ test**
+* [#14338](https://github.com/IntelRealSense/librealsense/pull/14338) by [@hsuys](https://github.com/hsuys) - **Document Update for Frame Syncer**
+* [#14337](https://github.com/IntelRealSense/librealsense/pull/14337) - **scan only in calib tests**
+* [#14324](https://github.com/IntelRealSense/librealsense/pull/14324) by [@wsmlby](https://github.com/wsmlby) - **fix infinite loop at the end even if depth = 0**
+* [#10566](https://github.com/IntelRealSense/librealsense/pull/10566) - **Add frame data copies section to frame lifetime docs**
+* [#14333](https://github.com/IntelRealSense/librealsense/pull/14333) - **Fix UI slider_float edit mode**
+* [#14318](https://github.com/IntelRealSense/librealsense/pull/14318) - **Add FW errors monitor test**
+* [#14319](https://github.com/IntelRealSense/librealsense/pull/14319) - **throw when frame size is different from expected**
+* [#14320](https://github.com/IntelRealSense/librealsense/pull/14320) - **Tracked-on-RSDSO-20171: sensor-vs-frame-ts fail**
+* [#14321](https://github.com/IntelRealSense/librealsense/pull/14321) by [@alexk1976](https://github.com/alexk1976) - **threshold relaxation for occ calib**
+* [#14315](https://github.com/IntelRealSense/librealsense/pull/14315) - **Curl disable PSL**
+* [#14314](https://github.com/IntelRealSense/librealsense/pull/14314) - **add hubs packages to requirements.txt**
+* [#14296](https://github.com/IntelRealSense/librealsense/pull/14296) - **improve and enable basic color test**
+* [#14316](https://github.com/IntelRealSense/librealsense/pull/14316) - **sensor start after open, other simplifications**
+* [#14311](https://github.com/IntelRealSense/librealsense/pull/14311) - **Stable timestamp sync test**
+* [#14304](https://github.com/IntelRealSense/librealsense/pull/14304) - **Add dependencies troubleshooting tips**
+* [#14299](https://github.com/IntelRealSense/librealsense/pull/14299) by [@BillyONeal](https://github.com/BillyONeal) - **Add include of stdexcept to avoid failure in build over ubuntu 24**
+* [#14295](https://github.com/IntelRealSense/librealsense/pull/14295) by [@wsmlby](https://github.com/wsmlby) - **fix potential infinite loop in rs2_project_color_pixel_to_depth_pixel**
+* [#14289](https://github.com/IntelRealSense/librealsense/pull/14289) - **Schedule long tests to run on nightly only and not gating**
+* [#14285](https://github.com/IntelRealSense/librealsense/pull/14285) - **enable occ tests**
+* [#14292](https://github.com/IntelRealSense/librealsense/pull/14292) - **Curl fix - remove docs**
+* [#14294](https://github.com/IntelRealSense/librealsense/pull/14294) - **enable device S/N option for data-collect**
+* [#14290](https://github.com/IntelRealSense/librealsense/pull/14290) - **Only download FW file if needed**
+* [#14283](https://github.com/IntelRealSense/librealsense/pull/14283) - **Change RC to UTF8**
+* [#14271](https://github.com/IntelRealSense/librealsense/pull/14271) - **searching for major and minor to map between /sys to /dev devices**
+* [#14279](https://github.com/IntelRealSense/librealsense/pull/14279) - **fixed version comparison issues**
+* [#14263](https://github.com/IntelRealSense/librealsense/pull/14263) - **using lut for performance improvement**
+* [#14212](https://github.com/IntelRealSense/librealsense/pull/14212) - **Add FPS performance test to libCI**
+* [#14276](https://github.com/IntelRealSense/librealsense/pull/14276) - **Support jp7.0**
+
+***
+
 ## Release 2.57.3 beta
 Release Date: September 15, 2025
 
@@ -16,7 +80,7 @@ Various bugs fixes - see below PR list.
 
 ### Known issues
 - Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
-- If some dependancies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false  
+- If some dependencies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false  
 - Consuming the SDK using wget from the release source file zip cause a build error due to a `curl` issue.
 WA is to rename the main folder not to include `.3` at the postfix. resolved in PR #[14292](https://github.com/IntelRealSense/librealsense/pull/14292)
 
