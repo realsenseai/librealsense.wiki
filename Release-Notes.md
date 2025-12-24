@@ -1,3 +1,57 @@
+## Release 2.57.5 beta
+Release Date: December 24, 2025
+
+### API Changes - [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2575)
+
+### What's new
+- Feature - D555 supporting Decimation Embedded Filter
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+### Known issues
+- Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
+- For non-D555 users: if some dependencies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false 
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.57.4...v2.57.5)
+
+* [#14488](https://github.com/realsenseai/librealsense/pull/14488) - **Fix D555 not displaying resolutions on DQT**
+* [#14430](https://github.com/realsenseai/librealsense/pull/14430) - **Protect jpeg unpack**
+* [#14427](https://github.com/realsenseai/librealsense/pull/14427) - **Fix string pedantic issues**
+* [#14423](https://github.com/realsenseai/librealsense/pull/14423) - **Update package.xml before Realsense migration**
+* [#14416](https://github.com/realsenseai/librealsense/pull/14416) - **Add extra security flags on Linux**
+* [#14417](https://github.com/realsenseai/librealsense/pull/14417) - **fix wrong string compare on python device repr**
+* [#14407](https://github.com/realsenseai/librealsense/pull/14407) - **adding GHA for mac DDS**
+* [#14405](https://github.com/realsenseai/librealsense/pull/14405) - **fix D555 error with -r parameter on rs-fw-update**
+* [#14414](https://github.com/realsenseai/librealsense/pull/14414) - **Avoid out-of-bounds access on global data**
+* [#14419](https://github.com/realsenseai/librealsense/pull/14419) - **test-fw-errors.py: corrected firmware version comparison**
+* [#14377](https://github.com/realsenseai/librealsense/pull/14377) - **test-fw-errors.py: Add known errors based on FW version**
+* [#14408](https://github.com/realsenseai/librealsense/pull/14408) - **Fix iq tests not finishing test after unsupported config**
+* [#14403](https://github.com/realsenseai/librealsense/pull/14403) - **Release 2 57 4 b to dev**
+* [#14389](https://github.com/realsenseai/librealsense/pull/14389) - **Add page detection to texture mapping test**
+* [#14383](https://github.com/realsenseai/librealsense/pull/14383) - **Embedded filter tests**
+* [#14398](https://github.com/realsenseai/librealsense/pull/14398) - **fix D555 throwing on Linux in Debug build**
+* [#14397](https://github.com/realsenseai/librealsense/pull/14397) - **D500 ir1 to ir2 extrinsics fix**
+* [#14394](https://github.com/realsenseai/librealsense/pull/14394) - **mipi color md type changed in fw side adjustments**
+* [#14387](https://github.com/realsenseai/librealsense/pull/14387) - **test enabled for D555 and D585s**
+* [#14386](https://github.com/realsenseai/librealsense/pull/14386) by [@openminddev](https://github.com/openminddev) - **Update kernel release and patches revision for L4T 38.2 support**
+* [#14385](https://github.com/realsenseai/librealsense/pull/14385) - **Embedded filters metadata**
+* [#14381](https://github.com/realsenseai/librealsense/pull/14381) - **Embedded filters options changes cb**
+* [#14371](https://github.com/realsenseai/librealsense/pull/14371) - **Embedded filters in viewer**
+* [#14369](https://github.com/realsenseai/librealsense/pull/14369) - **Fix DQT startup for DDS devices that support advanced mode**
+* [#14374](https://github.com/realsenseai/librealsense/pull/14374) - **topic-send python script improved to get json file**
+* [#14375](https://github.com/realsenseai/librealsense/pull/14375) - **Fix D555 recovery mode not recognized**
+* [#14379](https://github.com/realsenseai/librealsense/pull/14379) - **Disable unstable tests on D457 & D555**
+* [#14368](https://github.com/realsenseai/librealsense/pull/14368) - **post processing filters hardcoded in DDS code instead of getting from FW**
+* [#14370](https://github.com/realsenseai/librealsense/pull/14370) - **Increase number of initial frames on basic-color test**
+* [#14312](https://github.com/realsenseai/librealsense/pull/14312) - **Dds dpp decimation**
+* [#14366](https://github.com/realsenseai/librealsense/pull/14366) - **Fix auto selecting 256x144 resolution for UCAL**
+* [#14348](https://github.com/realsenseai/librealsense/pull/14348) - **Create iq_helper.py, detect page on depth test**
+* [#14363](https://github.com/realsenseai/librealsense/pull/14363) by [@torstenbaer](https://github.com/torstenbaer) - **Avoid out-of-bounds access on global data**
+* [#14364](https://github.com/realsenseai/librealsense/pull/14364) - **Increase tolerance in color test, adjust some colors**
+
+***
+
 ## Release 2.57.4 beta
 Release Date: October 28, 2025
 
@@ -8,7 +62,6 @@ For previous API changes, [see here](https://github.com/IntelRealSense/librealse
 - Platform - Permit unprivileged container
 - Platform - Enhance support for Nvidia JP 7.0
 - Behavior change - Disable Threshold Filter from Default Post-Processing
-
 
 ### Bug Fixes
 Various bugs fixes - see below PR list.
@@ -59,7 +112,6 @@ Various bugs fixes - see below PR list.
 * [#14263](https://github.com/IntelRealSense/librealsense/pull/14263) - **using lut for performance improvement**
 * [#14212](https://github.com/IntelRealSense/librealsense/pull/14212) - **Add FPS performance test to libCI**
 * [#14276](https://github.com/IntelRealSense/librealsense/pull/14276) - **Support jp7.0**
-
 ***
 
 ## Release 2.57.3 beta
