@@ -4,6 +4,7 @@ Release Date: December 24, 2025
 ### API Changes - [see here](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2575)
 
 ### What's new
+- 
 - Feature - D555 supporting Decimation Embedded Filter
 
 ### Bug Fixes
