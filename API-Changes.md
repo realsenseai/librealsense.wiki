@@ -1,3 +1,20 @@
+## Version [2.57.5](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.5) beta
+* New APIs
+    * `rs2_is_in_recovery_mode` - Check if a camera is in recovery mode.
+    * `RS2_FRAME_METADATA_EMBEDDED_FILTERS` - Metadata Enum value that indicates which embedded filter is active.
+    * `RS2_OPTION_EMBEDDED_FILTER_ENABLED` - Option Enum value that indicates which if some embedded filter is active.
+    * `rs2_create_embedded_filter` - Create new embedded filter.
+    * `rs2_delete_embedded_filter` - Delete embedded filter allocated by rs2_create_embedded_filter.
+    * `rs2_get_embedded_filter_type` - Get type of embedded filter.
+    * `rs2_get_embedded_filters_count` - Get number of embedded filters.
+    * `rs2_is_embedded_filter_extendable_to` - Test if the given embedded filter can be extended to the requested extension.
+    * `rs2_query_embedded_filters` - Query embedded filters from sensor.
+    * `rs2_delete_embedded_filter_list` - Delete embedded filter list allocated by rs2_query_embedded_filters.
+    * `RS2_EXTENSION_SUPPORTED_EMBEDDED_FILTERS` - Extension to check if embedded filters are supported.
+    * `RS2_EXTENSION_DECIMATION_EMBEDDED_FILTER` - Extension to check if Decimation embedded filter is supported.
+    * `RS2_EXTENSION_TEMPORAL_EMBEDDED_FILTER` - Extension to check if Temporal embedded filter is supported.
+    * `rs2_embedded_filter_type` - Enum for embedded filters types.
+
 ## Version [2.57.3](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.3) beta
 * New APIs
     * `RS2_EXTENSION_ETH_CONFIG` - Ethernet configuration extension for devices that support ethernet configuration.
