@@ -1,3 +1,7 @@
+## Version [2.57.6](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.6) beta
+* New APIs
+    * `rs2_get_udp_ttl/rs2_set_udp_ttl` - Get/Set UDP packet "time to live" (TTL).
+
 ## Version [2.57.5](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.5) beta
 * New APIs
     * `rs2_is_in_recovery_mode` - Check if a camera is in recovery mode.
