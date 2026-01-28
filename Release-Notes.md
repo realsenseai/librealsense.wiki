@@ -1,3 +1,83 @@
+## Release 2.57.6 beta
+Release Date: January 28, 2026
+
+### API Changes - [see here](https://github.com/realsenseai/librealsense/wiki/API-Changes#version-2576-beta)
+
+### What's new
+- Features -:
+  - Updated MacOS support (See [here](https://github.com/realsenseai/librealsense/blob/r/257_6/doc/installation_osx.md))
+  - Supporting NVIDIA JetPack 7.1 for USB SKUs
+  - New D555 early access FW released (see FW table below), with improved support for Native ROS2, and enhanced stability for multicamera use case
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+### Known issues
+- Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
+- For non-D555 users: if some dependencies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false 
+- MIPI devices firmware update on RealSense-Viewer tool might fail randomly, if you encounter this issue please flash firmware using the rs-fw-update tool 
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.57.5...v2.57.6)
+
+* [#14585](https://github.com/realsenseai/librealsense/pull/14585) - **rs-enum adjusted to support both single and multi cameras**
+* [#14582](https://github.com/realsenseai/librealsense/pull/14582) - **D401 gmsl fixes**
+* [#14583](https://github.com/realsenseai/librealsense/pull/14583) - **disable test-depth_ae_convergence**
+* [#14579](https://github.com/realsenseai/librealsense/pull/14579) - **Support JP7.1**
+* [#14570](https://github.com/realsenseai/librealsense/pull/14570) - **Enable UT for D555**
+* [#14568](https://github.com/realsenseai/librealsense/pull/14568) - **Support partial discovery for DDS devices**
+* [#14557](https://github.com/realsenseai/librealsense/pull/14557) - **Update rs-enum for multi-camera setups**
+* [#14558](https://github.com/realsenseai/librealsense/pull/14558) - **Support Nvidia R38.2.2**
+* [#14567](https://github.com/realsenseai/librealsense/pull/14567) - **enabling partial devices, using new value in viewer json config**
+* [#14566](https://github.com/realsenseai/librealsense/pull/14566) - **bitwise OR changed to logical OR**
+* [#14564](https://github.com/realsenseai/librealsense/pull/14564) - **branch policy update**
+* [#14559](https://github.com/realsenseai/librealsense/pull/14559) - **Update python instructions**
+* [#14552](https://github.com/realsenseai/librealsense/pull/14552) - **Embedded filters python example**
+* [#14555](https://github.com/realsenseai/librealsense/pull/14555) - **tests failing on D555 new FW disabled until passing**
+* [#14550](https://github.com/realsenseai/librealsense/pull/14550) - **Update DDS configuration**
+* [#14549](https://github.com/realsenseai/librealsense/pull/14549) - **D555 temporal filter viewer UI**
+* [#14546](https://github.com/realsenseai/librealsense/pull/14546) - **Fix error C2880 with /std:c++latest option in VS2022**
+* [#14539](https://github.com/realsenseai/librealsense/pull/14539) - **ae tests disabled until issue resolved in fw**
+* [#14485](https://github.com/realsenseai/librealsense/pull/14485) - **Viewer no Advanced Mode toggle for D500**
+* [#14538](https://github.com/realsenseai/librealsense/pull/14538) - **D457 define default imu profiles**
+* [#14499](https://github.com/realsenseai/librealsense/pull/14499) - **Add D400 auto exposure metadata test**
+* [#14500](https://github.com/realsenseai/librealsense/pull/14500) - **Add D400 auto exposure toggling test**
+* [#14528](https://github.com/realsenseai/librealsense/pull/14528) - **flag for skipping d457 in test removed**
+* [#14523](https://github.com/realsenseai/librealsense/pull/14523) - **Jetson - enable manual patches script for L4T 36.4.7**
+* [#14454](https://github.com/realsenseai/librealsense/pull/14454) - **Fix libusb crash on macOS**
+* [#14506](https://github.com/realsenseai/librealsense/pull/14506) - **Disabling test manual exposure, disabling 90 and 300 fps in ae convergence test**
+* [#14503](https://github.com/realsenseai/librealsense/pull/14503) - **unit-tests - fw-update - fixing filename to fw version method**
+* [#14502](https://github.com/realsenseai/librealsense/pull/14502) - **Fix test-hdr-preset failures**
+* [#14497](https://github.com/realsenseai/librealsense/pull/14497) - **test-frames-depth modified to work in front of wall**
+* [#14498](https://github.com/realsenseai/librealsense/pull/14498) - **log debug added for configuration file and content**
+* [#14494](https://github.com/realsenseai/librealsense/pull/14494) - **Remove redundant conditions**
+* [#14490](https://github.com/realsenseai/librealsense/pull/14490) - **Fix resolution not showing on DQT on D500**
+* [#14483](https://github.com/realsenseai/librealsense/pull/14483) by [@brianferri](https://github.com/brianferri) - **Avoid transitive includes**
+* [#14480](https://github.com/realsenseai/librealsense/pull/14480) - **Fix D555 not displaying resolutions on DQT**
+* [#14463](https://github.com/realsenseai/librealsense/pull/14463) - **DDS fix dependency on open-start order**
+* [#14481](https://github.com/realsenseai/librealsense/pull/14481) - **GH migration - add links**
+* [#14479](https://github.com/realsenseai/librealsense/pull/14479) - **Align docs to latest**
+* [#14476](https://github.com/realsenseai/librealsense/pull/14476) - **Master - Update realsense links**
+* [#14429](https://github.com/realsenseai/librealsense/pull/14429) - **Modernize Librealsense SDK readme**
+* [#14460](https://github.com/realsenseai/librealsense/pull/14460) - **Round float value to int when passed to int option**
+* [#14465](https://github.com/realsenseai/librealsense/pull/14465) - **Viewer - fix frame location switch for multiple color streams**
+* [#14467](https://github.com/realsenseai/librealsense/pull/14467) - **update links to realsenseai-migration**
+* [#14466](https://github.com/realsenseai/librealsense/pull/14466) - **Update links to realsenseai**
+* [#14462](https://github.com/realsenseai/librealsense/pull/14462) - **D585s - default res for occupancy stream**
+* [#14445](https://github.com/realsenseai/librealsense/pull/14445) - **adding d401_gmsl device is SDK and linux backend**
+* [#14458](https://github.com/realsenseai/librealsense/pull/14458) - **dashboard open close icons corrected**
+* [#14450](https://github.com/realsenseai/librealsense/pull/14450) - **catching errors when parsing stream_options DDS  message**
+* [#14455](https://github.com/realsenseai/librealsense/pull/14455) - **migrate s3 links**
+* [#14451](https://github.com/realsenseai/librealsense/pull/14451) - **update expected filename on fw update test**
+* [#14420](https://github.com/realsenseai/librealsense/pull/14420) - **add test-fps-manual-exposure.py**
+* [#14428](https://github.com/realsenseai/librealsense/pull/14428) - **add D555 to test-fw-update**
+* [#14446](https://github.com/realsenseai/librealsense/pull/14446) - **Add test:type to skip by connection type**
+* [#14443](https://github.com/realsenseai/librealsense/pull/14443) - **Ubuntu tegra manual patches d436**
+* [#14442](https://github.com/realsenseai/librealsense/pull/14442) - **patches script for jetson - replacing uvcvideo in its relevant place**
+* [#14413](https://github.com/realsenseai/librealsense/pull/14413) - **calibration tests (phase 2)**
+* [#14441](https://github.com/realsenseai/librealsense/pull/14441) - **Disable unused warning on libcurl**
+
+***
+
 ## Release 2.57.5 beta
 Release Date: December 24, 2025
 
