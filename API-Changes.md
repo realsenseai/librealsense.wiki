@@ -1,3 +1,7 @@
+## Version [2.57.7](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.7) beta
+* New APIs
+    * `RS2_CAMERA_INFO_IMU_TYPE` - Added to RS2_CAMERA_INFO, user can query the IMU HM (BMI version).
+
 ## Version [2.57.6](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.6) beta
 * New APIs
     * `rs2_get_udp_ttl/rs2_set_udp_ttl` - Get/Set UDP packet "time to live" (TTL).
