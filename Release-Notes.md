@@ -1,3 +1,117 @@
+## Release 2.57.7 beta
+Release Date: Mar 03, 2026
+
+### API Changes - [see here](https://github.com/realsenseai/librealsense/wiki/API-Changes#version-2577-beta)
+
+#### What's new
+- SKUs:
+  - D436 support
+- Features :
+  - D555 global timestamp support (currently support single camera, multicamera is WIP)
+- Stability:
+  - 2.57.7 release was focused on stability and quality
+
+### Bug Fixes
+Various bugs fixes - see below PR list.
+
+### Known issues
+- Some users reported that on Windows machine with certain Graphic drivers, streaming depth images with RealSense Viewer lead to some memory leaks - workaround for that would be to turn OFF "GLSL for rendering" in the Viewer's settings
+- For non-D555 users: if some dependencies issues appear related to fastrtps and fastcdr, try build from source with the flag -DBUILD_WITH_DDS=false 
+- MIPI devices firmware update on RealSense-Viewer tool might fail randomly, if you encounter this issue please flash firmware using the rs-fw-update tool 
+
+[Full Changelog in GitHub](https://github.com/IntelRealSense/librealsense/compare/v2.57.6...v2.57.7)
+
+* [#14832](https://github.com/realsenseai/librealsense/pull/14832) - **d401_gmsl device min fw updated to 5.17.2.2**
+* [#14756](https://github.com/realsenseai/librealsense/pull/14756) - **correcting neon_pointcloud**
+* [#14755](https://github.com/realsenseai/librealsense/pull/14755) - **CI initial query not in loop, remove some CI logs**
+* [#14753](https://github.com/realsenseai/librealsense/pull/14753) - **Stablize depth test**
+* [#14752](https://github.com/realsenseai/librealsense/pull/14752) - **Fix t2ff UT timing**
+* [#14747](https://github.com/realsenseai/librealsense/pull/14747) - **Add agent instructions + skills**
+* [#14746](https://github.com/realsenseai/librealsense/pull/14746) - **Fix unit test reading config on Linux**
+* [#14748](https://github.com/realsenseai/librealsense/pull/14748) - **New GH issue templates[#14742](https://github.com/realsenseai/librealsense/issues/14742)**
+* [#14711](https://github.com/realsenseai/librealsense/pull/14711) by [@GeorgeFkd](https://github.com/GeorgeFkd) - **fixed exporting to textual .ply file, now interops with PCL properly**
+* [#14744](https://github.com/realsenseai/librealsense/pull/14744) - **avoid recommendation acc to pid**
+* [#14737](https://github.com/realsenseai/librealsense/pull/14737) - **Restore CI D555 domain if needed**
+* [#14698](https://github.com/realsenseai/librealsense/pull/14698) - **Fix LibCI fail to recover MIPI device**
+* [#14738](https://github.com/realsenseai/librealsense/pull/14738) - **d401 gmsl inheriting from nonmonochrome commented out**
+* [#14740](https://github.com/realsenseai/librealsense/pull/14740) - **Stabilize ci**
+* [#14741](https://github.com/realsenseai/librealsense/pull/14741) - **added sleep in advanced calib tests after applying calibration table**
+* [#14728](https://github.com/realsenseai/librealsense/pull/14728) - **bigger modification in advanced calibration tests**
+* [#14734](https://github.com/realsenseai/librealsense/pull/14734) - **Add support for python3.14 and remove EOL python 3.9**
+* [#14731](https://github.com/realsenseai/librealsense/pull/14731) - **is_extendable checking only extension, error handled in error handler**
+* [#14733](https://github.com/realsenseai/librealsense/pull/14733) - **Fix DDS devices global time stamp**
+* [#14699](https://github.com/realsenseai/librealsense/pull/14699) - **fix compilation of python wrapper when librs is a cmake subproject**
+* [#14729](https://github.com/realsenseai/librealsense/pull/14729) - **using pipe start api instead of removed safe_start_pipe**
+* [#14725](https://github.com/realsenseai/librealsense/pull/14725) - **fix silenced warning**
+* [#14727](https://github.com/realsenseai/librealsense/pull/14727) - **handle - timed out waiting for devices to be removed**
+* [#14723](https://github.com/realsenseai/librealsense/pull/14723) - **[LibCI] Fix handling None ports**
+* [#14722](https://github.com/realsenseai/librealsense/pull/14722) - **DDS adapter force kill - fix indent**
+* [#14713](https://github.com/realsenseai/librealsense/pull/14713) - **[LibCI] Force kill rs-dds-adapter if stay alive**
+* [#14717](https://github.com/realsenseai/librealsense/pull/14717) - **Wait for device at end of fw update process**
+* [#14707](https://github.com/realsenseai/librealsense/pull/14707) - **domain 123 replaced in all not live dds tests to domain in config file**
+* [#14716](https://github.com/realsenseai/librealsense/pull/14716) - **Fix error on recording load**
+* [#14715](https://github.com/realsenseai/librealsense/pull/14715) - **Flexible topic support up to 32KB**
+* [#14709](https://github.com/realsenseai/librealsense/pull/14709) - **avoid toggling adv mode via adv controls when streaming**
+* [#14710](https://github.com/realsenseai/librealsense/pull/14710) - **Default preset enable + emitter freq remove for  d401**
+* [#14704](https://github.com/realsenseai/librealsense/pull/14704) - **.github/agents/ path added to gitignore file**
+* [#14705](https://github.com/realsenseai/librealsense/pull/14705) - **d555 test fw**
+* [#14665](https://github.com/realsenseai/librealsense/pull/14665) - **d455 viewer advanced mode toggling during stream fix**
+* [#14700](https://github.com/realsenseai/librealsense/pull/14700) - **Increase depth test timeout**
+* [#14691](https://github.com/realsenseai/librealsense/pull/14691) - **Removing YUYV to Y8 in mapping to color**
+* [#14690](https://github.com/realsenseai/librealsense/pull/14690) - **Add global timestamp handling to DDS devices**
+* [#14688](https://github.com/realsenseai/librealsense/pull/14688) - **Minimal FW version for D436 update**
+* [#14684](https://github.com/realsenseai/librealsense/pull/14684) - **Increase enumeration time in LibCI and add more logs info**
+* [#14663](https://github.com/realsenseai/librealsense/pull/14663) - **Enable depth test**
+* [#14686](https://github.com/realsenseai/librealsense/pull/14686) - **avoid from discarding the whole device because motion sensor failure**
+* [#14683](https://github.com/realsenseai/librealsense/pull/14683) - **D400 mipi improvement wrap opt watch pause**
+* [#14677](https://github.com/realsenseai/librealsense/pull/14677) - **Add sdk-domain-id flag to rs-dds-config**
+* [#14664](https://github.com/realsenseai/librealsense/pull/14664) - **Mipi fixing fw update**
+* [#14678](https://github.com/realsenseai/librealsense/pull/14678) - **Check is streaming on viewer close**
+* [#14672](https://github.com/realsenseai/librealsense/pull/14672) - **enable calib for D457 and advanced tests**
+* [#14676](https://github.com/realsenseai/librealsense/pull/14676) - **D401 gmsl color formats to left ir**
+* [#14671](https://github.com/realsenseai/librealsense/pull/14671) - **Align development to master**
+* [#14673](https://github.com/realsenseai/librealsense/pull/14673) - **Enable hw-reset tests for D555**
+* [#14667](https://github.com/realsenseai/librealsense/pull/14667) - **Push 2.57.6 release to master**
+* [#14658](https://github.com/realsenseai/librealsense/pull/14658) - **D405 d401 usb differentiation**
+* [#14657](https://github.com/realsenseai/librealsense/pull/14657) - **using new field from device_info notification - when available**
+* [#14655](https://github.com/realsenseai/librealsense/pull/14655) - **LibCI Hub Sleep on change**
+* [#14656](https://github.com/realsenseai/librealsense/pull/14656) - **Stop notification reader when DDS device goes offline**
+* [#14605](https://github.com/realsenseai/librealsense/pull/14605) - **matching d401_gmsl defaults to d405 defaults**
+* [#14682](https://github.com/realsenseai/librealsense/pull/14682) - **Align record-playback to development**
+* [#14650](https://github.com/realsenseai/librealsense/pull/14650) - **Enabling failing sensors**
+* [#14612](https://github.com/realsenseai/librealsense/pull/14612) - **rs-terminal can now handle Integer type and some enhancments**
+* [#14596](https://github.com/realsenseai/librealsense/pull/14596) by [@ludwig7959](https://github.com/ludwig7959) - **Add L4T 36.4.7 to JetPack 6 branch**
+* [#14647](https://github.com/realsenseai/librealsense/pull/14647) - **Skip all 60FPS configurations.**
+* [#14640](https://github.com/realsenseai/librealsense/pull/14640) - **Cherry Pick PR [#14639](https://github.com/realsenseai/librealsense/issues/14639) from Nir-Az/ Update installation_jetson.md key**
+* [#14639](https://github.com/realsenseai/librealsense/pull/14639) - **Update installation_jetson.md key**
+* [#14638](https://github.com/realsenseai/librealsense/pull/14638) - **Cherry Pick PR [#14618](https://github.com/realsenseai/librealsense/issues/14618) from ashrafk93: update public key instructions**
+* [#14637](https://github.com/realsenseai/librealsense/pull/14637) - **Fix AE convergence test conditions**
+* [#14630](https://github.com/realsenseai/librealsense/pull/14630) - **Enabled test-intra-camera-sync and test-depth_ae_convergance**
+* [#14618](https://github.com/realsenseai/librealsense/pull/14618) - **update public key instructions**
+* [#14631](https://github.com/realsenseai/librealsense/pull/14631) - **Update Doxyfile - Remove Intel**
+* [#14591](https://github.com/realsenseai/librealsense/pull/14591) - **Docs refinements**
+* [#14627](https://github.com/realsenseai/librealsense/pull/14627) - **disable advanced calib tests**
+* [#14626](https://github.com/realsenseai/librealsense/pull/14626) - **Disable test-intra-camera-sync.py until stabilized**
+* [#14625](https://github.com/realsenseai/librealsense/pull/14625) - **disable test-depth_ae_convergence.py until stabilized**
+* [#14621](https://github.com/realsenseai/librealsense/pull/14621) - **Enable Depth AE Convergence Test with Firmware Version Check**
+* [#14620](https://github.com/realsenseai/librealsense/pull/14620) - **Add intra-camera depth-color synchronization test**
+* [#14611](https://github.com/realsenseai/librealsense/pull/14611) - **added back test.fail() in occ calib tests**
+* [#14622](https://github.com/realsenseai/librealsense/pull/14622) - **Fix imu issue**
+* [#14616](https://github.com/realsenseai/librealsense/pull/14616) - **moving d400 data from ds common to d400 scope**
+* [#14602](https://github.com/realsenseai/librealsense/pull/14602) - **Add imu to cam info**
+* [#14598](https://github.com/realsenseai/librealsense/pull/14598) - **Better handling of DFU errors for DDS devices**
+* [#14613](https://github.com/realsenseai/librealsense/pull/14613) - **Add test to detect DDS camera on CI runs**
+* [#14599](https://github.com/realsenseai/librealsense/pull/14599) - **correcting system call in linux and ios open_url**
+* [#14603](https://github.com/realsenseai/librealsense/pull/14603) - **Disable d400-emitter-on-off test till fixed**
+* [#14597](https://github.com/realsenseai/librealsense/pull/14597) - **Update fastapi version for REST API**
+* [#14496](https://github.com/realsenseai/librealsense/pull/14496) - **Add D400 emitter-on-off test**
+* [#14593](https://github.com/realsenseai/librealsense/pull/14593) - **Pause playback device as part of subdevice model**
+* [#14527](https://github.com/realsenseai/librealsense/pull/14527) by [@johnnynunez](https://github.com/johnnynunez) - **Update CUDA NVCC flags for newer architectures**
+* [#14580](https://github.com/realsenseai/librealsense/pull/14580) - **enable occ tests**
+* [#14584](https://github.com/realsenseai/librealsense/pull/14584) - **rs-enum adjusted to support both single and multi cameras**
+* [#14563](https://github.com/realsenseai/librealsense/pull/14563) - **branch policy update**
+
+
 ## Release 2.57.6 beta
 Release Date: January 28, 2026
 
@@ -5556,39 +5670,4 @@ Refactor implementation of Z-Accuracy metric to use the rectified depth.
 ### Known Issues
 * **[Viewer]** OpenGL tools and samples don't work with some types of Docking Stations(ThinkPad USB3.0 Pro) (DSO-6674)
 * Windows - device disconnect events are sometimes not reported (DSO-6813)
-* Windows - Soft stability issue: start-stop test hangs when RGB and Depth running together after hundreds of cycles (DSO-6930)
-* When requesting 2 streams (such as color and depth) only one frameset is returned in the pipeline, instead of the 2 synchronized streams (DSO-7202)
-* Changing the gain value while Auto Exposure (AE) is enabled disables AE, this requires manually enabling AE (DSO-6853)
-* Linux - When using IR format that is different than UYVY, the FPS drops to half (DSO-7183)
-* The Viewer CPU utilization is high, even when no stream is activated (DSO-7224)
-* GUI - The Output Viewer window doesn't show the bottom notifications (DSO-7197)
-
-### Limitations
-* **[Firmware]** When Advance Mode is changed, the camera requires sometimes to disconnect/reconnect (DSO-7015)
-* **[Firmware]** Sometimes when RGB and Stereo resolutions are at FHD-HD, the RGB camera streaming stops and doesn't return even after turning the Depth Stereo to Off (DSO-6894)
-
-## Release 2.7.9
-17 Sep 2017
-
-> [API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#from-277-to-279) from previous release
-
-### New Features And Improvements
-* Preliminary [node.js](https://github.com/IntelRealSense/librealsense/tree/development/wrappers/nodejs) integration
-* Preliminary [ROS](https://github.com/intel-ros/realsense/releases/tag/2.0.0) integration
-* Additional Presets for all resolutions
-
-### Bug Fixes
-* **[API]** Color Auto-Exposure Priority Control not available - [RS2_OPTION_AUTO_EXPOSURE_PRIORITY](https://github.com/IntelRealSense/librealsense/blob/development/include/librealsense2/h/rs_option.h#L54) was added (DSO-6971)
-* **[Viewer]** Support for older versions of serialized settings files (DSO-6677, 6785)
-* **[Viewer]** UI scaling on 4K displays (DSO-6817)
-* Disable auto-exposure when modifying exposure / gain manually (DSO-6237)
-* Save settings file includes the preset (DSO-6785)
-
-### Known Issues
-* **[Viewer]** OpenGL tools and samples don't work with some types of Docking Stations (DSO-6674)
-* On Windows, device disconnect events are sometimes not reported (DSO-6813)
-* rs-data-collect example fails to execute
-
-### Limitations
-* **[Firmware]** When Advance Mode is changed, the camera requires sometimes to disconnect/reconnect (DSO-7015)
-* **[Firmware]** Sometimes when RGB and Stereo resolutions are at FHD-HD, the RGB camera streaming stops and doesn't return even after turning the Depth Stereo to Off (DSO-6894)
+* Windows - Soft st
