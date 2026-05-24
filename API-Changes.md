@@ -1,3 +1,8 @@
+## Version [2.58.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.58.1) beta
+* New APIs
+    * `RS2_CAMERA_INFO_MIPI_DRIVER_VERSION` - Added to RS2_CAMERA_INFO, user can query MIPI driver version when running on Nvidia Jetson with a GMSL camera.
+    * `rs2_convert_bag_to_db3` - Added to allow users convert their existing ROS1 Bag files to new ROS2 format
+
 ## Version [2.57.7](https://github.com/IntelRealSense/librealsense/releases/tag/v2.57.7) beta
 * New APIs
     * `RS2_CAMERA_INFO_IMU_TYPE` - Added to RS2_CAMERA_INFO, user can query the IMU HM (BMI version).
