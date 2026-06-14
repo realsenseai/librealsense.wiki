@@ -1,3 +1,11 @@
+## Version [2.58.2](https://github.com/IntelRealSense/librealsense/releases/tag/v2.58.2) beta
+* New APIs
+    * `rs2_get_frame_object_detection_count` - When called on Object Detection frame type, this method returns the number of detections in the frame.
+    * `rs2_get_frame_object_detection` - When called on Object Detection frame type, this method returns a specific detection by index.
+    * `rs2_create_nv12_decoder` - Creates NV12 decoder processing block.
+    * `RS2_FORMAT_NV12` - added to rs2_format
+    * `RS2_STREAM_OBJECT_DETECTION` - added to rs2_stream
+
 ## Version [2.58.1](https://github.com/IntelRealSense/librealsense/releases/tag/v2.58.1) beta
 * New APIs
     * `RS2_CAMERA_INFO_MIPI_DRIVER_VERSION` - Added to RS2_CAMERA_INFO, user can query MIPI driver version when running on Nvidia Jetson with a GMSL camera.
