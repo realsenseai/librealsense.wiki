@@ -1,3 +1,12 @@
+## Version [2.58.3](https://github.com/realsenseai/librealsense/releases/tag/v2.58.3) beta
+* New APIs
+    * `rs2_get_firmware_min_version` - Get the minimum firmware version supported by this device's SKU, with C++ `rs2::device::get_firmware_min_version()`.
+    * `RS2_EMBEDDED_FILTER_TYPE_CLOSE_RANGE` - added to `rs2_embedded_filter_type`, Close Range embedded filter type.
+    * `RS2_EXTENSION_CLOSE_RANGE_EMBEDDED_FILTER` - added to `rs2_extension`, extension to check if Close Range embedded filter is supported, with C++ `rs2::embedded_close_range_filter` class.
+    * `RS2_OPTION_DISPARITY_SHIFT` - added to `rs2_option`, embedded filter: stereo disparity shift (pre-stream only).
+    * `RS2_OPTION_DOWNSCALE_RATIO` - added to `rs2_option`, embedded filter: secondary-frame downscale ratio (pre-stream only).
+    * `RS2_OPTION_THRESHOLD` - added to `rs2_option`, embedded filter: merge threshold in mm (pre-stream only).
+
 ## Version [2.58.2](https://github.com/IntelRealSense/librealsense/releases/tag/v2.58.2) beta
 * New APIs
     * `rs2_get_frame_object_detection_count` - When called on Object Detection frame type, this method returns the number of detections in the frame.
