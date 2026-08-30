@@ -1,3 +1,198 @@
+## Release 2.58.4 beta
+
+Release Date: Aug 30, 2026
+
+### API Changes - [see here](https://github.com/realsenseai/librealsense/wiki/API-Changes#version-2584-beta)
+
+## What's new
+
+### Highlights
+
+- **Ubuntu 26.04 (Resolute) support** — build fixes, ROS 2 Lyrical added to the build matrix, and CI running on 26.04.
+- **D401 GMSL dual-RGB support** — RGB controls routed to the dedicated color v4l2 node.
+- **Zero-copy GPU frames (CUDA)** — new `rs2_get_frame_gpu_data` / `rs2_get_frame_gpu_data_or_upload` and the `rs2::gpu_frame` extension let CUDA/TensorRT consume frames with no host->device copy on integrated-GPU (Jetson) platforms.
+- **Device hardware time API** — new `rs2_get_device_time_ms` exposes the device ASIC clock.
+- **Inference renamed to Perception** — SDK-wide rename of the inference APIs/extensions to perception; sensor is now "Perception" and the stream "Object Detection". New `RS2_OPTION_DETECTION_DISTANCE` enables firmware-side per-detection distance.
+- **New sensor options** — `RS2_OPTION_READOUT_SHAPING` on select D400 devices, Emitter ON/OFF on all D500 active SKUs (except D585S), Emitter Always On for D585/D535, Gyro Sensitivity over USB on D500, D555 emitter ON/OFF over USB, projector temperature on all D535/D585 PIDs.
+
+
+### C++ Viewer
+
+- Add a search box to filter controls by name.
+- Add viewport grid overlay.
+- Split depth/IR resolution UI, gated on embedded decimation.
+
+### Web based Viewer
+- Add a search box to filter controls by name.
+
+### Platform & Build
+
+- Optionally use a system-provided `nlohmann_json` (`USE_EXTERNAL_NLOHMANN_JSON`).
+- Fix building with pybind11 v3.0.2.
+- udev: collapse per-PID 0x38E5 rules to VID-only matches.
+**JetPack 7.2 (L4T R39.2)** support in `patch-realsense-ubuntu-L4T.sh`.
+
+### Bug Fixes
+
+- Fix global timestamps stepping/slewing/reversing and depth-color splits at the hardware clock wrap.
+- Fix numerical instability in pose-inverse computation.
+- Fix rotation filter crash on streams without intrinsics.
+- Fix GIL deadlock when a pipeline with a Python callback is destroyed;
+- Allow a DFU device to reset after update without waiting for a status query.
+- Media Foundation: differentiate native from decompressed profiles.
+- Expose Depth Auto Exposure Mode on all D400 SKUs with a global shutter.
+- `sw-update`: match device names with or without the "Intel" prefix.
+
+### Known issues
+
+- For non-D555 users: if dependency issues appear related to fastrtps and fastcdr, try building from source with the flag `-DBUILD_WITH_DDS=false`.
+
+[Full Changelog in GitHub](https://github.com/realsenseai/librealsense/compare/v2.58.3...v2.58.4)
+
+* [#15607](https://github.com/realsenseai/librealsense/pull/15607) by [@Nir-Az](https://github.com/Nir-Az) - **Cherry-pick [#15606](https://github.com/realsenseai/librealsense/issues/15606): update README dual rgb** 
+* [#15605](https://github.com/realsenseai/librealsense/pull/15605) by [@Nir-Az](https://github.com/Nir-Az) - **Cherry-pick [#15604](https://github.com/realsenseai/librealsense/issues/15604): dual RGB doc** 
+* [#15603](https://github.com/realsenseai/librealsense/pull/15603) by [@Nir-Az](https://github.com/Nir-Az) - **Cherry-pick [#15600](https://github.com/realsenseai/librealsense/issues/15600): dual RGB firmware guard** 
+* [#15593](https://github.com/realsenseai/librealsense/pull/15593) by [@Nir-Az](https://github.com/Nir-Az) - **Cherry-pick [#15586](https://github.com/realsenseai/librealsense/issues/15586): dual rgb ISP mode** 
+* [#15519](https://github.com/realsenseai/librealsense/pull/15519) by [@Nir-Az](https://github.com/Nir-Az) - **Freeze 2.58.4: bump version** 
+* [#15515](https://github.com/realsenseai/librealsense/pull/15515) by [@Nir-Az](https://github.com/Nir-Az) - **CI: run the LibCI job on Ubuntu 26.04** 
+* [#15419](https://github.com/realsenseai/librealsense/pull/15419) by [@ashrafk93](https://github.com/ashrafk93) - **D401 GMSL dual-RGB support** 
+* [#15510](https://github.com/realsenseai/librealsense/pull/15510) by [@OhadMeir](https://github.com/OhadMeir) - **Merge rs_5x5_mipi variant into rs_5x5 class** 
+* [#15507](https://github.com/realsenseai/librealsense/pull/15507) by [@Nir-Az](https://github.com/Nir-Az) - **pre-release: move industrial_ci host container off EOL noetic/focal** 
+* [#15394](https://github.com/realsenseai/librealsense/pull/15394) by [@rhabacker](https://github.com/rhabacker) - **Fix Numerical Instability in “Pose Inverse Compute”** 
+* [#15499](https://github.com/realsenseai/librealsense/pull/15499) by [@remibettan](https://github.com/remibettan) - **d500: Sensors Config Mode option (Dual-RGB / Dedicated-Color toggle on D5x5)** 
+* [#15505](https://github.com/realsenseai/librealsense/pull/15505) by [@ashrafk93](https://github.com/ashrafk93) - **Reuse project_shader for unmapped GL pointcloud** 
+* [#15477](https://github.com/realsenseai/librealsense/pull/15477) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-fw-update to pytest** 
+* [#15495](https://github.com/realsenseai/librealsense/pull/15495) by [@Binyaminp](https://github.com/Binyaminp) - **Shrink or truncate the device panel name to fit the header width** 
+* [#15502](https://github.com/realsenseai/librealsense/pull/15502) by [@Binyaminp](https://github.com/Binyaminp) - **Fix fw err test** 
+* [#15498](https://github.com/realsenseai/librealsense/pull/15498) by [@AviaAv](https://github.com/AviaAv) - **Add search box to filter viewer controls by name** 
+* [#15500](https://github.com/realsenseai/librealsense/pull/15500) by [@Binyaminp](https://github.com/Binyaminp) - **Exclude D585 Prototype from firmware error monitoring test** 
+* [#14155](https://github.com/realsenseai/librealsense/pull/14155) by [@rhabacker](https://github.com/rhabacker) - **Add support to use system provided nlohmann_json library if requested** 
+* [#15497](https://github.com/realsenseai/librealsense/pull/15497) by [@Nir-Az](https://github.com/Nir-Az) - **d500: add FW critical error codes 128-139 to notification map** 
+* [#15496](https://github.com/realsenseai/librealsense/pull/15496) by [@remibettan](https://github.com/remibettan) - **d5x5 TC: downgrade CRC32 diagnostic logs from INFO to DEBUG (RSDEV-13186)** 
+* [#15492](https://github.com/realsenseai/librealsense/pull/15492) by [@OhadMeir](https://github.com/OhadMeir) - **Support D500 GMSL HW reset** 
+* [#15436](https://github.com/realsenseai/librealsense/pull/15436) by [@remibettan](https://github.com/remibettan) - **d500: register Gyro Sensitivity option on USB for D500 devices** 
+* [#15494](https://github.com/realsenseai/librealsense/pull/15494) by [@OhadMeir](https://github.com/OhadMeir) - **Enable Hue on MIPI devices** 
+* [#15471](https://github.com/realsenseai/librealsense/pull/15471) by [@Binyaminp](https://github.com/Binyaminp) - **Fix segfault from racing log level changes with concurrent logging** 
+* [#15485](https://github.com/realsenseai/librealsense/pull/15485) by [@AviaAv](https://github.com/AviaAv) - **Change device-list CLI delimiter from space to comma** 
+* [#15489](https://github.com/realsenseai/librealsense/pull/15489) by [@Nikolai-L](https://github.com/Nikolai-L) - **Reclassify two known ticketed defects instead of reddening CI** 
+* [#15469](https://github.com/realsenseai/librealsense/pull/15469) by [@Binyaminp](https://github.com/Binyaminp) - **Depth fill rate multires** 
+* [#15472](https://github.com/realsenseai/librealsense/pull/15472) by [@Binyaminp](https://github.com/Binyaminp) - **Fix rotation filter crash on streams without intrinsics** 
+* [#15488](https://github.com/realsenseai/librealsense/pull/15488) by [@OhadMeir](https://github.com/OhadMeir) - **Viewer fix slider snapback on GMSL** 
+* [#15486](https://github.com/realsenseai/librealsense/pull/15486) by [@remibettan](https://github.com/remibettan) - **d5x5 TC: post-merge host fixes + FW-side COMMIT-persistence diagnostic (RSDEV-13186)** 
+* [#15467](https://github.com/realsenseai/librealsense/pull/15467) by [@Binyaminp](https://github.com/Binyaminp) - **udev: collapse per-PID 0x38E5 rules to VID-only matches** 
+* [#15483](https://github.com/realsenseai/librealsense/pull/15483) by [@remibettan](https://github.com/remibettan) - **Expose device hardware time API (rs2_get_device_time_ms)** 
+* [#15487](https://github.com/realsenseai/librealsense/pull/15487) by [@sysrsbuild-gh-agentic](https://github.com/sysrsbuild-gh-agentic) - **Security: Fix critical and high vulnerabilities (Aikido automated scan)** 
+* [#15481](https://github.com/realsenseai/librealsense/pull/15481) by [@OhadMeir](https://github.com/OhadMeir) - **Identify D500 GMSL devices by actual PID** 
+* [#15484](https://github.com/realsenseai/librealsense/pull/15484) by [@OhadMeir](https://github.com/OhadMeir) - **Add support to more D500 GMSL controls** 
+* [#15452](https://github.com/realsenseai/librealsense/pull/15452) by [@remibettan](https://github.com/remibettan) - **d5x5 triggered calibration health-gated flow** 
+* [#15482](https://github.com/realsenseai/librealsense/pull/15482) by [@Nir-Az](https://github.com/Nir-Az) - **Enable Emitter ON/OFF on all D500 active SKUs but D585S** 
+* [#15382](https://github.com/realsenseai/librealsense/pull/15382) by [@remibettan](https://github.com/remibettan) - **ds: split fw_cmd per family + add AE_ACCEL_PARAMS = 0x95 opcode** 
+* [#15387](https://github.com/realsenseai/librealsense/pull/15387) by [@rhabacker](https://github.com/rhabacker) - **CI: Fix race condition when building with ROS 2** 
+* [#15445](https://github.com/realsenseai/librealsense/pull/15445) by [@AviaAv](https://github.com/AviaAv) - **D555 emitter on/off support over USB** 
+* [#15005](https://github.com/realsenseai/librealsense/pull/15005) by [@remibettan](https://github.com/remibettan) - **flash 0.96 updates** 
+* [#15422](https://github.com/realsenseai/librealsense/pull/15422) by [@Nir-Az](https://github.com/Nir-Az) - **test infra: abort watchdog so a deadlocked run cannot survive Jenkins abort and hold the device hub** 
+* [#15476](https://github.com/realsenseai/librealsense/pull/15476) by [@AviaAv](https://github.com/AviaAv) - **Hide bundled third-party symbols from librealsense2.so exports** 
+* [#15475](https://github.com/realsenseai/librealsense/pull/15475) by [@Binyaminp](https://github.com/Binyaminp) - **Recognize NIGHTLY-style FW filenames in extract_version_from_filename** 
+* [#15293](https://github.com/realsenseai/librealsense/pull/15293) by [@ashrafk93](https://github.com/ashrafk93) - **Ashraf/zerocopy pr** 
+* [#15474](https://github.com/realsenseai/librealsense/pull/15474) by [@OhadMeir](https://github.com/OhadMeir) - **GMSL query actual GVD size** 
+* [#15462](https://github.com/realsenseai/librealsense/pull/15462) by [@Nir-Az](https://github.com/Nir-Az) - **Replace pytest-retry with pytest-rerunfailures; recycle devices between rerun attempts** 
+* [#15465](https://github.com/realsenseai/librealsense/pull/15465) by [@Binyaminp](https://github.com/Binyaminp) - **Added D585 arg** 
+* [#15468](https://github.com/realsenseai/librealsense/pull/15468) by [@AviaAv](https://github.com/AviaAv) - **Add Readout Shaping API-usage unit test** 
+* [#15470](https://github.com/realsenseai/librealsense/pull/15470) by [@Nir-Az](https://github.com/Nir-Az) - **viewer: re-enable histogram equalization by default on D585** 
+* [#15093](https://github.com/realsenseai/librealsense/pull/15093) by [@ev-mp](https://github.com/ev-mp) - **Realsense-Viewer Viewport Grid Overlay** 
+* [#15464](https://github.com/realsenseai/librealsense/pull/15464) by [@OhadMeir](https://github.com/OhadMeir) - **Refactor backend-v4l** 
+* [#15440](https://github.com/realsenseai/librealsense/pull/15440) by [@Nir-Az](https://github.com/Nir-Az) - **unit-tests: warn when a UniFi switch port links below 1 Gbps** 
+* [#15460](https://github.com/realsenseai/librealsense/pull/15460) by [@Binyaminp](https://github.com/Binyaminp) - **unit-tests: exclude D500 from AE-setpoint test, enable advanced-mode suite in default CI** 
+* [#15458](https://github.com/realsenseai/librealsense/pull/15458) by [@Nir-Az](https://github.com/Nir-Az) - **Update readme.md to add Perception Studio** 
+* [#15389](https://github.com/realsenseai/librealsense/pull/15389) by [@sareluzi](https://github.com/sareluzi) - **About dialog: correct SDK version source ** 
+* [#15298](https://github.com/realsenseai/librealsense/pull/15298) by [@AviaAv](https://github.com/AviaAv) - **Skip slow first clock-read in global-time (startup actual_fps jitter)** 
+* [#15450](https://github.com/realsenseai/librealsense/pull/15450) by [@OhadMeir](https://github.com/OhadMeir) - **Add detection distance option** 
+* [#15453](https://github.com/realsenseai/librealsense/pull/15453) by [@remibettan](https://github.com/remibettan) - **adding support for depth ae mode for gmsl devices** 
+* [#15380](https://github.com/realsenseai/librealsense/pull/15380) by [@Binyaminp](https://github.com/Binyaminp) - **Laser pattern test** 
+* [#15421](https://github.com/realsenseai/librealsense/pull/15421) by [@Binyaminp](https://github.com/Binyaminp) - **d500: hide AE-Setpoint control in viewer and reject it via advanced-mode API** 
+* [#15439](https://github.com/realsenseai/librealsense/pull/15439) by [@Nir-Az](https://github.com/Nir-Az) - **conftest: settle 4s after enabling D585-family devices (FW accel bring-up window)** 
+* [#15360](https://github.com/realsenseai/librealsense/pull/15360) by [@Gilaadb](https://github.com/Gilaadb) - **Fix global timestamps stepping/slewing/reversing and depth-color splits at the HW clock wrap** 
+* [#15451](https://github.com/realsenseai/librealsense/pull/15451) by [@Nir-Az](https://github.com/Nir-Az) - **merge master to development** 
+* [#15434](https://github.com/realsenseai/librealsense/pull/15434) by [@OhadMeir](https://github.com/OhadMeir) - **Add d585 dedicated color GMSL support** 
+* [#15449](https://github.com/realsenseai/librealsense/pull/15449) by [@Nir-Az](https://github.com/Nir-Az) - **docs: add Ubuntu 26.04 to supported platforms** 
+* [#15447](https://github.com/realsenseai/librealsense/pull/15447) by [@Nir-Az](https://github.com/Nir-Az) - **push 2.58.3 release to master** 
+* [#15375](https://github.com/realsenseai/librealsense/pull/15375) by [@remibettan](https://github.com/remibettan) - **od: rename inference -> perception across SDK; sensor "Perception" / stream "Object Detection"** 
+* [#15443](https://github.com/realsenseai/librealsense/pull/15443) by [@Nir-Az](https://github.com/Nir-Az) - **tests: exclude device setup from non-realtime deadlock timeout** 
+* [#15430](https://github.com/realsenseai/librealsense/pull/15430) by [@Nir-Az](https://github.com/Nir-Az) - **CI: add ROS build farm pre-release workflow to catch farm-only release build failures** 
+* [#15442](https://github.com/realsenseai/librealsense/pull/15442) by [@Nir-Az](https://github.com/Nir-Az) - **cmake: scope FastDDS -include cstdint to its own C++ targets** 
+* [#15437](https://github.com/realsenseai/librealsense/pull/15437) by [@ashrafk93](https://github.com/ashrafk93) - **resolute ubuntu 26 support** 
+* [#15427](https://github.com/realsenseai/librealsense/pull/15427) by [@Nir-Az](https://github.com/Nir-Az) - **Port live/test-deadlock.cpp to pytest** 
+* [#15423](https://github.com/realsenseai/librealsense/pull/15423) by [@Nir-Az](https://github.com/Nir-Az) - **python: opt-in asynchronous log_to_callback eliminating GIL/mutex deadlock on librealsense threads** 
+* [#15367](https://github.com/realsenseai/librealsense/pull/15367) by [@remibettan](https://github.com/remibettan) - **Enable pytest-fps-manual-exposure test** 
+* [#15410](https://github.com/realsenseai/librealsense/pull/15410) by [@Nir-Az](https://github.com/Nir-Az) - **unifi: reboot the switch on --hub-reset + bound a wedged send (TCP_USER_TIMEOUT)** 
+* [#15432](https://github.com/realsenseai/librealsense/pull/15432) by [@Nir-Az](https://github.com/Nir-Az) - **depth-unit test: request depth stream only instead of default config** 
+* [#15431](https://github.com/realsenseai/librealsense/pull/15431) by [@Nir-Az](https://github.com/Nir-Az) - **Add D585 family PIDs to IMU calibration platform mapping** 
+* [#15420](https://github.com/realsenseai/librealsense/pull/15420) by [@remibettan](https://github.com/remibettan) - **d400: exclude MIPI/GMSL devices from Depth Auto Exposure Mode option** 
+* [#15426](https://github.com/realsenseai/librealsense/pull/15426) by [@remibettan](https://github.com/remibettan) - **Enable projector temperature option for all D535/D585 family PIDs** 
+* [#15415](https://github.com/realsenseai/librealsense/pull/15415) by [@AviaAv](https://github.com/AviaAv) - **Add Readout Shaping option on some D400 devices** 
+* [#15407](https://github.com/realsenseai/librealsense/pull/15407) by [@OhadMeir](https://github.com/OhadMeir) - **Inference and some embedded filters are mutual exclusive** 
+* [#15414](https://github.com/realsenseai/librealsense/pull/15414) by [@AviaAv](https://github.com/AviaAv) - **Self-heal DDS camera eth-config at session start** 
+* [#15418](https://github.com/realsenseai/librealsense/pull/15418) by [@Nir-Az](https://github.com/Nir-Az) - **tests: exclude D457 from auto-HDR preset test (unmapped MIPI XU 0x11)** 
+* [#15416](https://github.com/realsenseai/librealsense/pull/15416) by [@Nir-Az](https://github.com/Nir-Az) - **Remove Download firmware link from viewer device-info panel** 
+* [#15413](https://github.com/realsenseai/librealsense/pull/15413) by [@OhadMeir](https://github.com/OhadMeir) - **MF differentiate native from decompressed profiles** 
+* [#15409](https://github.com/realsenseai/librealsense/pull/15409) by [@Nir-Az](https://github.com/Nir-Az) - **unit-tests: --rslog works for every test and --repeat pass** 
+* [#15406](https://github.com/realsenseai/librealsense/pull/15406) by [@OhadMeir](https://github.com/OhadMeir) - **Handle options-preset test for DDS devices** 
+* [#15401](https://github.com/realsenseai/librealsense/pull/15401) by [@AviaAv](https://github.com/AviaAv) - **Fix GIL deadlock when pipeline with Python callback is destroyed** 
+* [#15381](https://github.com/realsenseai/librealsense/pull/15381) by [@remibettan](https://github.com/remibettan) - **d400: expose Depth Auto Exposure Mode on all D400 SKUs that have global shutter** 
+* [#15354](https://github.com/realsenseai/librealsense/pull/15354) by [@Binyaminp](https://github.com/Binyaminp) - **enabled tests for D585** 
+* [#15358](https://github.com/realsenseai/librealsense/pull/15358) by [@Binyaminp](https://github.com/Binyaminp) - **Align advanced example fix** 
+* [#15392](https://github.com/realsenseai/librealsense/pull/15392) by [@OhadMeir](https://github.com/OhadMeir) - **DFU device can reset after update without waiting for status query** 
+* [#15400](https://github.com/realsenseai/librealsense/pull/15400) by [@OhadMeir](https://github.com/OhadMeir) - **fsp-performance test, longer 5 fps stream time** 
+* [#15388](https://github.com/realsenseai/librealsense/pull/15388) by [@remibettan](https://github.com/remibettan) - **viewer: skip resize/maximize when saved window size is zero** 
+* [#15328](https://github.com/realsenseai/librealsense/pull/15328) by [@say-paul](https://github.com/say-paul) - **Fix: remove underlying unicode in rmse.py** 
+* [#15346](https://github.com/realsenseai/librealsense/pull/15346) by [@alexkunin-gh](https://github.com/alexkunin-gh) - **COM code review: column-histogram median X and Euclidean distance for non-range fallback** 
+* [#15260](https://github.com/realsenseai/librealsense/pull/15260) by [@Nir-Az](https://github.com/Nir-Az) - **Enable close-range on dual-RGB (depth-only limitation); keep dedicated-color unconditional** 
+* [#15377](https://github.com/realsenseai/librealsense/pull/15377) by [@Nir-Az](https://github.com/Nir-Az) - **Reduce hardware/nightly-only unit tests: profile-eq → sw-device, drop extrinsics, un-gate waiting-on** 
+* [#15368](https://github.com/realsenseai/librealsense/pull/15368) by [@Nir-Az](https://github.com/Nir-Az) - **fps-performance: coverage tiers + USB settle to stop the stream-reconfig storm wedging CI agents** 
+* [#15370](https://github.com/realsenseai/librealsense/pull/15370) by [@Nir-Az](https://github.com/Nir-Az) - **hw-reset stress: re-acquire live device handle before each reset** 
+* [#15373](https://github.com/realsenseai/librealsense/pull/15373) by [@Nir-Az](https://github.com/Nir-Az) - **d500: add Emitter Always On option to D585/D535 5x5 devices** 
+* [#15371](https://github.com/realsenseai/librealsense/pull/15371) by [@Nir-Az](https://github.com/Nir-Az) - **align D5x5 visual preset to D585S values** 
+* [#15372](https://github.com/realsenseai/librealsense/pull/15372) by [@remibettan](https://github.com/remibettan) - **viewer: split depth/IR resolution UI gated on embedded decimation (always on for D585S)** 
+* [#15338](https://github.com/realsenseai/librealsense/pull/15338) by [@remibettan](https://github.com/remibettan) - **UI long disconnect time - mf-backend: don't defer device removal in HID-binding gate** 
+* [#15299](https://github.com/realsenseai/librealsense/pull/15299) by [@Binyaminp](https://github.com/Binyaminp) - **changed window state config update** 
+* [#15353](https://github.com/realsenseai/librealsense/pull/15353) by [@remibettan](https://github.com/remibettan) - **unit-tests: reset pytest-timeout between pytest-retry attempts** 
+* [#15366](https://github.com/realsenseai/librealsense/pull/15366) by [@remibettan](https://github.com/remibettan) - **enable pytest-drops-on-set on D457 and D401** 
+* [#15362](https://github.com/realsenseai/librealsense/pull/15362) by [@OhadMeir](https://github.com/OhadMeir) - **MF profiles match USB descriptor. D500 prefer NV12 over M420** 
+* [#15361](https://github.com/realsenseai/librealsense/pull/15361) by [@remibettan](https://github.com/remibettan) - **fix M420 and NV12 unpack for non-16-multiple widths** 
+* [#15336](https://github.com/realsenseai/librealsense/pull/15336) by [@remibettan](https://github.com/remibettan) - **security: bump axios to 1.18.1 and harden Tauri spawn_api_process** 
+* [#15359](https://github.com/realsenseai/librealsense/pull/15359) by [@OhadMeir](https://github.com/OhadMeir) - **Prefer M420 over NV12** 
+* [#15337](https://github.com/realsenseai/librealsense/pull/15337) by [@remibettan](https://github.com/remibettan) - **viewer-tests: gate Linux mem-leak threshold by arch (aarch64 12, x86_64 5), skip retry** 
+* [#15357](https://github.com/realsenseai/librealsense/pull/15357) by [@remibettan](https://github.com/remibettan) - **viewer: fix hang on close while FW logs are active** 
+* [#15352](https://github.com/realsenseai/librealsense/pull/15352) by [@OhadMeir](https://github.com/OhadMeir) - **Add NV12 support to D500** 
+* [#15343](https://github.com/realsenseai/librealsense/pull/15343) by [@Nir-Az](https://github.com/Nir-Az) - **pytest: record failures + teardown in per-test logs across retries/repeats** 
+* [#15348](https://github.com/realsenseai/librealsense/pull/15348) by [@Nir-Az](https://github.com/Nir-Az) - **Relax depth AE convergence: fast gating (single resolution) + nightly full-matrix** 
+* [#15349](https://github.com/realsenseai/librealsense/pull/15349) by [@Nir-Az](https://github.com/Nir-Az) - **pytest: unmask real setup error when pytest-retry reruns a failed module-fixture setup** 
+* [#15335](https://github.com/realsenseai/librealsense/pull/15335) by [@Nir-Az](https://github.com/Nir-Az) - **Test all d400 on pytest-fps-performance.py** 
+* [#15340](https://github.com/realsenseai/librealsense/pull/15340) by [@Nir-Az](https://github.com/Nir-Az) - **sw-update: match device names with or without Intel prefix** 
+* [#15317](https://github.com/realsenseai/librealsense/pull/15317) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-motion.py to pytest** 
+* [#15314](https://github.com/realsenseai/librealsense/pull/15314) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-post-processing-from-bag.py to pytest** 
+* [#15330](https://github.com/realsenseai/librealsense/pull/15330) by [@Nir-Az](https://github.com/Nir-Az) - **viewer: fix post-processing filter controls reverting to default value** 
+* [#15342](https://github.com/realsenseai/librealsense/pull/15342) by [@Nir-Az](https://github.com/Nir-Az) - **MIPI color: raise RGB controls driver gate to 1.0.4.9** 
+* [#15329](https://github.com/realsenseai/librealsense/pull/15329) by [@Nir-Az](https://github.com/Nir-Az) - **Retry D585S service-mode switch to handle post-enumeration FW readiness race** 
+* [#15281](https://github.com/realsenseai/librealsense/pull/15281) by [@Nir-Az](https://github.com/Nir-Az) - **Device setup: fixture-owned port lifecycle** 
+* [#15313](https://github.com/realsenseai/librealsense/pull/15313) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-projection-from-recording.py to pytest** 
+* [#15332](https://github.com/realsenseai/librealsense/pull/15332) by [@Nir-Az](https://github.com/Nir-Az) - **CI: remove redundant build permutations** 
+* [#15327](https://github.com/realsenseai/librealsense/pull/15327) by [@OhadMeir](https://github.com/OhadMeir) - **Add support to dual RGB metadata on Windows** 
+* [#15320](https://github.com/realsenseai/librealsense/pull/15320) by [@remibettan](https://github.com/remibettan) - **D401 GMSL: route RGB controls to dedicated color v4l2 node** 
+* [#15311](https://github.com/realsenseai/librealsense/pull/15311) by [@Binyaminp](https://github.com/Binyaminp) - **viewer: terminal fix and enhancement** 
+* [#15315](https://github.com/realsenseai/librealsense/pull/15315) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-filters.py to pytest** 
+* [#15309](https://github.com/realsenseai/librealsense/pull/15309) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-unit-transform.py to pytest** 
+* [#15022](https://github.com/realsenseai/librealsense/pull/15022) by [@pbsds](https://github.com/pbsds) - **Fix building with pybind11 v3.0.2** 
+* [#15312](https://github.com/realsenseai/librealsense/pull/15312) by [@Nir-Az](https://github.com/Nir-Az) - **Migrate test-rotation-filter.py to pytest** 
+* [#15284](https://github.com/realsenseai/librealsense/pull/15284) by [@SebastienBreton](https://github.com/SebastienBreton) - **Support L4T R39.2 (JetPack 7.2) in patch-realsense-ubuntu-L4T.sh** 
+* [#15316](https://github.com/realsenseai/librealsense/pull/15316) by [@OhadMeir](https://github.com/OhadMeir) - **CI - enable options-watcher test** 
+* [#15318](https://github.com/realsenseai/librealsense/pull/15318) by [@Binyaminp](https://github.com/Binyaminp) - **added comma that was missing** 
+* [#15306](https://github.com/realsenseai/librealsense/pull/15306) by [@OhadMeir](https://github.com/OhadMeir) - **Fix set-gain-stress-test for D555** 
+* [#15231](https://github.com/realsenseai/librealsense/pull/15231) by [@remibettan](https://github.com/remibettan) - **ci: add ROS 2 Lyrical (Ubuntu 26.04 Resolute) to build matrix** 
+* [#15277](https://github.com/realsenseai/librealsense/pull/15277) by [@remibettan](https://github.com/remibettan) - **viewer-tests: add depth start/stop memory leak regression test** 
+* [#15285](https://github.com/realsenseai/librealsense/pull/15285) by [@alexkunin-gh](https://github.com/alexkunin-gh) - **updated location of enhanced depth range debians** 
+
+
 ## Release 2.58.3 beta
 Release Date: Jul 19, 2026
 
@@ -5169,292 +5364,4 @@ Nov 28, 2018
 ### Known Issues
 * [#866](https://github.com/IntelRealSense/librealsense/issues/866) **[Firmware]** - Read device temperature
 * [#774](https://github.com/IntelRealSense/librealsense/issues/774) **[Firmware]** RGB-Depth sync
-* [#1086](https://github.com/IntelRealSense/librealsense/issues/1086) **[Firmware]** Frames didn't arrive error - after improper shutdown 
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* [#2241](https://github.com/IntelRealSense/librealsense/issues/2241) Intel RealSence Viewer crash when add playback source
-* Frame Drops when changing depth controls while depth streaming. (DSO-9065)
-* [#2356](https://github.com/IntelRealSense/librealsense/issues/2356) Python Decimation Filter with Aligning Frames (DSO-10681)
-* [#2376](https://github.com/IntelRealSense/librealsense/issues/2376) cv::align not optimized (windows 10, C++) (DSO-10718)
-* [#2540](https://github.com/IntelRealSense/librealsense/issues/2540) Using playback function in unity crash (DSO-10757)
-* [#2575](https://github.com/IntelRealSense/librealsense/issues/2575) Automatic Firmware Downgrade: 5.9.2 to 5.8.15
-* [#2472](https://github.com/IntelRealSense/librealsense/issues/2492) Application hangs when trying to close file replay pipeline (DSO-10749)
-* [#2479](https://github.com/IntelRealSense/librealsense/issues/2497) USB2.1 infra-red exposure issue for short exposure times
-* [#2693](https://github.com/IntelRealSense/librealsense/issues/2693) - Error in reading rosbag files
-
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-
-## Release 2.16.5
-Nov 19, 2018
-
-## API Changes
-No API changes in this release
-
-### New Features & Improvements
-* Optimization of [align processing with CUDA](https://github.com/IntelRealSense/librealsense/pull/2670).  
-Results with Jetson TX2 board:  
-
-![align_results](https://user-images.githubusercontent.com/18511514/47967255-31b38480-e064-11e8-9815-240117e37505.PNG)
-* [Core] Disable platform cameras from being selected with pipeline ([PR2600](https://github.com/IntelRealSense/librealsense/pull/2600))
-* [Core] Refactoring of CMake configuration files - also addressing [#745](https://github.com/IntelRealSense/librealsense/issues/745) issue ([PR2716](https://github.com/IntelRealSense/librealsense/pull/2716)).  
-Note that the following librealsense Cmake variables have been modified:  
-`realsense_INCLUDE_DIR` -> `realsense2_INCLUDE_DIR`  
-`realsense_VERSION` -> `realsense2_VERSION`  
-* [Linux] Add D435i IMU patch for non-LTS kernel 4.16
-* [Matlab] Add Matlab build to CMake. Multiple fixes to wrapper [2644](https://github.com/IntelRealSense/librealsense/pull/2644), []()
-* [Matlab] Replace toolbox' `vec2mat` with standard `reshape` in `rosbag_example` by [@apoorva2398](https://github.com/IntelRealSense/librealsense/pull/2708)
-* [OpenCV] Fixing typo in [Getting Started with OpenCV](https://github.com/IntelRealSense/librealsense/blob/master/doc/stepbystep/getting_started_with_openCV.md) guide by [@gideont](https://github.com/IntelRealSense/librealsense/pull/2708)
-* [OpenCV] Adding a key press to exit the image window by [@vinaysannaiah](https://github.com/IntelRealSense/librealsense/pull/2641)
-* [PCL] Color example provided by [@LinuxGogley](https://github.com/IntelRealSense/librealsense/pull/2668)
-* [OpenNI] Linux build fix by [@Daichou ](https://github.com/IntelRealSense/librealsense/pull/2651)
-* [Easylogging++] Update to v9.96.5 by [@rschlaikjer](https://github.com/IntelRealSense/librealsense/pull/2674)
-* [Core] `rs-convert` documentation updated to address [#2671](https://github.com/IntelRealSense/librealsense/issues/2671)
-
-### Bug fixes
-* [#745](https://github.com/IntelRealSense/librealsense/issues/745) - CMake: fix `find_package` functionality
-* [#2710](https://github.com/IntelRealSense/librealsense/issues/2710) - Matlab wrapper: Correct error in align.m
-* [#2539](https://github.com/IntelRealSense/librealsense/issues/2539) - Matlab wrapper: error on context.query_devices
-* [#2541](https://github.com/IntelRealSense/librealsense/issues/2541) - Matlab wrapper: crash when trying to get intrinsics
-* [#2487](https://github.com/IntelRealSense/librealsense/issues/2487) - Matlab: wrapper typos
-* [#1587](https://github.com/IntelRealSense/librealsense/issues/1587) -  [Libuvc] serializing json in adv mode (DSO-9702)
-* DSO-10889: IMU timestamp conversion patch with kernels 4.8/10 ([PR2732](https://github.com/IntelRealSense/librealsense/pull/2732)).
-* DSO-10471: Remove zero-copy for YUYV ([PR2653](https://github.com/IntelRealSense/librealsense/pull/2653)).
-* Update depth units when modified by user ([PR2665](https://github.com/IntelRealSense/librealsense/pull/2665)).
-
-### Known Issues
-* [#866](https://github.com/IntelRealSense/librealsense/issues/866) **[Firmware]** - Read device temperature
-* [#774](https://github.com/IntelRealSense/librealsense/issues/774) **[Firmware]** RGB-Depth sync
-* [#1086](https://github.com/IntelRealSense/librealsense/issues/1086) **[Firmware]** Frames didn't arrive error - after improper shutdown 
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* [#2241](https://github.com/IntelRealSense/librealsense/issues/2241) Intel RealSence Viewer crash when add playback source
-* Frame Drops when changing depth controls while depth streaming. (DSO-9065)
-* [#2321](https://github.com/IntelRealSense/librealsense/issues/2321) and [#2376](https://github.com/IntelRealSense/librealsense/issues/2376) rs2::align optimization/performance (DSO-10718)
-* [#2356](https://github.com/IntelRealSense/librealsense/issues/2356) Python Decimation Filter with Aligning Frames (DSO-10681)
-* [#2376](https://github.com/IntelRealSense/librealsense/issues/2376) cv::align not optimized (windows 10, C++) (DSO-10718)
-* [#2540](https://github.com/IntelRealSense/librealsense/issues/2540) Using playback function in unity crash (DSO-10757)
-* [#2575](https://github.com/IntelRealSense/librealsense/issues/2575) Automatic Firmware Downgrade: 5.9.2 to 5.8.15
-* [#2472](https://github.com/IntelRealSense/librealsense/issues/2492) Application hangs when trying to close file replay pipeline (DSO-10749)
-* [#2479](https://github.com/IntelRealSense/librealsense/issues/2497) USB2.1 infra-red exposure issue for short exposure times
-* [#2645](https://github.com/IntelRealSense/librealsense/issues/2645)[ROS] Librealsense collision with ROS API ros::Time::now()
-* [#2693](https://github.com/IntelRealSense/librealsense/issues/2693) - Error in reading rosbag files
-
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-
-
-## Release 2.16.1
-Sep 25, 2018
-
-## API Changes
-No API changes in this release
-
-### New Features & Improvements
-
-* [Add log mechanism for Android port](https://github.com/IntelRealSense/librealsense/pull/2429)
-* [Adding Windows 7 support](https://github.com/dorodnic/librealsense/blob/development/doc/installation_win7.md)
-* [Adding `ENABLE_CCACHE` CMake flag, contributed by @akatrevorjay](https://github.com/IntelRealSense/librealsense/pull/2342)
-* [Strict uvcvideo buffers overflow handling](https://github.com/IntelRealSense/librealsense/pull/2341) - this patch is likely to create issues with 5.8.15 firmware and requires a firmware update.
-* [Adding `TESTDATA_LOCATION` CMake flag, contributed by @muojp](https://github.com/IntelRealSense/librealsense/pull/2388/files)
-
-### Bug fixes
-* [#2420](https://github.com/IntelRealSense/librealsense/issues/2420), [#2306](https://github.com/IntelRealSense/librealsense/issues/2306) - RGB decoding on non-Intel non-Android systems
-* [#2430](https://github.com/IntelRealSense/librealsense/pull/2430) - crash on some Android systems due to memory alignment
-* [#2377](https://github.com/IntelRealSense/librealsense/pull/2377) - fix for ROS file format, contributed by @shuntaraw
-* [#2371](https://github.com/IntelRealSense/librealsense/pull/2371) - fixing texture misalignment in the Viewer in last release
-* [#1579](https://github.com/IntelRealSense/librealsense/issues/1579), [#1919](https://github.com/IntelRealSense/librealsense/issues/1919), [#2102](https://github.com/IntelRealSense/librealsense/issues/2102), [#2242](https://github.com/IntelRealSense/librealsense/issues/2242), [#2224](https://github.com/IntelRealSense/librealsense/issues/2224), [#2216](https://github.com/IntelRealSense/librealsense/issues/2216), [#2214](https://github.com/IntelRealSense/librealsense/issues/2214), [#2308](https://github.com/IntelRealSense/librealsense/issues/2308), [#2411](https://github.com/IntelRealSense/librealsense/issues/2411) - Issues related to ROS-bag playback
-* Several issues related to Mac OS stability reported under [#2057](https://github.com/IntelRealSense/librealsense/issues/2057)
-* [#2354](https://github.com/IntelRealSense/librealsense/pull/2354) - fixed OpenCV compilation, contributed by @neuralassembly
-* [#2318](https://github.com/IntelRealSense/librealsense/issues/2318) - Broken presets interface in the Intel RealSense Viewer 
-* [#2311](https://github.com/IntelRealSense/librealsense/issues/2311) - USB 2.1 when plugging in slowly
-
-### Known Issues
-* **[Firmware]** Frames didn't arrive error - after improper shutdown ([#1086](https://github.com/IntelRealSense/librealsense/issues/1086))
-* Repeated read device temperature fail on Windows ([#866](https://github.com/IntelRealSense/librealsense/issues/866))
-* **[Firmware]** RGB-Depth sync ([#774](https://github.com/IntelRealSense/librealsense/issues/774))
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* DSO-9702 #1587 Issue serializing json in adv mode: Value not found in map! value=8
-* DSO-9065 - Frame Drops when changing depth controls while depth streaming
-* **[Firmware]** - Read device temperature [#866](https://github.com/IntelRealSense/librealsense/issues/866)
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-
-## Release 2.16.0
-Aug 27, 2018
-
-## API Changes
-[API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#from-version-2150-to-2160) from 2.15.0 version
-
-### New Features & Improvements
-* [#2154](https://github.com/IntelRealSense/librealsense/pull/2154) - Adding Two Dimensional Data Protocols for python wrapper (by @baptiste-mnh)
-* DSO-10233 / [#2265](https://github.com/IntelRealSense/librealsense/pull/2265) - Adding function to project single color pixel to the depth image
-* DSO-7213 / [#1038](https://github.com/IntelRealSense/librealsense/pull/1038) - Matlab Wrapper
-* DSO-10202 / [#2245](https://github.com/IntelRealSense/librealsense/pull/2245) - making sure all SDK processing can be done consistently at frame-set level, allowing easier composition of processing
-
-### Bug fixes
-* DSO-9792 / [#1899](https://github.com/IntelRealSense/librealsense/issues/1899) - C# query device function doesn't release memory causing memory leak
-* [#2299](https://github.com/IntelRealSense/librealsense/issues/2299) - better handling of AVX compilation (by @kjkjava)
-* DSO-10262 / [#2293](https://github.com/IntelRealSense/librealsense/pull/2293) - D430+MM not moving to idle power state
-* [#2008](https://github.com/IntelRealSense/librealsense/issues/2008) / [#2075](https://github.com/IntelRealSense/librealsense/issues/2075) - merging general Android fixes
-* DSO-10227 / [#2283](https://github.com/IntelRealSense/librealsense/pull/2283) - pipeline stop & start not working on Android
-* DSO-10045 / [#2002](https://github.com/IntelRealSense/librealsense/issues/2002) - aligned intrinsics incorrect
-* DSO-10274 / [#2187](https://github.com/IntelRealSense/librealsense/issues/2187) - end of recording sometimes causes a crash
-* DSO-9160 / [#1514](https://github.com/IntelRealSense/librealsense/issues/1514) - Kernel 4.16 support (new metadata V4L2 API)
-* DSO-10101 / [#2097](https://github.com/IntelRealSense/librealsense/issues/2097) - Pre-built Intel.Realsense.dll has no version number
-* [#2261](https://github.com/IntelRealSense/librealsense/issues/2261) - RGBA with depth-to-color alignment
-* [#2256](https://github.com/IntelRealSense/librealsense/issues/2256) - avoid crash in case of illegal device ID (by @bentank)
-
-
-### Known Issues
-* Repeatedly changing exposure of d435 brings down a camera ([#1687](https://github.com/IntelRealSense/librealsense/issues/1687))
-* **[Firmware]** Frames didn't arrive error - after improper shutdown ([#1086](https://github.com/IntelRealSense/librealsense/issues/1086))
-* Repeated read device temperature fail on Windows ([#866](https://github.com/IntelRealSense/librealsense/issues/866))
-* **[Firmware]** RGB-Depth sync ([#774](https://github.com/IntelRealSense/librealsense/issues/774))
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* Artifact generated in depth image/point cloud from SR300 (DSO-9383)
-* DSO-9702 #1587 Issue serializing json in adv mode: Value not found in map! value=8
-* DSO-9853 - #1919 problems (framedrop) in rs_convert
-* DSO-9065 - Frame Drops when changing depth controls while depth streaming
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-
-## Release 2.15.0
-Aug 10, 2018
-
-## API Changes
-[API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#from-version-2140-to-2150) from 2.14.0 version
-
-### New Features & Improvements
-* Establishing [Debian repository](https://github.com/IntelRealSense/librealsense/pull/2146) for Ubuntu 18 (Bionic) packages, including DKMS.
-* Adding [processing blocks to Unity wrapper](https://github.com/IntelRealSense/librealsense/pull/2164)
-* Enhancements for python [Box Dimentioner](https://github.com/IntelRealSense/librealsense/pull/2160) demo 
-
-### Bug fixes
-* DSO-10232 / [#2202](https://github.com/IntelRealSense/librealsense/issues/2202) - Depth alignment grid artifact for specific resolutions
-* [Android] Fix Android Studio build
-* DSO-9738 / [#2208](https://github.com/IntelRealSense/librealsense/issues/2208) - [Viewer] ROI control attached to non-ROI sensors.
-* DSO-9927- [Linux] Fix idle state management to reduce power consumption.
-* DSO-9942 / [#1998](https://github.com/IntelRealSense/librealsense/issues/1998) - Y16 "Save snapshot" Crashes RealSense Viewer
-* [DQT] Wrong message is presented with no camera connected (DSO-7994) / ( [#1775](https://github.com/IntelRealSense/librealsense/issues/1775), ( [#1580](https://github.com/IntelRealSense/librealsense/issues/1580) )
-
-
-### Known Issues
-* Frame drops when changing depth controls while streaming (DSO-9065)
-* Repeatedly changing exposure of d435 brings down a camera ([#1687](https://github.com/IntelRealSense/librealsense/issues/1687))
-* Potential alignment issue when using enable_device ([#1504](https://github.com/IntelRealSense/librealsense/issues/1504))
-* **[Firmware]** Frames didn't arrive error - after improper shutdown ([#1086](https://github.com/IntelRealSense/librealsense/issues/1086))
-* Repeated read device temperature fail on Windows ([#866](https://github.com/IntelRealSense/librealsense/issues/866))
-* **[Firmware]** RGB-Depth sync ([#774](https://github.com/IntelRealSense/librealsense/issues/774))
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* Artifact generated in depth image/point cloud from SR300 (DSO-9383)
-* DSO-9792 - C# query device function doesn't release memory causing memory leak
-* DSO-9160 #1514 Inappropriate ioctl - Kernel 4.16 with the new metadata treenode
-* DSO-9702 #1587 Issue serializing json in adv mode: Value not found in map! value=8
-* DSO-9853 - #1919 problems (framedrop) in rs_convert
-* DSO-9802 - #1462, Invalid Depth Band in depth stream is not match to spec
-* DSO-9357 - D420 / D430 Cameras w/ FW 5.9.11 wont run LRS 2.11 align capture and pointcloud apps
-* DSO-9065 - Frame Drops when changing depth controls while depth streaming
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-* Linux Kernel 4.16 is currently not supported due to changes to the media sub-system and specifically metadata nodes.
-Patches are available for Ubuntu LTS kernel 4.15.(DSO-9160,[#1514](https://github.com/IntelRealSense/librealsense/issues/1514))
-
-
-
-## Release 2.14.0
-July 17, 2018
-
-## API Changes
-[API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2140-vs-2130) from the previous 2.13.0 versions
-
-### New Features & Improvements
-* [Try Wait for Frames](https://github.com/IntelRealSense/librealsense/pull/2049) API added for more intelligent CPU utilization ([#1949](https://github.com/IntelRealSense/librealsense/issues/1949))
-* Major rework of [RealSense Unity Sample](https://github.com/IntelRealSense/librealsense/pull/2063) with many new features
-* Option to generate Unity package via CMake - [#1974](https://github.com/IntelRealSense/librealsense/pull/1974)
-* Significant [optimization of align processing block](https://github.com/IntelRealSense/librealsense/pull/2040) for Intel x86/x64 architecture
-* Added API to fix asymmetry in rs::context notifications about devices being added / removed - [#1968](https://github.com/IntelRealSense/librealsense/pull/1968)
-* DSO-8309 - Change Plane-fit RMS from mm to % in the Depth Quality tool ([#1975](https://github.com/IntelRealSense/librealsense/pull/1975))
-* Viewer - Point-cloud navigation with WASD
-
-### Bug fixes
-* DSO-9443 / [#1727](https://github.com/IntelRealSense/librealsense/issues/1727) - Post-processing filters removing Depth metadata
-* [#1390](https://github.com/IntelRealSense/librealsense/issues/1390) - Use long PGP ID for debian install instructions
-* DSO-9736 / [#1946](https://github.com/IntelRealSense/librealsense/pull/1946) - Setting Depth Units in realsense_viewer fails 
-* DSO-9472 / [#1543](https://github.com/IntelRealSense/librealsense/issues/1543) - rs2::pipeline can't playback two IR streams from bag file
-* DSO-8086 - insufficient description of Depth Quality Tool distance calculation ([#2030](https://github.com/IntelRealSense/librealsense/pull/2030))
-* DSO-9386 / [#1586](https://github.com/IntelRealSense/librealsense/issues/1586) - Deadlock in libuvc backend (Mac OS / Android)
-* DSO-9835 / [#2039](https://github.com/IntelRealSense/librealsense/pull/2039) - incorrect multi-camera resolution using libuvc backend (Mac OS / Android)
-* [Realsense Viewer] Streaming interrupted when streaming multiple cameras and deactivating one (DSO-9680)
-
-### Known Issues
-* [DQT] Wrong message is presented with no camera connected (DSO-7994)
-* Frame drops when changing depth controls while streaming (DSO-9065)
-* Repeatedly changing exposure of d435 brings down a camera ([#1687](https://github.com/IntelRealSense/librealsense/issues/1687))
-* Potential alignment issue when using enable_device ([#1504](https://github.com/IntelRealSense/librealsense/issues/1504))
-* **[Firmware]** Frames didn't arrive error - after improper shutdown ([#1086](https://github.com/IntelRealSense/librealsense/issues/1086))
-* Repeated read device temperature fail on Windows ([#866](https://github.com/IntelRealSense/librealsense/issues/866))
-* **[Firmware]** RGB-Depth sync ([#774](https://github.com/IntelRealSense/librealsense/issues/774))
-* [MacOS] File-Open / File-Save dialogs are not available in the Viewer / DQT, preventing import of custom presets (DSO-9162)
-* Artifact generated in depth image/point cloud from SR300 (DSO-9383)
-* DSO-9792 - C# query device function doesn't release memory causing memory leak
-* DSO-9160 #1514 Inappropriate ioctl - Kernel 4.16 with the new metadata treenode
-* DSO-9702 #1587 Issue serializing json in adv mode: Value not found in map! value=8
-* DSO-9927 - camera not moving to Idle - Linux
-* DSO-9853 - #1919 problems (framedrop) in rs_convert
-* DSO-9802 - #1462, Invalid Depth Band in depth stream is not match to spec
-* DSO-9738 - Cannot set Autoexposure ROI on RGB Sensor (incorrect error displayed) 
-* DSO-9357 - D420 / D430 Cameras w/ FW 5.9.11 wont run LRS 2.11 align capture and pointcloud apps
-* DSO-9942 - #1998 Y16 "Save snapshot" Crashes RealSense Viewer
-* DSO-9065 - Frame Drops when changing depth controls while depth streaming
-
-### Other Issues
-* Display alignment of the GUI of the Viewer and the DQT can be fixed with a graphics updated driver, please refer to: [Intel® Graphics Driver for Windows* [15.60]](https://downloadcenter.intel.com/download/27266/Graphics-Intel-Graphics-Driver-for-Windows-15-60-?product=80939).
-* Linux Kernel 4.16 is currently not supported due to changes to the media sub-system and specifically metadata nodes.
-Patches are available for Ubuntu LTS kernel 4.15.(DSO-9160,[#1514](https://github.com/IntelRealSense/librealsense/issues/1514))
-
-## Release 2.13.0
-June 22, 2018
-
-## Important:
-* The required CMake version to build librealsense project files was promoted to 3.8.  
-
-## API Changes
-[API changes](https://github.com/IntelRealSense/librealsense/wiki/API-Changes#version-2130-vs-2111) from the previous 2.11.1/2.12.0 versions
-
-### New Features & Improvements
-* Additional per-frame metadata attributes available for Depth and RGB sensors. (DSO-9517)
-* Inter-camera hw sync control for multi-cam setups (DSO-9602)
-* Adding [CUDA-optimized implementation](https://github.com/IntelRealSense/librealsense/pull/1866) for Jetson-TX (arm) platform
-
-## Bug Fixes
-* Post-processing filters invalidate metadata (DSO-9443, [#1727](https://github.com/IntelRealSense/librealsense/issues/1727))
-* Enabling D430 in librealsense Demos (DSO-9397)
-* Update kernel patches according to the latest Ubuntu policies (DSO-9817, [#1900](https://github.com/IntelRealSense/librealsense/pull/1900))
-* Unity support for cameras without RGB sensor (DSO-8666)
-* [Realsense Viewer] Save setting fail (DSO-9543)
-* Multi-cam support is broken on some Mac OS systems (DSO-9231,[#1506](https://github.com/IntelRealSense/librealsense/issues/1506))
-
-
-### Known Issues
-* [DQT] Wrong message is presented with no camera connected (DSO-7994)
-* [Linux] Double-clicking C interferes with other applications (DSO-8896)
-* Frame drops when changing depth controls while streaming (DSO-9065)
-* [Linux] Unit-test failure (DSO-9110)
-* Multiple cameras in pyrealsense2 (DSO-9112/[#1089](https://github.com/IntelRealSense/librealsense/issues/1089))
-* Read device temperature (DSO-9125)
-* [MacOS] C Examples freeze (DSO-9386,[#1586](https://github.com/IntelRealSense/librealsense/issues/1586))
-* Streaming multiple IR feeds from bag file (DSO-9472)
-* [Realsense Viewer] Streaming interrupted when streaming multiple cameras and deactivating one (DSO-9680)
-* [Realsense Viewer] Setting Depth Units to 0 pops error-message (DSO-9736)
-* Repeatedly changing exposure of d435 brings down a camera ([#1687](https://github.com/IntelRealSense/librealsense/issues/1687))
-* playback fails to auto-resolve two IR streams ([#1543](https://github.com/IntelRealSense/librealsense/issues/1543))
-* Issue running on Android 7 Odroid XU4 board ((#1534)[https://github.com/IntelRealSense/librealsense/issues/1534])
-* Potential alignment issue when using enable_device ([#1504](https://github.com/IntelRealSense/librealsense/issues/1504))
-* **[Firmware]** Sporadic errors, only workaround is to physically reconnect camera ([#1213](https://github.com/IntelRealSense/librealsense/issues/1213))
-* **[Firmware]** Corrupted color image after pipeline restart ([#1206](https://github.com/IntelRealSense/librealsense/issues/1206))
-* **[Firmware]** Frames didn't arrive error - after improper shutdown ([#1086](https://github.com/IntelRealSense/librealsense/issues/1086))
-* Repeated read device temperature fail on Windows ([#866](https://github.com/IntelRealSense/librealsense/issues/86
+* [#1086](https://github.com/IntelRealSense/librealsense/issues/1086) **[Firmware]** Fram
