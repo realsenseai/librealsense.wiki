@@ -1,4 +1,4 @@
-**Intel® RealSense™ SDK Wiki**
+**RealSense SDK Wiki**
 
 
 - [Home](https://github.com/IntelRealSense/librealsense/wiki)
