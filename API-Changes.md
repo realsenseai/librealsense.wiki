@@ -1,3 +1,29 @@
+## Version [2.58.4](https://github.com/realsenseai/librealsense/releases/tag/v2.58.4) beta
+
+* New APIs
+  * `rs2_get_device_time_ms` - Retrieve the current device hardware clock time in milliseconds (Can assist users for manually sync multi-devices frames by their own method). 
+  * `rs2_get_frame_gpu_data` - Retrieve a CUDA device pointer aliasing the frame data for zero-copy GPU consumption (e.g. feeding a CUDA / TensorRT kernel with no host->device copy). Returns NULL unless built with `BUILD_WITH_CUDA_ZEROCOPY` and running on an integrated GPU (Jetson) where the frame buffer is GPU-mapped. Pointer valid only while the frame is held.
+  * `rs2_get_frame_gpu_data_or_upload` - Retrieve a CUDA device pointer for the frame, uploading if needed: zero-copy when the frame is GPU-mapped, otherwise an SDK-managed host->device copy . Returns NULL on non-CUDA builds. Pointer valid only while the frame is held.
+  * `rs2_software_sensor_add_perception_stream` - Add a perception stream (`rs2_perception_stream`) to a software sensor. Renamed from `rs2_software_sensor_add_inference_stream`.
+  * `rs2_software_sensor_add_perception_stream_ex` - Same as above with an `is_default` flag. Renamed from `rs2_software_sensor_add_inference_stream_ex`.
+  * `rs2_perception_stream` - struct defining a perception stream (type, index, uid, fps, format). Renamed from `rs2_inference_stream`.
+  * `RS2_EXTENSION_GPU_FRAME` - added to `rs2_extension`, present when the frame's pixels reside in GPU-accessible (zero-copy) memory.
+  * `RS2_EXTENSION_PERCEPTION_FRAME` - added to `rs2_extension`, frame carrying attributes inferred from frame content (e.g. object detection results). Renamed from `RS2_EXTENSION_INFERENCE_FRAME`.
+  * `RS2_EXTENSION_PERCEPTION_PROFILE` - added to `rs2_extension`, stream profile of a perception stream. Renamed from `RS2_EXTENSION_INFERENCE_PROFILE`.
+  * `RS2_EXTENSION_PERCEPTION_SENSOR` - added to `rs2_extension`, sensor producing perception stream,. Renamed from `RS2_EXTENSION_INFERENCE_SENSOR`.
+  * `RS2_OPTION_DETECTION_DISTANCE` - added to `rs2_option`, enable firmware calculation of per-detection distance (meters) on the object-detection stream.
+  * `RS2_OPTION_READOUT_SHAPING` - added to `rs2_option`, IR/depth sensor readout shaping [0-100%]; higher values slow readout to avoid dropped frames.
+* Removed APIs
+  * `rs2_software_sensor_add_inference_stream` - renamed to `rs2_software_sensor_add_perception_stream`.
+  * `rs2_software_sensor_add_inference_stream_ex` - renamed to `rs2_software_sensor_add_perception_stream_ex`.
+  * `rs2_inference_stream` - renamed to `rs2_perception_stream`.
+  * `RS2_EXTENSION_INFERENCE_FRAME` - renamed to `RS2_EXTENSION_PERCEPTION_FRAME`; C++ `rs2::inference_frame` renamed to `rs2::perception_frame`.
+  * `RS2_EXTENSION_INFERENCE_PROFILE` - renamed to `RS2_EXTENSION_PERCEPTION_PROFILE`; C++ `rs2::inference_stream_profile` renamed to `rs2::perception_stream_profile`.
+  * `RS2_EXTENSION_INFERENCE_SENSOR` - renamed to `RS2_EXTENSION_PERCEPTION_SENSOR`; C++ `rs2::inference_sensor` renamed to `rs2::perception_sensor`.
+  * `RS2_EXTENSION_OBJECT_DETECTION_SENSOR` - removed along with the C++ `rs2::object_detection_sensor` class; use `rs2::perception_sensor` and check for `RS2_STREAM_OBJECT_DETECTION` profiles instead.
+
+
+
 ## Version [2.58.3](https://github.com/realsenseai/librealsense/releases/tag/v2.58.3) beta
 * New APIs
     * `rs2_get_firmware_min_version` - Get the minimum firmware version supported by this device's SKU, with C++ `rs2::device::get_firmware_min_version()`.
