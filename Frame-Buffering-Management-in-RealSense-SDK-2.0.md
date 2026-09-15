@@ -6,7 +6,7 @@ There are two main methods for frame buffering management:
  - **Asynchronous method** - The librealsense library will pass each frame that is ready to be handled to a user pre-defined callback.
  - **Synchronous method** - This method (described below), instead of handling the frames immediately in a callback, the received frames are queued in a frame queue and can be polled by the application.
 
-[For more information on the librealsense SDK architecture](https://github.com/IntelRealSense/librealsense/blob/master/doc/api_arch.md)
+[For more information on the librealsense SDK architecture](https://github.com/realsenseai/librealsense/blob/development/doc/api_arch.md). For frame ownership, threading and the frame syncer see [Frame Management](https://github.com/realsenseai/librealsense/blob/development/doc/frame_lifetime.md).
 
 ## Table of Contents
 * [Latency vs. Performance](#latency-vs.-performance)
@@ -17,7 +17,7 @@ There are two main methods for frame buffering management:
 
 
 ## Latency vs. Performance
-The RealSense™ ASIC does not have an internal full-frame buffer, so most latency in the system will come from system level buffering done in drivers or software. When setting the frame queue capacity the trade-off between latency and performance (FPS) must be taken into consideration.
+The RealSense ASIC does not have an internal full-frame buffer, so most latency in the system will come from system level buffering done in drivers or software. When setting the frame queue capacity the trade-off between latency and performance (FPS) must be taken into consideration.
 
 Latency is always an important consideration for live-capture systems. To minimize latency in the SDK when streaming is configured, it is best to set the queue size (the “capacity” parameter) to 1 if enabling depth-only, and 2 if enabling both depth and color streams.
 
@@ -26,7 +26,7 @@ Latency is always an important consideration for live-capture systems. To minimi
 ### frame_queue
 Frame queues are the simplest x-platform synchronization primitive provided by SDK to help developers who are not using asynchronous APIs.
 
-    #define CAPACITY = 10
+    const int CAPACITY = 10;
     // Open sensor for exclusive access, by committing to a configuration
     sensor.open(stream_profile);
     
@@ -52,7 +52,7 @@ Frame queues are the simplest x-platform synchronization primitive provided by S
 ### syncer
 For each frame the syncer searches for a matching frames and unites them to a composite frame, the resulted coherent frame sets are saved in a queue until the user calls the blocking call “wait for frames”.  The user may use the syncer as a synchronized platform, it implements the API that allows it to be passed to the sensor as a class to handle the upcoming frames.
 
-    #define CAPACITY = 10
+    const int CAPACITY = 10;
     // Open color and depth sensors for exclusive access, by committing to a configuration
     depth_sensor.open(depth_stream);
     color_sensor.open(color_stream);
@@ -95,17 +95,8 @@ The pipeline simplifies the user interaction with the device and computer vision
     // Find the color data
     rs2::frame color = data.get_color_frame();
 
-The pipeline does not expose an API for setting the frame queue capacity, if the user wish to set the capacity to a value that is more compatible for his needs it can be done by changing the source code:
+The pipeline does not expose an API for setting its internal frame queue capacity; it is fixed at 1 so that `wait_for_frames()` always returns the most recent coherent frameset (lowest latency, older framesets are dropped). If your application needs deeper buffering, use one of the following instead of changing the SDK source:
 
-    //pipleline.cpp
-    #define CAPACITY
-    //The received frames are saved in the _queue, when pipeline’s “wait for frames” call
-    //is called internally it tries to dequeue a //frame from the single_consumer_queue queue.
-    //In the example we set the capacity to 10, by default the value is set to 1
-    pipeline_processing_block::pipeline_processing_block(
-		    const std::vector<int>& streams_to_aggregate) : 
-			    _queue(new single_consumer_queue<frame_holder>( CAPACITY)),
-			    _streams_ids(streams_to_aggregate)
-    {
-    ...
-    }
+ - Feed the pipeline output into your own `rs2::frame_queue` with the desired capacity (see [API How-To: Do Processing on a Background-Thread](https://github.com/realsenseai/librealsense/wiki/API-How-To#do-processing-on-a-background-thread)).
+ - Use the sensor API directly with a `frame_queue` or `syncer` of the desired capacity, as shown above.
+ - Use the asynchronous callback API and buffer frames yourself.
