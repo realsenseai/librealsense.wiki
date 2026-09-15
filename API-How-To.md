@@ -11,21 +11,13 @@
 * [Get Field of View](#get-field-of-view)
 * [Get Depth Units](#get-depth-units)
 * [Controlling the Laser](#controlling-the-laser)
+* [Get Frame Dimensions and Stride](#get-frame-dimensions-and-stride)
+* [Get Frame Timestamp and Metadata](#get-frame-timestamp-and-metadata)
+* [Align Depth to Color](#align-depth-to-color)
 
-### TODO:
-* Fetch frame width, height, bytes-per-pixel and stride in bytes
-* Fetch frame time-stamp and per-frame metadata
-* Get color aligned to depth and vice-versa
+All snippets below use the librealsense2 C++ API (`#include <librealsense2/rs.hpp>`). Full runnable versions of most of them live in [examples/sensor-control/api_how_to.h](https://github.com/realsenseai/librealsense/blob/development/examples/sensor-control/api_how_to.h).
 
 ### Get first RealSense device
-* **librealsense1**:
-```cpp
-rs::context ctx;
-if (ctx.get_device_count() == 0) 
-    throw std::runtime_error("No device detected. Is it plugged in?");
-rs::device & dev = *ctx.get_device(0);
-```
-* **librealsense2**:
 ```cpp
 rs2::context ctx;
 auto list = ctx.query_devices(); // Get a snapshot of currently connected devices
@@ -35,51 +27,21 @@ rs2::device dev = list.front();
 ```
 
 ### Start Streaming with Default Configuration
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::color, rs::preset::best_quality);
-dev.enable_stream(rs::stream::depth, rs::preset::best_quality);
-dev.start();
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 pipe.start();
 ```
 
 ### Start Streaming Left and Right Infrared Imagers
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::infrared, rs::preset::best_quality);
-dev.enable_stream(rs::stream::infrared2, rs::preset::best_quality);
-dev.start();
-```
-* **librealsense2**:
 ```cpp
 rs2::config cfg;
-cfg.enable_stream(RS2_STREAM_INFRARED, 0);
-cfg.enable_stream(RS2_STREAM_INFRARED, 1);
+cfg.enable_stream(RS2_STREAM_INFRARED, 1); // left imager
+cfg.enable_stream(RS2_STREAM_INFRARED, 2); // right imager
 rs2::pipeline pipe;
 pipe.start(cfg);
 ```
 
 ### Wait for Coherent Set of Frames
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::color, rs::preset::best_quality);
-dev.enable_stream(rs::stream::depth, rs::preset::best_quality);
-dev.start();
-dev.wait_for_frames();
-dev.get_frame_data(rs::stream::depth); // Pointer to depth pixels, 
-// invalidated by next call to wait/poll for frames
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 pipe.start();
@@ -91,17 +53,6 @@ if (frame)
 ```
 
 ### Poll for Frames
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::color, rs::preset::best_quality);
-dev.enable_stream(rs::stream::depth, rs::preset::best_quality);
-dev.start();
-if (dev.poll_for_frames())
-    dev.get_frame_data(rs::stream::depth); 
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 pipe.start();
@@ -114,73 +65,6 @@ if (pipe.poll_for_frames(&frames))
 ```
 
 ### Do Processing on a Background-Thread
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::depth, rs::preset::best_quality);
-dev.start();
-
-std::mutex m;
-std::deque<std::vector<uint8_t>> queue;
-std::thread t([&]() {
-    while (true)
-    {
-        std::vector<uint8_t> frame_copy;
-        {
-            std::lock_guard<std::mutex> lock(m);
-            frame_copy = queue.front();
-            queue.front();
-        }
-        frame_copy.data();
-        // Do processing on the frame
-    }
-});
-t.detach();
-
-while (true)
-{
-    dev.wait_for_frames();
-    const auto stream = rs::stream::depth;
-    const auto CAPACITY = 5; // allow max latency of 5 frames
-    uint8_t bytes_per_pixel = 1;
-    switch (dev.get_stream_format(stream))
-    {
-    case rs::format::raw8:
-    case rs::format::y8:
-        bytes_per_pixel = 1;
-        break;
-    case rs::format::z16:
-    case rs::format::disparity16:
-    case rs::format::yuyv:
-    case rs::format::y16:
-    case rs::format::raw10:
-    case rs::format::raw16:
-        bytes_per_pixel = 2;
-        break;
-    case rs::format::rgb8:
-    case rs::format::bgr8:
-        bytes_per_pixel = 3;
-        break;
-    case rs::format::rgba8:
-    case rs::format::bgra8:
-    case rs::format::xyz32f:
-        bytes_per_pixel = 4;
-        break;
-    }
-    auto ptr = (uint8_t*)dev.get_frame_data(rs::stream::depth);
-    std::vector<uint8_t> frame_copy( // Deep-copy the frame data
-        ptr, ptr + dev.get_stream_width(stream) *
-                   dev.get_stream_height(stream) *
-                   bytes_per_pixel);
-    {
-        std::lock_guard<std::mutex> lock(m);
-        if (queue.size() < CAPACITY)
-	        queue.push_back(frame_copy);
-    }
-}
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 pipe.start();
@@ -208,18 +92,6 @@ while (true)
 ```
 
 ### Get and Apply Depth-to-Color Extrinsics
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::color, rs::preset::best_quality);
-dev.enable_stream(rs::stream::depth, rs::preset::best_quality);
-dev.start();
-rs::extrinsics e = dev.get_extrinsics(rs::stream::depth, rs::stream::color);
-// Apply extrinsics to the origin
-auto color_point = e.transform({ 0.f, 0.f, 0.f });
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 rs2::pipeline_profile selection = pipe.start();
@@ -233,17 +105,6 @@ rs2_transform_point_to_point(target, &e, origin);
 ```
 
 ### Get Disparity Baseline
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::infrared, rs::preset::best_quality);
-dev.enable_stream(rs::stream::infrared2, rs::preset::best_quality);
-dev.start();
-rs_extrinsics e = dev.get_extrinsics(rs::stream::infrared, rs::stream::infrared2);
-auto baseline = e.translation[0];
-```
-* **librealsense2**:
 ```cpp
 rs2::config cfg;
 cfg.enable_stream(RS2_STREAM_INFRARED, 1);
@@ -257,21 +118,6 @@ auto baseline = e.translation[0];
 ```
 
 ### Get Video Stream Intrinsics
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::infrared, rs::preset::best_quality);
-dev.enable_stream(rs::stream::infrared2, rs::preset::best_quality);
-dev.start();
-
-rs::intrinsics i = dev.get_stream_intrinsics(rs::stream::depth);
-auto principal_point = std::make_pair(i.ppx, i.ppy);
-auto focal_length = std::make_pair(i.fx, i.fy);
-auto resolution = std::make_pair(i.width, i.height);
-rs_distortion model = i.model;
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 rs2::pipeline_profile selection = pipe.start();
@@ -285,18 +131,6 @@ rs2_distortion model = i.model;
 ```
 
 ### Get Field of View
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::infrared, rs::preset::best_quality);
-dev.enable_stream(rs::stream::infrared2, rs::preset::best_quality);
-dev.start();
-
-rs::intrinsics i = dev.get_stream_intrinsics(rs::stream::depth);
-float fov[2] = { i.hfov, i.vfov };
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 rs2::pipeline_profile selection = pipe.start();
@@ -308,17 +142,6 @@ rs2_fov(&i, fov);
 ```
 
 ### Get Depth Units
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-dev.enable_stream(rs::stream::infrared, rs::preset::best_quality);
-dev.enable_stream(rs::stream::infrared2, rs::preset::best_quality);
-dev.start();
-
-auto scale = dev.get_depth_scale();
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe;
 rs2::pipeline_profile selection = pipe.start();
@@ -329,25 +152,6 @@ auto scale =  sensor.get_depth_scale();
 ```
 
 ### Controlling the Laser
-* **librealsense1**:
-```cpp
-rs::context ctx;
-rs::device & dev = *ctx.get_device(0);
-
-if (dev.supports_option(rs::option::r200_emitter_enabled)) // For R200 family
-{
-    dev.set_option(rs::option::r200_emitter_enabled, 1.f); // Enable laser emitter
-    dev.set_option(rs::option::r200_emitter_enabled, 0.f); // Disable laser
-}
-if (dev.supports_option(rs::option::f200_laser_power)) // For F200 and SR300
-{
-    double min, max, step; // Query min and max values:
-    dev.get_option_range(rs::option::f200_laser_power, min, max, step);
-    dev.set_option(rs::option::f200_laser_power, max); // Enable laser (max power)
-    dev.set_option(rs::option::f200_laser_power, 0.f); // Disable laser emitter
-}
-```
-* **librealsense2**:
 ```cpp
 rs2::pipeline pipe; 
 rs2::pipeline_profile selection = pipe.start();
@@ -367,3 +171,44 @@ if (depth_sensor.supports(RS2_OPTION_LASER_POWER))
     depth_sensor.set_option(RS2_OPTION_LASER_POWER, 0.f); // Disable laser
 }
 ```
+
+### Get Frame Dimensions and Stride
+```cpp
+rs2::pipeline pipe;
+pipe.start();
+rs2::frameset frames = pipe.wait_for_frames();
+rs2::video_frame vf = frames.get_depth_frame();
+int width  = vf.get_width();
+int height = vf.get_height();
+int bpp    = vf.get_bytes_per_pixel();
+int stride = vf.get_stride_in_bytes(); // row pitch, may be larger than width * bpp
+```
+
+### Get Frame Timestamp and Metadata
+```cpp
+rs2::pipeline pipe;
+pipe.start();
+rs2::frame frame = pipe.wait_for_frames().get_depth_frame();
+double ts_ms = frame.get_timestamp();           // in the domain reported by get_frame_timestamp_domain()
+unsigned long long fn = frame.get_frame_number();
+if (frame.supports_frame_metadata(RS2_FRAME_METADATA_ACTUAL_EXPOSURE))
+{
+    auto exposure = frame.get_frame_metadata(RS2_FRAME_METADATA_ACTUAL_EXPOSURE);
+}
+```
+See [Frame Metadata](https://github.com/realsenseai/librealsense/blob/development/doc/frame_metadata.md) for the list of attributes and platform requirements.
+
+### Align Depth to Color
+```cpp
+rs2::pipeline pipe;
+pipe.start();
+rs2::align align_to_color(RS2_STREAM_COLOR); // or RS2_STREAM_DEPTH to align color to depth
+while (true)
+{
+    rs2::frameset frames = pipe.wait_for_frames();
+    rs2::frameset aligned = align_to_color.process(frames);
+    rs2::depth_frame aligned_depth = aligned.get_depth_frame(); // same resolution as color
+    rs2::video_frame color = aligned.get_color_frame();
+}
+```
+See [Projection in RealSense SDK 2.0](https://github.com/realsenseai/librealsense/wiki/Projection-in-RealSense-SDK-2.0#frame-alignment) and [examples/align](https://github.com/realsenseai/librealsense/tree/development/examples/align).
