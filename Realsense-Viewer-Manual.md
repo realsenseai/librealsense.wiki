@@ -1,4 +1,4 @@
-# Intel® RealSense™ Viewer
+# RealSense Viewer
 
 <p align="center"><img src="https://raw.githubusercontent.com/wiki/realsenseai/librealsense/res/realsense-viewer-backup.gif" /></p>
 
@@ -82,7 +82,7 @@ The gear icon opens the [Settings menu](#settings-menu-gear-icon); on non-embedd
 
 Clicking the gear icon opens a popup with:
 * **Report Issue** — opens a pre-filled GitHub issue (`github.com/realsenseai/librealsense/issues/new`) including the connected device's information.
-* **RS Store** — opens the Intel RealSense store website.
+* **RS Store** — opens the RealSense store website (https://store.realsenseai.com/).
 * **Settings** — opens the [Settings dialog](#settings-dialog).
 * **About** — opens the About dialog (SDK version, license, and project links).
 
