@@ -1,3 +1,23 @@
+## Version [2.59.1](https://github.com/realsenseai/librealsense/releases/tag/v2.59.1) beta
+
+- New APIs
+  - `rs2_set_composite_option` / `rs2_get_composite_option` - Composite options: set / get all fields of a multi-parameter control in a single atomic transaction, identified by the new `rs2_composite_option_id` enum. Query support and ranges with `rs2_get_composite_options_list`, `rs2_supports_composite_option` and `rs2_get_composite_option_range`. C++ `rs2::options::set_composite_option()` / `get_composite_option()` and typed helpers.
+  - `RS2_COMPOSITE_OPTION_DECIMATION_FILTER_DPP` - added to `rs2_composite_option_id`, on-device depth decimation filter (payload `rs2_decimation_filter_dpp_config`).
+  - `RS2_COMPOSITE_OPTION_TEMPORAL_FILTER_DPP` - added to `rs2_composite_option_id`, on-device depth temporal filter (payload `rs2_temporal_filter_dpp_config`).
+  - `rs2_get_all_advanced_controls` - Read every advanced-mode control group (value, minimum and maximum) in one bulk operation, with C++ `rs400::advanced_mode::get_all_controls()`.
+  - `rs2_get_option_range_from_list` - Get the range of an option directly from an options list, with C++ `rs2::option_value::has_range()` / `range()`.
+  - `rs2_rum_set_cloud_enabled` / `rs2_rum_is_cloud_enabled` - Opt in to or out of cloud upload of usage statistics (RUM), persisted per user; `rs2_rum_get_report_path` returns the local report file. C++ in `rs_rum.hpp`.
+  - `RS2_OPTION_EMITTER_MODE` - added to `rs2_option`, selects the emitter mode; values in the new `rs2_emitter_mode` enum (Off / On / On-Off / Always On).
+  - `RS2_OPTION_ENABLE_ALIGNED_DEPTH` - added to `rs2_option`, device-side depth-to-color alignment; the depth stream returns Z16 aligned to the color viewport.
+  - `rs2_colored_ir_auto_exposure_mode` - new enum of values for `RS2_OPTION_DEPTH_AUTO_EXPOSURE_MODE` on colored-IR devices (Auto / Depth priority / Color priority / Hybrid).
+  - `RS2_RS400_VISUAL_PRESET_EDGE_ENHANCEMENT` - added to `rs2_rs400_visual_preset`, Edge Enhancement visual preset.
+- Changed APIs
+  - `rs2_create_rotation_filter_block` - **breaking**: the streams to rotate are now passed as `const rs2_stream * streams_to_rotate, int stream_count` instead of `rs2_streams_list`.
+  - `rs2_object_detection` - new fields `world_position`, `center_of_mass_x`, `center_of_mass_y`, `center_of_mass_valid` (struct size changed). Firmware that does not report center-of-mass returns `center_of_mass_valid = 0`.
+- Removed APIs
+  - `rs2_streams_list` - replaced by a `rs2_stream` array and count in `rs2_create_rotation_filter_block`.
+
+
 ## Version [2.58.4](https://github.com/realsenseai/librealsense/releases/tag/v2.58.4) beta
 
 * New APIs
