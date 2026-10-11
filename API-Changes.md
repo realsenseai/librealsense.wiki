@@ -4,6 +4,7 @@
   - `rs2_set_composite_option` / `rs2_get_composite_option` - Composite options: set / get all fields of a multi-parameter control in a single atomic transaction, identified by the new `rs2_composite_option_id` enum. Query support and ranges with `rs2_get_composite_options_list`, `rs2_supports_composite_option` and `rs2_get_composite_option_range`. C++ `rs2::options::set_composite_option()` / `get_composite_option()` and typed helpers.
   - `RS2_COMPOSITE_OPTION_DECIMATION_FILTER_DPP` - added to `rs2_composite_option_id`, on-device depth decimation filter (payload `rs2_decimation_filter_dpp_config`).
   - `RS2_COMPOSITE_OPTION_TEMPORAL_FILTER_DPP` - added to `rs2_composite_option_id`, on-device depth temporal filter (payload `rs2_temporal_filter_dpp_config`).
+  - `RS2_COMPOSITE_OPTION_HDRD_CONTROL` - added to `rs2_composite_option_id`, improved close-range depth control (payload `rs2_hdrd_control`).
   - `rs2_get_all_advanced_controls` - Read every advanced-mode control group (value, minimum and maximum) in one bulk operation, with C++ `rs400::advanced_mode::get_all_controls()`.
   - `rs2_get_option_range_from_list` - Get the range of an option directly from an options list, with C++ `rs2::option_value::has_range()` / `range()`.
   - `rs2_rum_set_cloud_enabled` / `rs2_rum_is_cloud_enabled` - Opt in to or out of cloud upload of usage statistics (RUM), persisted per user; `rs2_rum_get_report_path` returns the local report file. C++ in `rs_rum.hpp`.

@@ -10,7 +10,7 @@ Release Date: Oct 11, 2026
 
 - **D401 GMSL dual-RGB raw color** — multiple raw formats, including SBGGR10P (pBAA / RAW10).
 - **Aligned depth streams** — support for aligned depth, with matchers handling multiple depth streams.
-- **Composite-option API** — generic API for multi-parameter controls (MinZ, Temporal Filter DPP, Decimation Filter DPP).
+- **Composite-option API** — generic API for multi-parameter controls (MinZ, Temporal Filter DPP, Decimation Filter DPP, improved close range control).
 - **AI Assistant** — chat panel in the RealSense Viewer and in the web-based viewer.
 - **Usage statistics (RUM)** — stats engine with privacy controls; cloud upload controlled by `rs2_rum_set_cloud_enabled`.
 - **GPU and acceleration** — AMD ROCm / HIP support, zero-copy CUDA align, GPU-visible capture buffers (V4L2 / RSUSB), ARM64 NEON NV12-to-RGB8 conversion.
