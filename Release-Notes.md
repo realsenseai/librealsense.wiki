@@ -1,3 +1,186 @@
+## Release 2.59.2 beta
+
+Release Date: Nov 15, 2026
+
+
+### API Changes - [see here](https://github.com/realsenseai/librealsense/wiki/API-Changes#version-2592-beta)
+
+## What's new
+### Highlights
+
+- **D400 HDR** — Emitter Enabled and Laser Power can be changed while HDR is active over USB too, matching GMSL.
+- **Improved Close Range Depth** — clear error on unsupported Depth profiles or a mode change while streaming; `embedded_close_range_filter` available from Python.
+- **D500 tare calibration** — runs with the Custom visual preset and restores the user's settings when done.
+- **macOS IMU** — IMU streaming on D400 / D500 USB cameras; D436 gyro sensitivity fixed.
+- **Performance** — AVX2 YUY2 to RGB/BGR unpacking; Viewer rendering no longer blocks IMU capture.
+- **Jetson** — JetPack 6.2.3 (L4T 36.5.2) support.
+
+### C++ Viewer
+
+- Left control pane resizable by dragging its edge.
+- Tooltips on post-processing filter controls; composite-option editors use the standard option look.
+- One-time AI Assistant disclaimer.
+- Sample preset no longer installed into the user's home folder.
+- Fix frame-pool error flood when drawing is slow.
+- Fix log flood and stale point cloud when a stream without intrinsics is picked as texture.
+
+### Web based Viewer (react-viewer)
+
+- Theme rework and IMU history graphs.
+- Sensors list uses the real SDK stream profiles.
+- Fix the desktop app always showing Disconnected.
+- REST API: `--host` / `--port` options; OpenCV dependency dropped; faster streaming on Debug SDK builds; device reused and stopped synchronously.
+
+### Platform & Build
+
+- Windows ARM64 build.
+- Fix libcurl build with the Ninja generator and system libidn2; build fixes for non-x86 targets.
+- Security: fix critical and high vulnerabilities from automated scans.
+
+### Bug Fixes
+
+- Jetson JP5: fix USB control endpoint wedge after a color stream stop (D436 stops answering until power cycle).
+- Fix HDR merge never using IR: depth and IR matched by sensor timestamp.
+- Fix temporal filter showing corrupted depth frames after a rotation change or stream restart.
+- Fix cached depth scale after advanced-mode table writes.
+- Fix advanced-mode JSON float parsing under comma-decimal locales.
+- Fix slow sensor close: `dispatcher::stop()` wakes sleeping pollers.
+- Keep frame callbacks alive while they are being invoked.
+- Fix pyrealsense2 crash on import in Linux shared builds.
+- Register extrinsics for motion frames, not only video.
+- Dual-RGB: each multiplexed color stream gets its own frame pool.
+- Linux V4L2: stop video before metadata on UVC devices; fix video / metadata pairing when V4L2 nodes are interleaved; fix unlock fd leak, metadata fd sentinel and metadata size wrap.
+- Linux: fix EasyLogging++ storage double destroy at exit.
+- MIPI: retry EBUSY on control get / set like the USB backend; start the video / metadata syncer before the capture thread; FW error polling enabled on D400 GMSL.
+- MIPI FW update: unified operational and recovery update path; multi-camera setups match the DFU device to its camera.
+- Windows: keep Media Foundation media types on a pin with no native USB format.
+- DDS: compressed (MJPEG / H.264) frames no longer rejected by the fixed frame-size check; open profiles cleared when a device goes offline; D555 IMU axes aligned with USB.
+- `rs-fw-update`: discovery state kept local to the run.
+
+### Known issues
+- For non-D555 users: if dependency issues appear related to fastrtps and fastcdr, try building from source with the flag `-DBUILD_WITH_DDS=false`.
+
+[Full Changelog in GitHub](https://github.com/realsenseai/librealsense/compare/v2.59.1...v2.59.2)
+
+* [#15944](https://github.com/realsenseai/librealsense/pull/15944) by [@Nir-Az](https://github.com/Nir-Az) - **Keep the time_diff_keeper sleep uncancellable to stop USB wedges on Jetson JP5** 
+* [#15902](https://github.com/realsenseai/librealsense/pull/15902) by [@Nir-Az](https://github.com/Nir-Az) - **Freeze 2.59.2: bump version** 
+* [#15899](https://github.com/realsenseai/librealsense/pull/15899) by [@ejgoldik](https://github.com/ejgoldik) - **Retry EBUSY on MIPI control get/set, as the USB backend does (RSDEV-15966)** 
+* [#15886](https://github.com/realsenseai/librealsense/pull/15886) by [@pratikgx](https://github.com/pratikgx) - **Fix broken relative links in include, realdds topics and matlab readmes** 
+* [#15896](https://github.com/realsenseai/librealsense/pull/15896) by [@Nir-Az](https://github.com/Nir-Az) - **Measure multistream FPS from the last warmup frame in pytest-fps-performance** 
+* [#15887](https://github.com/realsenseai/librealsense/pull/15887) by [@remibettan](https://github.com/remibettan) - **Bind embedded_close_range_filter in Python** 
+* [#15894](https://github.com/realsenseai/librealsense/pull/15894) by [@Nir-Az](https://github.com/Nir-Az) - **Fix HDR merge never using IR: match depth and IR by sensor timestamp** 
+* [#15878](https://github.com/realsenseai/librealsense/pull/15878) by [@OhadMeir](https://github.com/OhadMeir) - **Dual color D500 - enable streaming depth and color in different resolutions** 
+* [#15888](https://github.com/realsenseai/librealsense/pull/15888) by [@OhadMeir](https://github.com/OhadMeir) - **Delay calibration table writes in calib tests** 
+* [#15883](https://github.com/realsenseai/librealsense/pull/15883) by [@Nir-Az](https://github.com/Nir-Az) - **Write back the current IP in the D555 eth-config Python wrapper test** 
+* [#15875](https://github.com/realsenseai/librealsense/pull/15875) by [@OhadMeir](https://github.com/OhadMeir) - **Limit improved close range on unsupported profiles** 
+* [#15865](https://github.com/realsenseai/librealsense/pull/15865) by [@SIDDARTHAREDDY8](https://github.com/SIDDARTHAREDDY8) - **Fix advanced-mode JSON float parsing under comma-decimal locales ([#15746](https://github.com/realsenseai/librealsense/issues/15746))** 
+* [#15879](https://github.com/realsenseai/librealsense/pull/15879) by [@ghu3](https://github.com/ghu3) - **Fix cached depth scale after advanced table writes (RSDEV-15330)** 
+* [#15857](https://github.com/realsenseai/librealsense/pull/15857) by [@ashrafk93](https://github.com/ashrafk93) - **Viewer: Detection Distance as Off / Host / On-Camera** 
+* [#15873](https://github.com/realsenseai/librealsense/pull/15873) by [@wissamg](https://github.com/wissamg) - **support for Jetson Jetpack 6.2.3 [L4T-36.5.2]** 
+* [#15870](https://github.com/realsenseai/librealsense/pull/15870) by [@Nir-Az](https://github.com/Nir-Az) - **Skip GMSL depth mapping segmentation options the driver does not expose** 
+* [#15853](https://github.com/realsenseai/librealsense/pull/15853) by [@ashrafk93](https://github.com/ashrafk93) - **Fix slow sensor close: dispatcher::stop() now wakes sleeping pollers** 
+* [#15855](https://github.com/realsenseai/librealsense/pull/15855) by [@sysrsbuild-gh-agentic](https://github.com/sysrsbuild-gh-agentic) - **Security: Fix critical and high vulnerabilities (Aikido automated scan)** 
+* [#15776](https://github.com/realsenseai/librealsense/pull/15776) by [@ymodlin](https://github.com/ymodlin) - **v4l: stop video before metadata on UVC devices (RSDEV-14191)** 
+* [#15866](https://github.com/realsenseai/librealsense/pull/15866) by [@Nir-Az](https://github.com/Nir-Az) - **Start the MIPI video/metadata syncer before the capture thread** 
+* [#15835](https://github.com/realsenseai/librealsense/pull/15835) by [@ashrafk93](https://github.com/ashrafk93) - **Ashraf/d401 usb dual rgb** 
+* [#15859](https://github.com/realsenseai/librealsense/pull/15859) by [@Nir-Az](https://github.com/Nir-Az) - **Keep MF media types on a pin with no native USB format** 
+* [#15819](https://github.com/realsenseai/librealsense/pull/15819) by [@sungwanha](https://github.com/sungwanha) - **Fix USB video/metadata pairing when V4L2 nodes are interleaved** 
+* [#15851](https://github.com/realsenseai/librealsense/pull/15851) by [@ashrafk93](https://github.com/ashrafk93) - **Viewer: make the left control pane resizable by dragging its edge** 
+* [#15854](https://github.com/realsenseai/librealsense/pull/15854) by [@Nir-Az](https://github.com/Nir-Az) - **Skip the DPP perception-filter tests on FW without CPU DPP** 
+* [#15852](https://github.com/realsenseai/librealsense/pull/15852) by [@Nir-Az](https://github.com/Nir-Az) - **Fix aligned depth intrinsics on Dual RGB D500 cameras** 
+* [#15825](https://github.com/realsenseai/librealsense/pull/15825) by [@AviaAv](https://github.com/AviaAv) - **Stop installing the Viewer sample preset into the user's home folder** 
+* [#15848](https://github.com/realsenseai/librealsense/pull/15848) by [@Nir-Az](https://github.com/Nir-Az) - **Fix pyrealsense2 crash on import in Linux shared builds** 
+* [#15847](https://github.com/realsenseai/librealsense/pull/15847) by [@Nir-Az](https://github.com/Nir-Az) - **D500 USB: derive Y8 IR from Y8I, drop GREY/UYVY IR passthrough** 
+* [#15846](https://github.com/realsenseai/librealsense/pull/15846) by [@ashrafk93](https://github.com/ashrafk93) - **D401 ISP test: skip on FW/driver without the raw path** 
+* [#15839](https://github.com/realsenseai/librealsense/pull/15839) by [@Nir-Az](https://github.com/Nir-Az) - **Allow embedded DPP filters to run with object detection** 
+* [#15823](https://github.com/realsenseai/librealsense/pull/15823) by [@Nir-Az](https://github.com/Nir-Az) - **Enable FW error polling on D400 GMSL** 
+* [#15840](https://github.com/realsenseai/librealsense/pull/15840) by [@Nir-Az](https://github.com/Nir-Az) - **Make device_each match every pattern argument** 
+* [#15841](https://github.com/realsenseai/librealsense/pull/15841) by [@Nir-Az](https://github.com/Nir-Az) - **Load agent instructions and skills automatically for Claude Code and Copilot** 
+* [#15832](https://github.com/realsenseai/librealsense/pull/15832) by [@remibettan](https://github.com/remibettan) - **D500 GMSL - Get/set the whole DPP struct, keep static ranges** 
+* [#15814](https://github.com/realsenseai/librealsense/pull/15814) by [@NetanelBlumenfeld](https://github.com/NetanelBlumenfeld) - **docs: fix 6 documentation mismatches with the code** 
+* [#15834](https://github.com/realsenseai/librealsense/pull/15834) by [@Nir-Az](https://github.com/Nir-Az) - **Document HDR color flicker on cameras with shared imagers** 
+* [#15833](https://github.com/realsenseai/librealsense/pull/15833) by [@Nir-Az](https://github.com/Nir-Az) - **Viewer: don't draw object detections on Color 2** 
+* [#15821](https://github.com/realsenseai/librealsense/pull/15821) by [@ashrafk93](https://github.com/ashrafk93) - **Add D401 GMSL dual-RGB live tests** 
+* [#15809](https://github.com/realsenseai/librealsense/pull/15809) by [@Nir-Az](https://github.com/Nir-Az) - **Keep frame callbacks alive while they are being invoked** 
+* [#15816](https://github.com/realsenseai/librealsense/pull/15816) by [@remibettan](https://github.com/remibettan) - **Unit tests - Download test data from Artifactory instead of S3** 
+* [#15804](https://github.com/realsenseai/librealsense/pull/15804) by [@ashrafk93](https://github.com/ashrafk93) - **D400/D500 USB macOS - Enable IMU streaming** 
+* [#15775](https://github.com/realsenseai/librealsense/pull/15775) by [@alexkunin-gh](https://github.com/alexkunin-gh) - **D5xx device PCL and improved viewer on the Depth Mapping sensor** 
+* [#15820](https://github.com/realsenseai/librealsense/pull/15820) by [@Nir-Az](https://github.com/Nir-Az) - **Give each multiplexed color stream its own frame pool** 
+* [#15827](https://github.com/realsenseai/librealsense/pull/15827) by [@Nir-Az](https://github.com/Nir-Az) - **Fix Infra_Tests: don't put None on sys.path in rspy.devices** 
+* [#15703](https://github.com/realsenseai/librealsense/pull/15703) by [@remibettan](https://github.com/remibettan) - **MIPI DFU [multi-cam]: match the DFU chardev to its camera by i2c id** 
+* [#15801](https://github.com/realsenseai/librealsense/pull/15801) by [@Binyaminp](https://github.com/Binyaminp) - **Laser-pattern test: detect dots with a local noise threshold** 
+* [#15796](https://github.com/realsenseai/librealsense/pull/15796) by [@OhadMeir](https://github.com/OhadMeir) - **Add JPEG support to D500** 
+* [#15806](https://github.com/realsenseai/librealsense/pull/15806) by [@AviaAv](https://github.com/AviaAv) - **Add --host and --port to the REST API server, untrack PyInstaller spec** 
+* [#15810](https://github.com/realsenseai/librealsense/pull/15810) by [@Nir-Az](https://github.com/Nir-Az) - **rs-fw-update: keep the discovery state local to main()** 
+* [#15800](https://github.com/realsenseai/librealsense/pull/15800) by [@ghu3](https://github.com/ghu3) - **Fix asynchronous OD overlays in Viewer (RSDEV-14566)** 
+* [#15799](https://github.com/realsenseai/librealsense/pull/15799) by [@remibettan](https://github.com/remibettan) - **Linux - Share one EasyLogging++ storage to fix the double destroy at exit** 
+* [#15802](https://github.com/realsenseai/librealsense/pull/15802) by [@ashrafk93](https://github.com/ashrafk93) - **Fix d436 macos gyro sensitivity** 
+* [#15766](https://github.com/realsenseai/librealsense/pull/15766) by [@AviaAv](https://github.com/AviaAv) - **Use real SDK stream profiles in rest-api sensors and react-viewer** 
+* [#15791](https://github.com/realsenseai/librealsense/pull/15791) by [@Nir-Az](https://github.com/Nir-Az) - **pytest-fps-performance: fix low-FPS measurement skewed by frames delivered back-to-back** 
+* [#15674](https://github.com/realsenseai/librealsense/pull/15674) by [@remibettan](https://github.com/remibettan) - **MIPI DFU: unify operational and recovery on single-shot chardev write** 
+* [#15794](https://github.com/realsenseai/librealsense/pull/15794) by [@remibettan](https://github.com/remibettan) - **D500 GMSL - Report gyro in fixed physical units** 
+* [#15767](https://github.com/realsenseai/librealsense/pull/15767) by [@AviaAv](https://github.com/AviaAv) - **Fix the desktop viewer always showing Disconnected** 
+* [#15792](https://github.com/realsenseai/librealsense/pull/15792) by [@OhadMeir](https://github.com/OhadMeir) - **Allow Emitter Enabled and Laser Power while HDR is active** 
+* [#15777](https://github.com/realsenseai/librealsense/pull/15777) by [@Nir-Az](https://github.com/Nir-Az) - **Add pytest-map-check: device inventory health check with --device-map and the infra marker** 
+* [#15770](https://github.com/realsenseai/librealsense/pull/15770) by [@Nir-Az](https://github.com/Nir-Az) - **Add device_map module for per-machine device inventory health classification** 
+* [#15774](https://github.com/realsenseai/librealsense/pull/15774) by [@AviaAv](https://github.com/AviaAv) - **Stop the react-viewer build printing glyphs Jenkins cannot render** 
+* [#15784](https://github.com/realsenseai/librealsense/pull/15784) by [@Nir-Az](https://github.com/Nir-Az) - **Make options-watcher tests independent of AE state and test order** 
+* [#15781](https://github.com/realsenseai/librealsense/pull/15781) by [@remibettan](https://github.com/remibettan) - **D555 DDS - Align IMU axes with USB** 
+* [#15764](https://github.com/realsenseai/librealsense/pull/15764) by [@remibettan](https://github.com/remibettan) - **Linux V4L2 backend - Fix unlock fd leak, _md_fd sentinel and metadata size wrap** 
+* [#15778](https://github.com/realsenseai/librealsense/pull/15778) by [@remibettan](https://github.com/remibettan) - **D500 GMSL - Set the released min FW for the int32 IMU path** 
+* [#15759](https://github.com/realsenseai/librealsense/pull/15759) by [@OhadMeir](https://github.com/OhadMeir) - **Mux perception streams on GMSL connection** 
+* [#15748](https://github.com/realsenseai/librealsense/pull/15748) by [@remibettan](https://github.com/remibettan) - **D500 GMSL - Expose accel sensitivity option** 
+* [#15769](https://github.com/realsenseai/librealsense/pull/15769) by [@Nir-Az](https://github.com/Nir-Az) - **Make fw-logs extended test independent of the first FW event id** 
+* [#15772](https://github.com/realsenseai/librealsense/pull/15772) by [@OhadMeir](https://github.com/OhadMeir) - **Dual color AE mode GMSL support** 
+* [#15762](https://github.com/realsenseai/librealsense/pull/15762) by [@Nir-Az](https://github.com/Nir-Az) - **Add BETA badge to perception streams and align the viewer left pane edge** 
+* [#15768](https://github.com/realsenseai/librealsense/pull/15768) by [@AviaAv](https://github.com/AviaAv) - **Stabilize the react-viewer e2e tests against two timing races** 
+* [#15754](https://github.com/realsenseai/librealsense/pull/15754) by [@Nir-Az](https://github.com/Nir-Az) - **Align the composite-option editors with the viewer's standard option look** 
+* [#15763](https://github.com/realsenseai/librealsense/pull/15763) by [@OhadMeir](https://github.com/OhadMeir) - **Temporal reset on geometry** 
+* [#15749](https://github.com/realsenseai/librealsense/pull/15749) by [@Binyaminp](https://github.com/Binyaminp) - **Add one-time AI Assistant disclaimer** 
+* [#15761](https://github.com/realsenseai/librealsense/pull/15761) by [@Nir-Az](https://github.com/Nir-Az) - **Log the file:line context of failed pytest-check soft checks** 
+* [#15756](https://github.com/realsenseai/librealsense/pull/15756) by [@AviaAv](https://github.com/AviaAv) - **Run the react-viewer e2e suite against a real camera on LibCI** 
+* [#15755](https://github.com/realsenseai/librealsense/pull/15755) by [@alexkunin-gh](https://github.com/alexkunin-gh) - **Pipeline: open D5xx mapping streams after depth** 
+* [#15758](https://github.com/realsenseai/librealsense/pull/15758) by [@OhadMeir](https://github.com/OhadMeir) - **Fix OCC failing to restart streaming at a resolution unsupported by d…** 
+* [#15757](https://github.com/realsenseai/librealsense/pull/15757) by [@AlonHirshberg](https://github.com/AlonHirshberg) - **[RSDSO-21966] pytest-sync: re-enable the test on D435** 
+* [#15753](https://github.com/realsenseai/librealsense/pull/15753) by [@AviaAv](https://github.com/AviaAv) - **Drop OpenCV from the rest-api backend** 
+* [#15751](https://github.com/realsenseai/librealsense/pull/15751) by [@OhadMeir](https://github.com/OhadMeir) - **D500 tare calib supports custom preset** 
+* [#15694](https://github.com/realsenseai/librealsense/pull/15694) by [@Nir-Az](https://github.com/Nir-Az) - **Split the Linux V4L2 backend into per-concern, transport-named files** 
+* [#15745](https://github.com/realsenseai/librealsense/pull/15745) by [@sysrsbuild-gh-agentic](https://github.com/sysrsbuild-gh-agentic) - **Security: Fix critical and high vulnerabilities (Aikido automated scan)** 
+* [#15744](https://github.com/realsenseai/librealsense/pull/15744) by [@Nir-Az](https://github.com/Nir-Az) - **Document the Python version to JetPack mapping of the aarch64 pyrealsense2 wheels** 
+* [#15742](https://github.com/realsenseai/librealsense/pull/15742) by [@OhadMeir](https://github.com/OhadMeir) - **Passive depth viewer slowness** 
+* [#15731](https://github.com/realsenseai/librealsense/pull/15731) by [@Nir-Az](https://github.com/Nir-Az) - **CI: move common Linux build steps into composite actions** 
+* [#15743](https://github.com/realsenseai/librealsense/pull/15743) by [@AviaAv](https://github.com/AviaAv) - **Drop rest-api pipeline start cache, reuse device, stop synchronously** 
+* [#15559](https://github.com/realsenseai/librealsense/pull/15559) by [@Nir-Az](https://github.com/Nir-Az) - **React viewer: theme rework and IMU history graphs** 
+* [#15632](https://github.com/realsenseai/librealsense/pull/15632) by [@carun](https://github.com/carun) - **Fix libcurl build with Ninja generator and system libidn2** 
+* [#15738](https://github.com/realsenseai/librealsense/pull/15738) by [@AviaAv](https://github.com/AviaAv) - **Fix viewer frame-pool error flood when drawing is slow** 
+* [#15741](https://github.com/realsenseai/librealsense/pull/15741) by [@Nir-Az](https://github.com/Nir-Az) - **Exclude object detection stream from the frame drops dashboard** 
+* [#15736](https://github.com/realsenseai/librealsense/pull/15736) by [@OhadMeir](https://github.com/OhadMeir) - **Dual color can stream color at 60FPS when full passive mode** 
+* [#15730](https://github.com/realsenseai/librealsense/pull/15730) by [@Nir-Az](https://github.com/Nir-Az) - **Enable AVX2 YUY2 to RGB/BGR unpacking** 
+* [#15735](https://github.com/realsenseai/librealsense/pull/15735) by [@Nir-Az](https://github.com/Nir-Az) - **Clear open profiles list when a DDS device goes offline** 
+* [#15732](https://github.com/realsenseai/librealsense/pull/15732) by [@AviaAv](https://github.com/AviaAv) - **Reduce and cap the size of the RUM report** 
+* [#15729](https://github.com/realsenseai/librealsense/pull/15729) by [@Nir-Az](https://github.com/Nir-Az) - **Add Windows ARM64 build job** 
+* [#15728](https://github.com/realsenseai/librealsense/pull/15728) by [@OhadMeir](https://github.com/OhadMeir) - **Register extrinsics for motion frames, not only video** 
+* [#15715](https://github.com/realsenseai/librealsense/pull/15715) by [@sysrsbuild-gh-agentic](https://github.com/sysrsbuild-gh-agentic) - **Security: Fix critical and high vulnerabilities (Aikido automated scan)** 
+* [#15724](https://github.com/realsenseai/librealsense/pull/15724) by [@Nir-Az](https://github.com/Nir-Az) - **Remove dead get_a_b call from update_samples_base** 
+* [#15683](https://github.com/realsenseai/librealsense/pull/15683) by [@danimtb](https://github.com/danimtb) - **Include <cmath> and <limits> in types.cpp** 
+* [#15684](https://github.com/realsenseai/librealsense/pull/15684) by [@danimtb](https://github.com/danimtb) - **Stub has_avx() on all non-x86 targets** 
+* [#15725](https://github.com/realsenseai/librealsense/pull/15725) by [@AviaAv](https://github.com/AviaAv) - **Speed up rest-api streaming on Debug SDK builds** 
+* [#15692](https://github.com/realsenseai/librealsense/pull/15692) by [@pinquanw](https://github.com/pinquanw) - **[RSDEV-13850] Prevent Viewer rendering from blocking IMU capture** 
+* [#15718](https://github.com/realsenseai/librealsense/pull/15718) by [@ipilchin1](https://github.com/ipilchin1) - **dds: skip fixed frame-size check for compressed encodings** 
+* [#15716](https://github.com/realsenseai/librealsense/pull/15716) by [@alexkunin-gh](https://github.com/alexkunin-gh) - **OccupancyGrid axis fix in viewer** 
+* [#15687](https://github.com/realsenseai/librealsense/pull/15687) by [@remibettan](https://github.com/remibettan) - **d500: enable close range, decimation, temporal composite options on GMSL** 
+* [#15678](https://github.com/realsenseai/librealsense/pull/15678) by [@remibettan](https://github.com/remibettan) - **viewer tests: sleep real wall-clock time in sleep()/wait_until()** 
+* [#15705](https://github.com/realsenseai/librealsense/pull/15705) by [@OhadMeir](https://github.com/OhadMeir) - **Make manual HDR preset test tolerate a single dropped depth frame** 
+* [#15708](https://github.com/realsenseai/librealsense/pull/15708) by [@ipilchin1](https://github.com/ipilchin1) - **[RSDSO-21894] pytest-sync: temporarily exclude D435** 
+* [#15673](https://github.com/realsenseai/librealsense/pull/15673) by [@AviaAv](https://github.com/AviaAv) - **Add tooltips to post-processing filter controls** 
+* [#15704](https://github.com/realsenseai/librealsense/pull/15704) by [@remibettan](https://github.com/remibettan) - **Viewer: enforce IR/color pairing when embedded decimation is on** 
+* [#15702](https://github.com/realsenseai/librealsense/pull/15702) by [@OhadMeir](https://github.com/OhadMeir) - **Passive depth** 
+* [#15691](https://github.com/realsenseai/librealsense/pull/15691) by [@ghu3](https://github.com/ghu3) - **Expose D500 occupancy grid origin metadata** 
+* [#15667](https://github.com/realsenseai/librealsense/pull/15667) by [@ghu3](https://github.com/ghu3) - **[RSDEV-14426] Restore Mapping timing metadata and Viewer FPS** 
+* [#15700](https://github.com/realsenseai/librealsense/pull/15700) by [@OhadMeir](https://github.com/OhadMeir) - **Protect pointcloud intrinsics query** 
+* [#15670](https://github.com/realsenseai/librealsense/pull/15670) by [@OhadMeir](https://github.com/OhadMeir) - **Viewer - draw OD only on 1 stream** 
+
+
 ## Release 2.59.1 beta
 
 Release Date: Oct 11, 2026

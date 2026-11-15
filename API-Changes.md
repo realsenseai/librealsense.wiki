@@ -1,3 +1,12 @@
+## Version [2.59.2](https://github.com/realsenseai/librealsense/releases/tag/v2.59.2) beta
+
+- New APIs
+  - `RS2_OPTION_ACCEL_SENSITIVITY` - added to `rs2_option`, selects the accelerometer dynamic range (saturation point) on D500 cameras; values in the new `rs2_accel_sensitivity` enum (3G / 6G / 12G / 24G). The reported unit scale is unchanged.
+  - `rs2_create_mjpeg_decoder` - processing block that decodes MJPEG frames to RGB8, with C++ `rs2::mjpeg_decoder`.
+- Changed APIs
+  - `rs2_hdrd_control` - `threshold_mode` default documented as 1 (MinZ range); only some Depth profiles are supported, others are rejected when enabling or opening the stream.
+
+
 ## Version [2.59.1](https://github.com/realsenseai/librealsense/releases/tag/v2.59.1) beta
 
 - New APIs
